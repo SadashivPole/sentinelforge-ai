@@ -1162,19 +1162,23 @@ def test_ground_truth_counts_reconcile_with_generator():
         assert ps_count == 204
         assert c2_count == 200
 
-        # Total suspicious = sum of all scenario suspicious events
+        # Total suspicious = sum of all scenario suspicious events.
+        # Baseline 641 + 10 from scenario-st-018 (bulk suspicious PowerShell,
+        # P5.1 Workstream A addition).
         suspicious_count = sum(
             1 for e in gt["entries"] if e["classification"] == "suspicious"
         )
-        assert suspicious_count == 641, (
-            f"Expected 641 suspicious, got {suspicious_count}"
+        assert suspicious_count == 651, (
+            f"Expected 651 suspicious, got {suspicious_count}"
         )
 
-        # Total labeled = suspicious + benign
+        # Total labeled = suspicious + benign.
+        # Baseline 1298 + 10 from scenario-st-018 (suspicious) + 10 from
+        # scenario-st-019 (benign, P5.1 Workstream A additions).
         labeled_count = sum(
             1 for e in gt["entries"] if e["classification"] in ("suspicious", "benign")
         )
-        assert labeled_count == 1298, f"Expected 1298 labeled, got {labeled_count}"
+        assert labeled_count == 1318, f"Expected 1318 labeled, got {labeled_count}"
 
         # st-002: 8 failed_login_burst events + 1 successful login (contextual,
         # no category). Total suspicious events from st-002 = 9.

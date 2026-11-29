@@ -1,0 +1,16 @@
+FROZEN failed_login_burst (threshold=5, window=300): 5-failure burst -> 1 alert (expected 1); 4-failure sub-threshold -> 0 alert (expected 0).
+EXPERIMENT failed_login_burst threshold=3 (dev-only, default unchanged): 4-failure sub-threshold-at-5 -> 1 alert (expected 1 at threshold 3).
+DEFAULT password_spray (user=3, attempt=3, window=3600): 4-user spray (1-min spaced) -> 1 alert (expected 1).
+EXPERIMENT password_spray window=300s sparse (dev-only): 4-user spray over 600s -> 0 alert (expected 0; no 300s window reaches username_threshold=3).
+EXPERIMENT password_spray window=7200s (dev-only): 4-user spray -> 1 alert (expected 1).
+EXPERIMENT powershell threshold=4 (dev-only): bypass(weight6) -> 1 alert, benign Get-Process -> 0 alert (expected benign=0 at all thresholds).
+EXPERIMENT powershell threshold=6 (dev-only): bypass(weight6) -> 1 alert, benign Get-Process -> 0 alert (expected benign=0 at all thresholds).
+EXPERIMENT powershell threshold=8 (dev-only): bypass(weight6) -> 0 alert, benign Get-Process -> 0 alert (expected benign=0 at all thresholds).
+PER-SOURCE FALLBACK failed_login_burst (5 events, all fields None): 1 alert (must not crash; groups on None keys).
+PER-SOURCE FALLBACK password_spray (missing fields): 0 alert (must not crash).
+SINGLETON failed_login_burst (1 failure): 0 alert (expected 0).
+SINGLETON powershell bypass (1 event, weight 6): 1 alert (expected 1 — one qualifying event still alerts).
+DEFAULT processtree (file_activity_window=300s): Word->PowerShell -> 1 alert (expected 1).
+EXPERIMENT processtree file_activity_window=5s (dev-only): Word->PowerShell base alert -> 1 alert (expected 1; window only gates T1204 attribution, not base alert).
+DEFAULT processtree file+proc within 300s -> T1204 metadata: True (expected True).
+EXPERIMENT processtree file+proc 20s apart, window=5s -> T1204 metadata: False (expected False; outside 5s window).
