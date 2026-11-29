@@ -38,10 +38,16 @@ from sentinelforge.ingestion.normalizer import normalize
 
 DATA_DIR = Path("data/generated")
 DEV_DIR = Path("data/p5_1_dev")
+DETAIL_DIR = DEV_DIR / "detail"
 GT_PATH = DATA_DIR / "event_ground_truth.json"
 
 THRESHOLD = 5  # failed_login_threshold default (frozen, never changed)
 WINDOW_SECONDS = 300  # failed_login_window_seconds default (frozen, never changed)
+
+# Committed artifact path (compact summary, no raw payloads).
+SUMMARY_PATH = DEV_DIR / "failed_login_miss_diagnosis.json"
+# Full per-event diagnostic output — regenerable, not committed as audit evidence.
+DETAIL_PATH = DETAIL_DIR / "failed_login_miss_diagnosis_detail.json"
 
 
 def _parse_ts(value: str | None) -> datetime | None:
@@ -249,7 +255,9 @@ def main() -> int:
     for d in diagnostics:
         reason_counts[d["reason"]] += 1
 
-    summary = {
+    # ---- Compact committed summary (no raw payloads, no repeated explanations) ----
+    missed_ids = [d["event_id"] for d in diagnostics]
+    summary: dict[str, object] = {
         "rule_id": "sentinelforge.detection.failed_login_burst",
         "threshold": THRESHOLD,
         "window_seconds": WINDOW_SECONDS,
@@ -260,16 +268,34 @@ def main() -> int:
             (len(expected_flb) - len(missed)) / len(expected_flb), 4
         ),
         "miss_reason_counts": dict(reason_counts),
+        "missed_event_ids": sorted(missed_ids),
+        "source_script": "data/p5_1_dev/failed_login_miss_diagnosis.py",
+        "detail_output": str(DETAIL_PATH),
+        "dataset_provenance": "data/generated/event_ground_truth.json (read-only holdout)",
+    }
+    SUMMARY_PATH.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    # ---- Full per-event detail (regenerable; committed separately from summary) ----
+    DETAIL_DIR.mkdir(parents=True, exist_ok=True)
+    detail: dict[str, object] = {
+        "rule_id": summary["rule_id"],
+        "threshold": THRESHOLD,
+        "window_seconds": WINDOW_SECONDS,
+        "expected_failed_login_burst_events": len(expected_flb),
+        "detected_events": len(expected_flb) - len(missed),
+        "missed_events": len(missed),
+        "baseline_recall": summary["baseline_recall"],
+        "miss_reason_counts": dict(reason_counts),
         "diagnostics": diagnostics,
     }
-    out_path = DEV_DIR / "failed_login_miss_diagnosis.json"
-    out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    DETAIL_PATH.write_text(json.dumps(detail, indent=2), encoding="utf-8")
 
     print("\n=== Miss reason breakdown ===")
     for reason, count in sorted(reason_counts.items(), key=lambda x: -x[1]):
         print(f"  {reason}: {count}")
     print(f"\nTotal diagnosed: {len(diagnostics)}")
-    print(f"Diagnostic artifact written to {out_path}")
+    print(f"Summary artifact written to {SUMMARY_PATH}")
+    print(f"Full-detail artifact written to {DETAIL_PATH}")
     return 0
 
 

@@ -28,10 +28,16 @@ from sentinelforge.ingestion.normalizer import normalize
 
 DATA_DIR = Path("data/generated")
 DEV_DIR = Path("data/p5_1_dev")
+DETAIL_DIR = DEV_DIR / "detail"
 GT_PATH = DATA_DIR / "event_ground_truth.json"
 
 THRESHOLD = 5  # failed_login_threshold default (frozen, never changed)
 WINDOW_SECONDS = 300  # failed_login_window_seconds default (frozen, never changed)
+
+# Committed artifact path (compact summary, no raw payloads).
+SUMMARY_PATH = DEV_DIR / "failed_login_miss_separation.json"
+# Full per-event separation output — regenerable, not committed as audit evidence.
+DETAIL_PATH = DETAIL_DIR / "failed_login_miss_separation_detail.json"
 
 
 def _parse_ts(value: str | None) -> datetime | None:
@@ -261,7 +267,11 @@ def main() -> int:
     total_threshold_misses = len(threshold_misses)
     total_unclassified = len(unclassified)
 
-    summary = {
+    # ---- Compact committed summary (no raw payloads, no repeated explanations) ----
+    detected_id_list = [d["event_id"] for d in detected_event_level]
+    window_slice_id_list = [d["event_id"] for d in group_detected_event_missed]
+    threshold_miss_id_list = [d["event_id"] for d in threshold_misses]
+    summary: dict[str, object] = {
         "rule_id": "sentinelforge.detection.failed_login_burst",
         "threshold": THRESHOLD,
         "window_seconds": WINDOW_SECONDS,
@@ -274,12 +284,32 @@ def main() -> int:
         + total_group_detected_el_missed
         + total_threshold_misses
         + total_unclassified,
+        "detected_event_ids": sorted(detected_id_list),
+        "window_slice_missed_ids": sorted(window_slice_id_list),
+        "threshold_miss_ids": sorted(threshold_miss_id_list),
+        "source_script": "data/p5_1_dev/workstream_c_validation.py",
+        "detail_output": str(DETAIL_PATH),
+        "dataset_provenance": "data/generated/event_ground_truth.json (read-only holdout)",
+    }
+    SUMMARY_PATH.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    # ---- Full per-event separation detail (regenerable; committed separately from summary) ----
+    DETAIL_DIR.mkdir(parents=True, exist_ok=True)
+    detail: dict[str, object] = {
+        "rule_id": summary["rule_id"],
+        "threshold": THRESHOLD,
+        "window_seconds": WINDOW_SECONDS,
+        "expected_events": total_expected,
+        "detected_at_event_level": total_detected_el,
+        "group_detected_but_event_missed": total_group_detected_el_missed,
+        "threshold_misses_count": total_threshold_misses,
+        "unclassified": total_unclassified,
+        "check_sum": summary["check_sum"],
         "detected_event_level": detected_event_level,
         "group_detected_event_missed": group_detected_event_missed,
         "threshold_misses": threshold_misses,
     }
-    out_path = DEV_DIR / "failed_login_miss_separation.json"
-    out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    DETAIL_PATH.write_text(json.dumps(detail, indent=2), encoding="utf-8")
 
     print("\n=== Workstream C miss separation ===")
     print(f"Expected events:            {total_expected}")
@@ -294,7 +324,8 @@ def main() -> int:
         f"at event level because the evaluator's evidence cites only the "
         f"densest-window events."
     )
-    print(f"\nArtifact written to {out_path}")
+    print(f"Summary artifact written to {SUMMARY_PATH}")
+    print(f"Full-detail artifact written to {DETAIL_PATH}")
     return 0
 
 
