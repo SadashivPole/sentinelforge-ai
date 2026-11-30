@@ -11,5 +11,10 @@
   "alert_precision": 1.0,
   "event_level_recall": 1.0,
   "evidence_quality": "full_raw_events_preserved",
-  "metric_note": "Synthetic development metrics \u2014 not production effectiveness"
+  "metric_note": "Synthetic development metrics \u2014 not production effectiveness",
+  "metric_definitions": {
+    "event_level_recall": "detected expected suspicious child event IDs / total expected suspicious child event IDs",
+    "alert_precision": "true positive alerts / total alerts",
+    "unassessed_alerts": "alerts that could not be matched to any ground truth scenario"
+  }
 }
