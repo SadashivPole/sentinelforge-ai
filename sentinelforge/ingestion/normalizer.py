@@ -20,6 +20,8 @@ from sentinelforge.ingestion.reader import _get_event_id
 class ProcessInfo:
     pid: int | None = None
     ppid: int | None = None
+    process_guid: str | None = None
+    parent_process_guid: str | None = None
     name: str | None = None
     path: str | None = None
     command_line: str | None = None
@@ -130,6 +132,37 @@ def _extract_sysmon_fields(raw: dict) -> dict[str, str]:
     return fields
 
 
+def _parse_sysmon_event_id(value: Any) -> int | None:
+    """Parse a Sysmon Event ID into an integer.
+
+    Sysmon Event ID may arrive as an integer, a string, or a nested dict
+    such as {"#text": "1"} depending on the EVTX conversion.
+    """
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        text = value.strip()
+        if not text:
+            return None
+        try:
+            return int(text)
+        except ValueError:
+            return None
+    if isinstance(value, dict):
+        for key in ("#text", "$", "text", "Value"):
+            if key in value:
+                try:
+                    return int(str(value[key]).strip())
+                except ValueError:
+                    return None
+        return None
+    return None
+
+
 def normalize(
     raw: dict,
     source: str = "json",
@@ -174,9 +207,20 @@ def normalize(
         elif time_created is not None:
             time_created = str(time_created)
         timestamp = _to_iso(time_created or _first(fields, "TimeCreated"))
-        event_type = _first(fields, "EventType", "Type") or (
-            "process.create" if fields.get("Image") else None
-        )
+        # Classify by Sysmon Event ID rather than Image presence, so that
+        # non-process events (network, file, DNS) are not mislabeled as
+        # process.create merely because they carry an Image field.
+        sysmon_event_id = _parse_sysmon_event_id(system.get("EventID"))
+        if sysmon_event_id == 1:
+            event_type = "process.create"
+        elif sysmon_event_id == 3:
+            event_type = "network.connection"
+        elif sysmon_event_id == 11:
+            event_type = "file.create"
+        elif sysmon_event_id == 22:
+            event_type = "dns.query"
+        else:
+            event_type = _first(fields, "EventType", "Type") or ""
         user = _first(fields, "User", "UserName", "SubjectUserName")
         host = _first(system, "Computer", "Host") or _first(
             fields, "Computer", "HostName"
@@ -184,6 +228,8 @@ def normalize(
         process = ProcessInfo(
             pid=_int(_first(fields, "ProcessId", "PID")),
             ppid=_int(_first(fields, "ParentProcessId", "PPID")),
+            process_guid=_first(fields, "ProcessGuid"),
+            parent_process_guid=_first(fields, "ParentProcessGuid"),
             name=_first(fields, "Image", "ProcessName"),
             path=_first(fields, "Image"),
             command_line=_first(fields, "CommandLine"),
@@ -196,7 +242,7 @@ def normalize(
         timestamp = _to_iso(
             _first(raw, "timestamp", "time", "@timestamp", "event_time", "TimeCreated")
         )
-        event_type = _first(raw, "event_type", "eventType", "type")
+        event_type = _first(raw, "event_type", "eventType", "type") or ""
         user = _first(raw, "user", "username", "UserName")
         host = _first(raw, "host", "hostname", "Computer")
 

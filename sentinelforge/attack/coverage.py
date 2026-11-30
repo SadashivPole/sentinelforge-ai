@@ -48,6 +48,13 @@ DIRECT_MAPPINGS: dict[str, dict[str, Any]] = {
         "tactic_id": "TA0002",
         "confidence": "medium",
     },
+    "sentinelforge.detection.windows_command_shell": {
+        "attack_id": "T1059.003",
+        "technique_name": "Windows Command Shell",
+        "tactic": "Execution",
+        "tactic_id": "TA0002",
+        "confidence": "medium",
+    },
     "sentinelforge.detection.c2_beacon": {
         "attack_id": "T1071",
         "technique_name": "Application Layer Protocol",

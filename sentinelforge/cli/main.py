@@ -50,6 +50,10 @@ from sentinelforge.detection.processtree import (
 from sentinelforge.detection.processtree import (
     SuspiciousProcessTreeRule,
 )
+from sentinelforge.detection.windows_command_shell import (
+    CATALOG_ENTRY as WINDOWS_COMMAND_SHELL_CATALOG_ENTRY,
+)
+from sentinelforge.detection.windows_command_shell import WindowsCommandShellRule
 from sentinelforge.ingestion.normalizer import normalize
 from sentinelforge.ingestion.reader import LogParseError, reader_for
 from sentinelforge.storage.database import Database
@@ -72,11 +76,13 @@ def _build_registry() -> RuleRegistry:
     registry.register(PasswordSprayRule())
     registry.register(SuspiciousPowerShellRule())
     registry.register(SuspiciousProcessTreeRule())
+    registry.register(WindowsCommandShellRule())
     registry.register(C2BeaconRule())
     registry.register_catalog_entry(FAILED_LOGIN_BURST_CATALOG_ENTRY)
     registry.register_catalog_entry(PASSWORD_SPRAY_CATALOG_ENTRY)
     registry.register_catalog_entry(SUSPICIOUS_POWERSHELL_CATALOG_ENTRY)
     registry.register_catalog_entry(SUSPICIOUS_PROCESSTREE_CATALOG_ENTRY)
+    registry.register_catalog_entry(WINDOWS_COMMAND_SHELL_CATALOG_ENTRY)
     registry.register_catalog_entry(BEACON_CATALOG_ENTRY)
     return registry
 
