@@ -40,7 +40,7 @@ def test_primary_layer_has_exactly_five_techniques() -> None:
     catalogue = _load_catalogue()
     reporter = _load_reporter()
     layer = generate_primary_layer(catalogue, reporter, "/tmp/primary_test.json")
-    assert len(layer["techniques"]) == 5
+    assert len(layer["techniques"]) == 6
 
 
 def test_primary_layer_no_parent_rollups() -> None:
@@ -65,7 +65,14 @@ def test_primary_layer_correct_technique_ids() -> None:
     catalogue = _load_catalogue()
     reporter = _load_reporter()
     layer = generate_primary_layer(catalogue, reporter, "/tmp/primary_test.json")
-    expected = {"T1110.001", "T1110.003", "T1059.001", "T1204.002", "T1071"}
+    expected = {
+        "T1110.001",
+        "T1110.003",
+        "T1059.001",
+        "T1059.003",
+        "T1204.002",
+        "T1071",
+    }
     actual = {t["techniqueID"] for t in layer["techniques"]}
     assert actual == expected
 
@@ -87,12 +94,12 @@ def test_secondary_layer_has_69_techniques() -> None:
     assert len(layer["techniques"]) == 69
 
 
-def test_secondary_layer_only_five_enabled() -> None:
+def test_secondary_layer_only_six_enabled() -> None:
     catalogue = _load_catalogue()
     reporter = _load_reporter()
     layer = generate_secondary_layer(catalogue, reporter, "/tmp/secondary_test.json")
     enabled = [t for t in layer["techniques"] if t["enabled"]]
-    assert len(enabled) == 5
+    assert len(enabled) == 6
 
 
 def test_secondary_layer_warning_present() -> None:

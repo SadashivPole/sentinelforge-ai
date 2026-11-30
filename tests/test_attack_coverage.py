@@ -25,8 +25,8 @@ def test_catalogue_has_69_entries() -> None:
 def test_status_distribution_matches_baseline() -> None:
     catalogue = _load_catalogue()
     counts = catalogue.count_by_status()
-    assert counts.get("IMPLEMENTED_AND_TESTED", 0) == 5
-    assert counts.get("TELEMETRY_AVAILABLE_NO_DETECTION", 0) == 17
+    assert counts.get("IMPLEMENTED_AND_TESTED", 0) == 6
+    assert counts.get("TELEMETRY_AVAILABLE_NO_DETECTION", 0) == 16
     assert counts.get("PLANNED_REQUIRES_TELEMETRY", 0) == 0
     assert counts.get("UNSUPPORTED_BY_CURRENT_TELEMETRY", 0) == 47
     assert sum(counts.values()) == 69
@@ -82,17 +82,17 @@ def test_parent_technique_entries() -> None:
 # ----------------------------------------------------------- coverage tests
 
 
-def test_direct_mapping_count_is_five() -> None:
+def test_direct_mapping_count_is_six() -> None:
     reporter = _load_reporter()
     metrics = reporter.compute_metrics()
-    assert metrics.direct_mapping_count == 5
+    assert metrics.direct_mapping_count == 6
 
 
 def test_parent_rollups_not_counted_as_implemented() -> None:
     reporter = _load_reporter()
     mapping_table = reporter.get_direct_mapping_table()
     rule_ids = {m["detection_rule"] for m in mapping_table}
-    assert len(rule_ids) == 5
+    assert len(rule_ids) == 6
     # No parent technique (T1110, T1059, T1204) appears as a direct mapping
     for m in mapping_table:
         assert m["attack_id"] not in ("T1110", "T1059", "T1204")
@@ -101,7 +101,7 @@ def test_parent_rollups_not_counted_as_implemented() -> None:
 def test_coverage_percentage_calculation() -> None:
     reporter = _load_reporter()
     metrics = reporter.compute_metrics()
-    expected = 5 / 69 * 100
+    expected = 6 / 69 * 100
     assert abs(metrics.coverage_percentage - expected) < 0.01
 
 
@@ -114,6 +114,7 @@ def test_implemented_entries_have_valid_rules() -> None:
         "sentinelforge.detection.suspicious_powershell",
         "sentinelforge.detection.suspicious_processtree",
         "sentinelforge.detection.c2_beacon",
+        "sentinelforge.detection.windows_command_shell",
     }
     for m in mapping_table:
         assert m["detection_rule"] in valid_rules

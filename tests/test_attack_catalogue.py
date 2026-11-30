@@ -150,6 +150,7 @@ def test_implemented_entries_match_existing_rules() -> None:
         "sentinelforge.detection.suspicious_powershell",
         "sentinelforge.detection.suspicious_processtree",
         "sentinelforge.detection.c2_beacon",
+        "sentinelforge.detection.windows_command_shell",
     }
     for entry in catalogue.implemented_and_tested():
         for rule_id in entry.associated_detection_rule_ids:
