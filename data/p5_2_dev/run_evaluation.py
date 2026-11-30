@@ -65,7 +65,8 @@ def main() -> None:
 
     rule = WindowsCommandShellRule()
     events: list[NormalizedEvent] = []
-    expected_suspicious = 0
+    expected_suspicious_event_ids: set[str] = set()
+    expected_child_map: dict[tuple[str, int], str] = {}
     scenario_results: list[dict] = []
 
     # Build events from all scenarios
@@ -78,53 +79,62 @@ def main() -> None:
             parent_event = _event_from_scenario(parent)
             events.append(parent_event)
 
+        child_key = (sc["child"]["host"], sc["child"]["pid"])
+        expected_child_map[child_key] = sc["child"]["event_id"]
         if sc.get("expected_alert"):
-            expected_suspicious += 1
+            expected_suspicious_event_ids.add(sc["child"]["event_id"])
 
     # Run detection
     results = rule.evaluate(events)
 
-    # Count metrics
-    detected_event_ids = set()
-    for r in results:
-        child_pid = r.metadata.get("child_pid")
-        host = r.metadata.get("child_host")
-        if child_pid is not None and host is not None:
-            detected_event_ids.add((host, child_pid))
+    # ------------------------------------------------------------------
+    # Event-level metrics
+    #   Expected suspicious child event IDs come from scenarios with
+    #   expected_alert: true. Detected child event IDs come from matching
+    #   alert metadata (child_host + child_pid) to those expected events.
+    # ------------------------------------------------------------------
+    detected_child_event_ids: set[str] = set()
 
+    # ------------------------------------------------------------------
     # Alert-level metrics
+    #   TP: alert matched to an expected suspicious scenario.
+    #   FP: alert matched to a benign scenario or to no scenario.
+    #   Unassessed: alert that cannot be matched to any known event.
+    # ------------------------------------------------------------------
     alerts = results
-    tp = 0  # true positive alerts (matched expected suspicious scenario)
-    fp = 0  # false positive alerts
+    tp = 0
+    fp = 0
     unassessed = 0
-
-    # Map each alert to its scenario
-    alert_scenario_map: dict[tuple[str, int], dict] = {}
-    for sc in all_scenarios:
-        if sc.get("expected_alert") and sc["parent"] is not None:
-            key = (sc["child"]["host"], sc["child"]["pid"])
-            alert_scenario_map[key] = sc
 
     for r in alerts:
         key = (r.metadata.get("child_host"), r.metadata.get("child_pid"))
-        if key in alert_scenario_map:
-            tp += 1
+        if key in expected_child_map:
+            detected_child_event_ids.add(expected_child_map[key])
+            # Classify as TP only if the scenario expected an alert.
+            for s in all_scenarios:
+                if s["child"]["event_id"] == expected_child_map[key]:
+                    if s.get("expected_alert"):
+                        tp += 1
+                    else:
+                        fp += 1
+                    break
         else:
-            fp += 1
+            unassessed += 1
 
-    # Missed events (expected suspicious but not detected)
-    missed = expected_suspicious - tp
-
-    # Event-level metrics
-    event_level_recall = tp / expected_suspicious if expected_suspicious > 0 else 0.0
+    missed_event_ids = expected_suspicious_event_ids - detected_child_event_ids
+    event_level_recall = (
+        len(detected_child_event_ids) / len(expected_suspicious_event_ids)
+        if expected_suspicious_event_ids
+        else 0.0
+    )
     alert_precision = tp / len(alerts) if alerts else 0.0
 
     report = {
         "dataset_id": gt["dataset_id"],
         "total_events": len(events),
-        "expected_suspicious_events": expected_suspicious,
-        "detected_events": len(detected_event_ids),
-        "missed_events": missed,
+        "expected_suspicious_events": len(expected_suspicious_event_ids),
+        "detected_events": len(detected_child_event_ids),
+        "missed_events": len(missed_event_ids),
         "alert_count": len(alerts),
         "true_positives": tp,
         "false_positives": fp,
@@ -133,6 +143,11 @@ def main() -> None:
         "event_level_recall": round(event_level_recall, 4),
         "evidence_quality": "full_raw_events_preserved",
         "metric_note": "Synthetic development metrics — not production effectiveness",
+        "metric_definitions": {
+            "event_level_recall": "detected expected suspicious child event IDs / total expected suspicious child event IDs",
+            "alert_precision": "true positive alerts / total alerts",
+            "unassessed_alerts": "alerts that could not be matched to any ground truth scenario",
+        },
     }
 
     out_path = base / "evaluation_report.json"

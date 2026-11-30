@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any
 
 from sentinelforge.detection.base import (
@@ -56,7 +57,7 @@ SUSPICIOUS_CMD_PATTERNS: dict[str, re.Pattern[str]] = {
     "curl_download": re.compile(r"curl\s.*(?:-o|-O|--output)", re.IGNORECASE),
     "wget_download": re.compile(r"wget\s.*(?:-O|--output-document)", re.IGNORECASE),
     "powershell_encoded": re.compile(
-        r"(?:powershell|pwsh)\s.*(?:-enc|-encodedcommand|-ep|-executionpolicy\s+bypass)",
+        r"(?:^|[\\\s])(?:powershell|pwsh)(?:\.exe)?\s.*(?:-enc|-encodedcommand|-ep|-executionpolicy\s+bypass)",
         re.IGNORECASE,
     ),
     "mshta": re.compile(r"mshta", re.IGNORECASE),
@@ -164,6 +165,8 @@ class WindowsCommandShellRule(DetectionRule):
             process = event.process
             if process is None:
                 continue
+            if event.event_type != "process.create":
+                continue  # Only process.create events can be cmd.exe children
             if not _is_cmd_exe(process.name):
                 continue
             seen_ids.add(event_id)
@@ -207,13 +210,18 @@ class WindowsCommandShellRule(DetectionRule):
                     # Ambiguous (PID reuse or missing) — do not silently pick one.
                     continue
                 candidate = candidates[0]
-                # Timestamp validation: both timestamps must be present and
+                # Timestamp validation: both timestamps must be present,
                 # parseable, and parent must not be later than child.
                 child_ts = child_event.timestamp
                 parent_ts = candidate.timestamp
                 if child_ts is None or parent_ts is None:
                     continue  # Missing timestamp — cannot validate ordering
-                if parent_ts > child_ts:
+                try:
+                    child_dt = datetime.fromisoformat(child_ts)
+                    parent_dt = datetime.fromisoformat(parent_ts)
+                except ValueError:
+                    continue  # Malformed timestamp — cannot validate ordering
+                if parent_dt > child_dt:
                     continue  # Parent after child — invalid correlation
                 parent_event = candidate
 
