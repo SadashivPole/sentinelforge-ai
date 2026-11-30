@@ -586,3 +586,97 @@ def test_config_max_detection_events_accepts_valid_boundary():
 
     s = Settings(max_detection_events=1)
     assert s.max_detection_events == 1
+
+
+# ---------------------------------------------------------------------------
+# Sysmon event ID classification and ProcessGuid extraction (P5.2.1 hardening)
+# ---------------------------------------------------------------------------
+
+
+def _sysmon_raw(
+    event_id: int,
+    computer: str = "HOST-1",
+    process_guid: str | None = None,
+    parent_process_guid: str | None = None,
+    image: str = "calc.exe",
+    extra_data: list[dict] | None = None,
+) -> dict:
+    """Build a minimal Sysmon EVTX-converted record with EventID in System."""
+    data_items = [
+        {"Name": "Image", "#text": image},
+        {"Name": "ProcessId", "#text": "1234"},
+    ]
+    if process_guid is not None:
+        data_items.append({"Name": "ProcessGuid", "#text": process_guid})
+    if parent_process_guid is not None:
+        data_items.append({"Name": "ParentProcessGuid", "#text": parent_process_guid})
+    if extra_data:
+        data_items.extend(extra_data)
+    return {
+        "Event": {
+            "System": {
+                "EventID": event_id,
+                "Computer": computer,
+                "TimeCreated": {"SystemTime": "2024-01-01T00:00:00Z"},
+            },
+            "EventData": {"Data": data_items},
+        }
+    }
+
+
+def test_sysmon_event_id_1_classifies_as_process_create():
+    raw = _sysmon_raw(1, image="cmd.exe")
+    event = normalize(raw, source="sysmon")
+    assert event.event_type == "process.create"
+    assert event.host == "HOST-1"
+    assert event.process is not None
+    assert event.process.name == "cmd.exe"
+
+
+def test_sysmon_event_id_3_classifies_as_network_connection():
+    raw = _sysmon_raw(3, image="cmd.exe")
+    event = normalize(raw, source="sysmon")
+    assert event.event_type == "network.connection"
+    assert (
+        event.process is not None
+    )  # Image present but event type is network, not process
+
+
+def test_sysmon_event_id_11_classifies_as_file_create():
+    raw = _sysmon_raw(11, image="cmd.exe")
+    event = normalize(raw, source="sysmon")
+    assert event.event_type == "file.create"
+    assert event.process is not None
+
+
+def test_sysmon_event_id_22_classifies_as_dns_query():
+    raw = _sysmon_raw(22, image="cmd.exe")
+    event = normalize(raw, source="sysmon")
+    assert event.event_type == "dns.query"
+    assert event.process is not None
+
+
+def test_sysmon_unknown_event_id_with_image_not_process_create():
+    raw = _sysmon_raw(99, image="cmd.exe")
+    event = normalize(raw, source="sysmon")
+    assert event.event_type != "process.create"
+
+
+def test_sysmon_extracts_process_guid_fields():
+    raw = _sysmon_raw(
+        1,
+        process_guid="{AAAA-1111-1111-1111-111111111111}",
+        parent_process_guid="{BBBB-2222-2222-2222-222222222222}",
+    )
+    event = normalize(raw, source="sysmon")
+    assert event.process is not None
+    assert event.process.process_guid == "{AAAA-1111-1111-1111-111111111111}"
+    assert event.process.parent_process_guid == "{BBBB-2222-2222-2222-222222222222}"
+
+
+def test_sysmon_preserves_raw_payload_verbatim():
+    raw = _sysmon_raw(1, image="cmd.exe", process_guid="{AAAA-1111}")
+    event = normalize(raw, source="sysmon")
+    assert event.raw == raw
+    assert event.raw["Event"]["System"]["EventID"] == 1
+    assert event.raw["Event"]["System"]["Computer"] == "HOST-1"

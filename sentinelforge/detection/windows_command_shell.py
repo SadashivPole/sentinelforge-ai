@@ -56,7 +56,7 @@ SUSPICIOUS_CMD_PATTERNS: dict[str, re.Pattern[str]] = {
     "curl_download": re.compile(r"curl\s.*(?:-o|-O|--output)", re.IGNORECASE),
     "wget_download": re.compile(r"wget\s.*(?:-O|--output-document)", re.IGNORECASE),
     "powershell_encoded": re.compile(
-        r"powershell\s|pwsh\s.*(?:-enc|-encodedcommand|-ep|-executionpolicy\s+bypass)",
+        r"(?:powershell|pwsh)\s.*(?:-enc|-encodedcommand|-ep|-executionpolicy\s+bypass)",
         re.IGNORECASE,
     ),
     "mshta": re.compile(r"mshta", re.IGNORECASE),
@@ -138,12 +138,16 @@ class WindowsCommandShellRule(DetectionRule):
         seen_ids: set[str] = set()
 
         # Build parent indexes: by (host, process_guid) and by (host, pid).
+        # Only process creation events can be parents; network/file/DNS events
+        # must not be indexed as parent process candidates.
         guid_index: dict[tuple[str | None, str | None], NormalizedEvent] = {}
         pid_index: dict[tuple[str | None, int], list[NormalizedEvent]] = {}
         for event in events:
             process = event.process
             if process is None:
                 continue
+            if event.event_type != "process.create":
+                continue  # Only process.create events can be parents
             guid_key = (event.host, process.process_guid)
             if guid_key not in guid_index:
                 guid_index[guid_key] = event
@@ -199,9 +203,19 @@ class WindowsCommandShellRule(DetectionRule):
                     continue
                 pid_key = (host, process.ppid)
                 candidates = pid_index.get(pid_key, [])
-                if len(candidates) == 1:
-                    parent_event = candidates[0]
-                # Ambiguous (PID reuse or missing) — do not silently pick one.
+                if len(candidates) != 1:
+                    # Ambiguous (PID reuse or missing) — do not silently pick one.
+                    continue
+                candidate = candidates[0]
+                # Timestamp validation: both timestamps must be present and
+                # parseable, and parent must not be later than child.
+                child_ts = child_event.timestamp
+                parent_ts = candidate.timestamp
+                if child_ts is None or parent_ts is None:
+                    continue  # Missing timestamp — cannot validate ordering
+                if parent_ts > child_ts:
+                    continue  # Parent after child — invalid correlation
+                parent_event = candidate
 
             if parent_event is None:
                 continue  # No resolvable parent context
