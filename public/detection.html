@@ -60,40 +60,43 @@
           <div class="card fade-in">
             <h3>FailedLoginBurstRule</h3>
             <p><strong>Detects:</strong> Rapid failed auth from single source</p>
-            <p><strong>ATT&CK:</strong> T1110.001</p>
+            <p><strong>ATT&CK:</strong> <a href="https://attack.mitre.org/techniques/T1110/001/" target="_blank" rel="noopener">T1110.001</a></p>
             <p><strong>Limitation:</strong> Requires threshold tuning per environment</p>
           </div>
           <div class="card fade-in">
             <h3>PasswordSprayRule</h3>
             <p><strong>Detects:</strong> Auth attempts across many accounts</p>
-            <p><strong>ATT&CK:</strong> T1110.003</p>
+            <p><strong>ATT&CK:</strong> <a href="https://attack.mitre.org/techniques/T1110/003/" target="_blank" rel="noopener">T1110.003</a></p>
             <p><strong>Limitation:</strong> Legitimate admin testing may look similar</p>
           </div>
           <div class="card fade-in">
             <h3>SuspiciousPowerShellRule</h3>
             <p><strong>Detects:</strong> Encoded commands, bypass flags</p>
-            <p><strong>ATT&CK:</strong> T1059.001</p>
+            <p><strong>ATT&CK:</strong> <a href="https://attack.mitre.org/techniques/T1059/001/" target="_blank" rel="noopener">T1059.001</a></p>
             <p><strong>Limitation:</strong> Benign admin PowerShell can contain encoded commands</p>
           </div>
           <div class="card fade-in">
             <h3>SuspiciousProcessTreeRule</h3>
             <p><strong>Detects:</strong> Unusual parent-child process relations</p>
-            <p><strong>ATT&CK:</strong> T1059</p>
+            <p><strong>ATT&CK:</strong> <a href="https://attack.mitre.org/techniques/T1059/" target="_blank" rel="noopener">T1059</a></p>
             <p><strong>Limitation:</strong> Legitimate software installers may spawn child processes</p>
           </div>
           <div class="card fade-in">
             <h3>C2BeaconRule</h3>
             <p><strong>Detects:</strong> Periodic beacon-like traffic</p>
-            <p><strong>ATT&CK:</strong> T1071</p>
+            <p><strong>ATT&CK:</strong> <a href="https://attack.mitre.org/techniques/T1071/" target="_blank" rel="noopener">T1071</a></p>
             <p><strong>Limitation:</strong> Benign periodic HTTPS traffic can trigger false positives</p>
           </div>
           <div class="card fade-in">
             <h3>WindowsCommandShellRule</h3>
             <p><strong>Detects:</strong> Suspicious cmd.exe from Office/script-host parents</p>
-            <p><strong>ATT&CK:</strong> T1059.003</p>
+            <p><strong>ATT&CK:</strong> <a href="https://attack.mitre.org/techniques/T1059/003/" target="_blank" rel="noopener">T1059.003</a></p>
             <p><strong>Status:</strong> Implemented and tested — unvalidated (independent evaluation pending)</p>
           </div>
         </div>
+        <p style="color: var(--text-muted); font-size: 0.875rem; text-align: center; margin-top: var(--space-lg); margin-bottom: var(--space-lg);">
+          <span class="badge badge-v20">MITRE ATT&amp;CK Enterprise v20</span>
+        </p>
         <div class="callout callout-info">
           <h3>All detection runs in Python</h3>
           <p>No JavaScript detection engine. Results are computed by the Python CLI and exported as static JSON for public display. See the <a href="detection-showcase.html">detection engineering showcase</a> for real Python detection results exported from synthetic data, including rule catalog and evaluation metrics.</p>

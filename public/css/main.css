@@ -748,6 +748,12 @@ tr:hover {
   border: 1px solid rgba(239, 68, 68, 0.2);
 }
 
+.badge-v20 {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--blue);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
 /* ===== Footer ===== */
 footer {
   margin-top: var(--space-3xl);
