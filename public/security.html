@@ -6,8 +6,15 @@
   <title>Security &amp; privacy — SentinelForge</title>
   <meta name="description" content="Design decisions and honest limitations for the local dashboard and public demo.">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="canonical" href="https://sadashivpole.github.io/sentinelforge-ai/security.html">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/chat-widget.css">
+  <meta property="og:title" content="Security &amp; privacy — SentinelForge">
+  <meta property="og:description" content="Design decisions and honest limitations for the local dashboard and public demo.">
+  <meta property="og:url" content="https://sadashivpole.github.io/sentinelforge-ai/security.html">
+  <meta property="og:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -37,7 +44,7 @@
       <div class="nav-actions">
         <button class="btn-support" id="support-btn" aria-label="Open AI support assistant">
           <span>Support</span>
-          <span style="width:16px;height:16px;border-radius:50%;background:var(--forge-cyan);color:var(--text-on-cyan);display:flex;align-items:center;justify-content:center;font-size:0.625rem;font-weight:700;">?</span>
+          <span style="width:16px;height:16px;border-radius:50%;background:var(--cyan);color:var(--text-on-cyan);display:flex;align-items:center;justify-content:center;font-size:0.625rem;font-weight:700;">?</span>
         </button>
       </div>
     </div>
@@ -50,27 +57,27 @@
           <p>Design decisions and honest limitations for the local dashboard and public demo.</p>
         </div>
         <div class="cards-grid">
-          <div class="card">
+          <div class="card fade-in">
             <h3>Localhost-only binding</h3>
             <p>The dashboard binds to 127.0.0.1 only by default — never 0.0.0.0.</p>
           </div>
-          <div class="card">
+          <div class="card fade-in">
             <h3>No wildcard CORS</h3>
             <p>Same-origin access only. No cross-origin exposure.</p>
           </div>
-          <div class="card">
+          <div class="card fade-in">
             <h3>No shell execution</h3>
             <p>No arbitrary shell execution or filesystem path traversal from the dashboard.</p>
           </div>
-          <div class="card">
+          <div class="card fade-in">
             <h3>No credentials in source</h3>
             <p>Configuration uses SENTINELFORGE_* environment variables only.</p>
           </div>
-          <div class="card">
+          <div class="card fade-in">
             <h3>Sanitized errors</h3>
             <p>Error messages exclude raw event data.</p>
           </div>
-          <div class="card">
+          <div class="card fade-in">
             <h3>Read-only endpoints</h3>
             <p>All dashboard endpoints are read-only — no state-changing operations.</p>
           </div>
@@ -86,7 +93,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <h3>Sentinel<span style="color: var(--forge-cyan);">Forge</span></h3>
+          <h3>Sentinel<span>Forge</span></h3>
           <p>Evidence-first detection engineering platform for SOC analysts. Open prototype — not a production SIEM.</p>
         </div>
         <div class="footer-links">

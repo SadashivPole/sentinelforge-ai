@@ -6,8 +6,15 @@
   <title>Detection engineering showcase — SentinelForge</title>
   <meta name="description" content="Real Python detection engine results exported from synthetic data — no live detection, no real logs.">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="canonical" href="https://sadashivpole.github.io/sentinelforge-ai/detection-showcase.html">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/chat-widget.css">
+  <meta property="og:title" content="Detection engineering showcase — SentinelForge">
+  <meta property="og:description" content="Real Python detection engine results exported from synthetic data — no live detection, no real logs.">
+  <meta property="og:url" content="https://sadashivpole.github.io/sentinelforge-ai/detection-showcase.html">
+  <meta property="og:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -42,13 +49,13 @@
         <div class="section-header">
           <h1>Detection engineering showcase</h1>
           <p>Real results from the SentinelForge Python detection engine, exported from a synthetic dataset and presented as static, precomputed output. No live detection runs in the browser.</p>
-          <div class="card" style="border-left: 3px solid var(--forge-cyan); margin-top: var(--space-lg);">
+          <div class="card callout-info">
             <h3 style="margin-top: 0;">How this was generated</h3>
-            <ol style="color: var(--text-secondary); line-height: 1.7; margin: var(--space-sm) 0; padding-left: 1.25rem;">
-              <li>Generated 22 synthetic security events using the SentinelForge dataset generator.</li>
-              <li>Ingested and normalized the events through the real Python CLI (<code>sentinelforge ingest</code>).</li>
-              <li>Ran the Python detection engine (<code>sentinelforge detect</code>) producing 5 alerts.</li>
-              <li>Exported sanitized detection results to static JSON for public display.</li>
+            <ol style="color: var(--text-muted); line-height: 1.7; margin: var(--space-sm) 0; padding-left: 1.25rem;">
+              <li style="margin-bottom: var(--space-sm);">Generated 22 synthetic security events using the SentinelForge dataset generator.</li>
+              <li style="margin-bottom: var(--space-sm);">Ingested and normalized the events through the real Python CLI (<code>sentinelforge ingest</code>).</li>
+              <li style="margin-bottom: var(--space-sm);">Ran the Python detection engine (<code>sentinelforge detect</code>) producing 5 alerts.</li>
+              <li style="margin-bottom: var(--space-sm);">Exported sanitized detection results to static JSON for public display.</li>
               <li>The browser renders only the exported JSON — no detection logic runs client-side.</li>
             </ol>
           </div>
@@ -60,51 +67,51 @@
         </div>
 
         <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-lg);">
-          <div class="card">
+          <div class="card fade-in">
             <h3>Password Spray — 203.0.113.45</h3>
             <p><strong>Rule:</strong> PasswordSprayRule</p>
             <p><strong>Severity:</strong> High</p>
-            <p><strong>MITRE ATT&amp;CK:</strong> T1110.003 (Credential Access)</p>
+            <p><strong>MITRE ATT&CK:</strong> T1110.003 (Credential Access)</p>
             <p><strong>Evidence:</strong> 5 failed logins against 4 usernames</p>
             <p><strong>Source:</strong> 203.0.113.45 → host 10.0.1.50</p>
             <p style="font-size: 0.875rem; color: var(--text-muted);">Usernames: admin, root, test, guest</p>
           </div>
 
-          <div class="card">
+          <div class="card fade-in">
             <h3>Password Spray — 198.51.100.77</h3>
             <p><strong>Rule:</strong> PasswordSprayRule</p>
             <p><strong>Severity:</strong> High</p>
-            <p><strong>MITRE ATT&amp;CK:</strong> T1110.003 (Credential Access)</p>
+            <p><strong>MITRE ATT&CK:</strong> T1110.003 (Credential Access)</p>
             <p><strong>Evidence:</strong> 5 failed logins against 5 usernames</p>
             <p><strong>Source:</strong> 198.51.100.77 → host 10.0.1.100</p>
             <p style="font-size: 0.875rem; color: var(--text-muted);">Usernames: alice, bob, charlie, diana, eve</p>
           </div>
 
-          <div class="card">
+          <div class="card fade-in">
             <h3>Suspicious PowerShell — encoded command</h3>
             <p><strong>Rule:</strong> SuspiciousPowerShellRule</p>
             <p><strong>Severity:</strong> High</p>
-            <p><strong>MITRE ATT&amp;CK:</strong> T1059.001 (Execution)</p>
+            <p><strong>MITRE ATT&CK:</strong> T1059.001 (Execution)</p>
             <p><strong>Indicator:</strong> encoded_command</p>
             <p><strong>Host:</strong> 10.0.1.200, user: svc_deploy</p>
             <p style="font-size: 0.875rem; color: var(--text-muted);">powershell.exe -EncodedCommand ...</p>
           </div>
 
-          <div class="card">
+          <div class="card fade-in">
             <h3>Suspicious PowerShell — execution policy bypass</h3>
             <p><strong>Rule:</strong> SuspiciousPowerShellRule</p>
             <p><strong>Severity:</strong> High</p>
-            <p><strong>MITRE ATT&amp;CK:</strong> T1059.001 (Execution)</p>
+            <p><strong>MITRE ATT&CK:</strong> T1059.001 (Execution)</p>
             <p><strong>Indicator:</strong> execution_policy_bypass</p>
             <p><strong>Host:</strong> 10.0.1.200, user: svc_deploy</p>
             <p style="font-size: 0.875rem; color: var(--text-muted);">powershell.exe -ExecutionPolicy Bypass ...</p>
           </div>
 
-          <div class="card">
+          <div class="card fade-in">
             <h3>Suspicious PowerShell — download and execute</h3>
             <p><strong>Rule:</strong> SuspiciousPowerShellRule</p>
             <p><strong>Severity:</strong> High</p>
-            <p><strong>MITRE ATT&amp;CK:</strong> T1059.001 (Execution)</p>
+            <p><strong>MITRE ATT&CK:</strong> T1059.001 (Execution)</p>
             <p><strong>Indicator:</strong> download_and_execute</p>
             <p><strong>Host:</strong> 10.0.1.75, user: jdoe</p>
             <p style="font-size: 0.875rem; color: var(--text-muted);">powershell.exe -nop -w hidden -c IEX(...)</p>
@@ -113,98 +120,108 @@
 
         <div class="section-header" style="margin-top: var(--space-xl);">
           <h2>Detection rule catalog</h2>
-          <p>All five deterministic Python detection rules implemented in <code>sentinelforge/detection/</code>.</p>
+          <p>All six deterministic Python detection rules implemented in <code>sentinelforge/detection/</code>.</p>
         </div>
 
-        <table class="table-wrapper">
-          <thead>
-            <tr>
-              <th>Rule</th>
-              <th>Detects</th>
-              <th>MITRE ATT&amp;CK</th>
-              <th>Known limitation</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>FailedLoginBurstRule</td>
-              <td>Rapid failed auth from a single source</td>
-              <td>T1110.001</td>
-              <td>Requires threshold tuning per environment</td>
-            </tr>
-            <tr>
-              <td>PasswordSprayRule</td>
-              <td>Auth attempts across many accounts from one source</td>
-              <td>T1110.003</td>
-              <td>Legitimate admin testing may look similar</td>
-            </tr>
-            <tr>
-              <td>SuspiciousPowerShellRule</td>
-              <td>Encoded commands, bypass flags, download-and-execute</td>
-              <td>T1059.001</td>
-              <td>Benign admin PowerShell can contain encoded commands</td>
-            </tr>
-            <tr>
-              <td>SuspiciousProcessTreeRule</td>
-              <td>Unusual parent-child process relations</td>
-              <td>T1059</td>
-              <td>Legitimate software installers may spawn child processes</td>
-            </tr>
-            <tr>
-              <td>C2BeaconRule</td>
-              <td>Periodic beacon-like network traffic</td>
-              <td>T1071</td>
-              <td>Benign periodic HTTPS traffic can trigger false positives</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule</th>
+                <th>Detects</th>
+                <th>MITRE ATT&CK</th>
+                <th>Known limitation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FailedLoginBurstRule</td>
+                <td>Rapid failed auth from a single source</td>
+                <td>T1110.001</td>
+                <td>Requires threshold tuning per environment</td>
+              </tr>
+              <tr>
+                <td>PasswordSprayRule</td>
+                <td>Auth attempts across many accounts from one source</td>
+                <td>T1110.003</td>
+                <td>Legitimate admin testing may look similar</td>
+              </tr>
+              <tr>
+                <td>SuspiciousPowerShellRule</td>
+                <td>Encoded commands, bypass flags, download-and-execute</td>
+                <td>T1059.001</td>
+                <td>Benign admin PowerShell can contain encoded commands</td>
+              </tr>
+              <tr>
+                <td>SuspiciousProcessTreeRule</td>
+                <td>Unusual parent-child process relations</td>
+                <td>T1059</td>
+                <td>Legitimate software installers may spawn child processes</td>
+              </tr>
+              <tr>
+                <td>C2BeaconRule</td>
+                <td>Periodic beacon-like network traffic</td>
+                <td>T1071</td>
+                <td>Benign periodic HTTPS traffic can trigger false positives</td>
+              </tr>
+              <tr>
+                <td>WindowsCommandShellRule</td>
+                <td>Suspicious cmd.exe from Office/script-host parents</td>
+                <td>T1059.003</td>
+                <td>Implemented and tested — unvalidated (independent evaluation pending)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div class="section-header" style="margin-top: var(--space-xl);">
           <h2>Evaluation metrics</h2>
           <p>Real evaluation results from the SentinelForge independent evaluation on 54 labeled synthetic events.</p>
         </div>
 
-        <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-lg);">
-          <div class="card">
-            <h3 style="margin: 0 0 var(--space-sm); font-size: 0.875rem; color: var(--text-secondary);">Dataset size</h3>
-            <p style="font-size: 1.75rem; margin: 0; font-weight: 700; color: var(--forge-cyan);">54 events</p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Dataset size</div>
+            <div class="stat-value">54 events</div>
           </div>
-          <div class="card">
-            <h3 style="margin: 0 0 var(--space-sm); font-size: 0.875rem; color: var(--text-secondary);">True positives</h3>
-            <p style="font-size: 1.75rem; margin: 0; font-weight: 700; color: var(--forge-cyan);">30</p>
+          <div class="stat-card">
+            <div class="stat-label">True positives</div>
+            <div class="stat-value">30</div>
           </div>
-          <div class="card">
-            <h3 style="margin: 0 0 var(--space-sm); font-size: 0.875rem; color: var(--text-secondary);">False positives</h3>
-            <p style="font-size: 1.75rem; margin: 0; font-weight: 700; color: var(--alert-red);">18</p>
+          <div class="stat-card">
+            <div class="stat-label">False positives</div>
+            <div class="stat-value" style="color: var(--red);">18</div>
           </div>
-          <div class="card">
-            <h3 style="margin: 0 0 var(--space-sm); font-size: 0.875rem; color: var(--text-secondary);">False negatives</h3>
-            <p style="font-size: 1.75rem; margin: 0; font-weight: 700; color: var(--forge-cyan);">0</p>
+          <div class="stat-card">
+            <div class="stat-label">False negatives</div>
+            <div class="stat-value">0</div>
           </div>
         </div>
 
-        <table class="table-wrapper">
-          <thead>
-            <tr><th>Metric</th><th>Value</th><th>Definition</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Precision</td><td>0.6250</td><td>TP / (TP + FP) = 30 / 48</td></tr>
-            <tr><td>Recall</td><td>1.0000</td><td>TP / (TP + FN) = 30 / 30</td></tr>
-            <tr><td>F1 score</td><td>0.7692</td><td>Harmonic mean of precision and recall</td></tr>
-            <tr><td>False positive rate</td><td>0.7500</td><td>FP / (FP + TN) = 18 / 24 (TN = 6)</td></tr>
-            <tr><td>False negative rate</td><td>0.0000</td><td>FN / (FN + TP) = 0 / 30</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Metric</th><th>Value</th><th>Definition</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Precision</td><td>0.6250</td><td>TP / (TP + FP) = 30 / 48</td></tr>
+              <tr><td>Recall</td><td>1.0000</td><td>TP / (TP + FN) = 30 / 30</td></tr>
+              <tr><td>F1 score</td><td>0.7692</td><td>Harmonic mean of precision and recall</td></tr>
+              <tr><td>False positive rate</td><td>0.7500</td><td>FP / (FP + TN) = 18 / 24 (TN = 6)</td></tr>
+              <tr><td>False negative rate</td><td>0.0000</td><td>FN / (FN + TP) = 0 / 30</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-        <div class="card" style="margin-top: var(--space-lg); border-left: 3px solid var(--alert-red);">
+        <div class="card callout-warning" style="margin-top: var(--space-lg);">
           <h3 style="margin-top: 0;">Known limitation — C2 beaconing vs benign traffic</h3>
-          <p style="color: var(--text-secondary); margin: var(--space-sm) 0;">
+          <p style="color: var(--text-muted); margin: var(--space-sm) 0;">
             All 18 false positives originated from C2BeaconRule flagging benign periodic HTTPS traffic (software updates, EDR heartbeats, monitoring telemetry). C2BeaconRule cannot reliably distinguish benign periodic traffic from low-frequency C2 beaconing because both produce regular periodic connections. Available telemetry (interval, port, protocol, process, destination IP) cannot reliably distinguish them. All other detection rules produced zero false positives. Analyst investigation with destination reputation and process context is required.
           </p>
         </div>
 
         <div style="margin-top: var(--space-lg); color: var(--text-muted); font-size: 0.875rem;">
-          <p><strong>Export source:</strong> <code>public/demo/data/detection-showcase.json</code></p>
+          <p><strong>Export source:</strong> <code>/demo/data/detection-showcase.json</code></p>
           <p><strong>Pipeline:</strong> <code>sentinelforge ingest</code> → <code>sentinelforge detect</code> → static JSON export</p>
           <p><strong>Data classification:</strong> Synthetic test data only. External source IPs use RFC 5737 TEST-NET ranges (203.0.113.45, 198.51.100.77). Internal host IPs use RFC 1918 private ranges (10.0.1.x). No real SOC data, no credentials, no production logs.</p>
         </div>

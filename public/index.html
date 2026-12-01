@@ -6,12 +6,16 @@
   <title>SentinelForge — SOC Detection Engineering Platform</title>
   <meta name="description" content="Evidence-first detection engineering platform for SOC analysts. Synthetic data only — not a production SIEM.">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="canonical" href="https://sadashivpole.github.io/sentinelforge-ai/">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/chat-widget.css">
   <meta property="og:title" content="SentinelForge — SOC Detection Engineering Platform">
-  <meta property="og:description" content="Evidence-first detection engineering platform for SOC analysts.">
-  <meta property="og:image" content="img/social-preview.svg">
+  <meta property="og:description" content="Evidence-first detection engineering platform for SOC analysts. Synthetic data only — not a production SIEM.">
+  <meta property="og:url" content="https://sadashivpole.github.io/sentinelforge-ai/">
+  <meta property="og:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -41,7 +45,7 @@
       <div class="nav-actions">
         <button class="btn-support" id="support-btn" aria-label="Open AI support assistant">
           <span>Support</span>
-          <span style="width:16px;height:16px;border-radius:50%;background:var(--forge-cyan);color:var(--text-on-cyan);display:flex;align-items:center;justify-content:center;font-size:0.625rem;font-weight:700;">?</span>
+          <span style="width:16px;height:16px;border-radius:50%;background:var(--cyan);color:var(--text-on-cyan);display:flex;align-items:center;justify-content:center;font-size:0.625rem;font-weight:700;">?</span>
         </button>
       </div>
     </div>
@@ -50,14 +54,14 @@
     <section class="section hero">
       <div class="container">
         <div class="hero-badge">Open prototype · Local-first · Synthetic data only</div>
-        <h1>Evidence-first detection engineering, built for <span style="color: var(--forge-cyan);">SOC</span> teams</h1>
-        <p>A local-first Python platform for building, testing, and evaluating detection rules. Every alert cites the exact raw log line it was derived from. No telemetry upload. No credentials in source. No JavaScript detection engine — all detection runs in Python.</p>
+        <h1>Evidence-first detection engineering, built for <span class="grad">SOC teams</span></h1>
+        <p>A local-first Python platform for building, testing, and evaluating detection rules. Every alert cites the exact raw log line it was derived from. No telemetry upload. No credentials in source. All detection runs in Python.</p>
         <div class="hero-actions">
           <a href="demo.html" class="btn btn-primary">Explore Interactive Demo</a>
           <a href="https://github.com/SadashivPole/sentinelforge-ai" target="_blank" rel="noopener" class="btn btn-ghost">View GitHub Repository</a>
           <a href="installation.html" class="btn btn-secondary">Get Started</a>
         </div>
-        <div class="hero-visual">
+        <div class="hero-visual fade-in">
           <img src="img/social-preview.svg" alt="SentinelForge brand preview" width="800" height="420">
         </div>
       </div>
@@ -109,52 +113,72 @@
       <div class="container">
         <div class="section-header">
           <span class="section-label">Detection Rules</span>
-          <h2>Five deterministic Python detection rules</h2>
+          <h2>Six deterministic Python detection rules</h2>
           <p>All detection logic runs in Python. Each alert cites its source event with full evidence correlation.</p>
         </div>
         <div class="cards-grid">
-          <div class="card card-feature">
-            <div class="card-icon">🔐</div>
+          <div class="card fade-in">
+            <div class="card-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
             <div>
               <h3>FailedLoginBurstRule</h3>
               <p>Detects rapid failed authentication attempts from a single source.</p>
-              <span class="badge badge-cyan">MITRE T1110.001</span>
+              <span class="badge badge-blue">MITRE T1110.001</span>
             </div>
           </div>
-          <div class="card card-feature">
-            <div class="card-icon">🌐</div>
+          <div class="card fade-in">
+            <div class="card-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
             <div>
               <h3>PasswordSprayRule</h3>
               <p>Detects authentication attempts across many accounts from one source IP.</p>
-              <span class="badge badge-cyan">MITRE T1110.003</span>
+              <span class="badge badge-blue">MITRE T1110.003</span>
             </div>
           </div>
-          <div class="card card-feature">
-            <div class="card-icon">⚡</div>
+          <div class="card fade-in">
+            <div class="card-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 0L21 4l-3 3-3-3L12 3l3 3-3 3L6 3z"/></svg>
+            </div>
             <div>
               <h3>SuspiciousPowerShellRule</h3>
               <p>Flags encoded commands, execution policy bypass, and download-and-execute patterns.</p>
-              <span class="badge badge-cyan">MITRE T1059.001</span>
+              <span class="badge badge-violet">MITRE T1059.001</span>
             </div>
           </div>
-          <div class="card card-feature">
-            <div class="card-icon">🌳</div>
+          <div class="card fade-in">
+            <div class="card-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
             <div>
               <h3>SuspiciousProcessTreeRule</h3>
               <p>Identifies unusual parent-child process relationships.</p>
-              <span class="badge badge-cyan">MITRE T1059</span>
+              <span class="badge badge-pink">MITRE T1059</span>
             </div>
           </div>
-          <div class="card card-feature">
-            <div class="card-icon">📡</div>
+          <div class="card fade-in">
+            <div class="card-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
             <div>
               <h3>C2BeaconRule</h3>
               <p>Statistical beaconing on connection intervals — with known false-positive limitations.</p>
               <span class="badge badge-amber">MITRE T1071</span>
             </div>
           </div>
+          <div class="card fade-in">
+            <div class="card-icon">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <h3>WindowsCommandShellRule</h3>
+              <p>Suspicious cmd.exe execution from Office/script-host parents with download/execution indicators.</p>
+              <span class="badge badge-violet">MITRE T1059.003</span>
+            </div>
+          </div>
         </div>
-        <p style="color: var(--text-muted); font-size: 0.875rem; text-align: center; margin-top: var(--space-lg);">See the <a href="detection-showcase.html" style="color: var(--forge-cyan);">detection engineering showcase</a> for real exported results, rule catalog, and evaluation metrics.</p>
+        <p style="color: var(--text-muted); font-size: 0.875rem; text-align: center; margin-top: var(--space-lg);">See the <a href="detection-showcase.html" style="color: var(--cyan);">detection engineering showcase</a> for real exported results, rule catalog, and evaluation metrics.</p>
       </div>
     </section>
     <section class="section tight">
@@ -163,11 +187,11 @@
           <div class="content">
             <h2>Evidence-first investigation</h2>
             <p>Every SentinelForge alert is derived from preserved raw logs. The detection engine does not invent indicators — it surfaces findings that analysts can trace back to the exact source line. Humans act; the agent only surfaces.</p>
-            <ul style="color: var(--text-secondary); line-height: 1.8; margin: var(--space-md) 0; padding-left: 1.25rem;">
-              <li><strong>Raw log preservation:</strong> Original payloads stored verbatim alongside normalized events.</li>
-              <li><strong>Evidence correlation:</strong> Detections linked to source events via the evidence table.</li>
-              <li><strong>No automatic remediation:</strong> The agent surfaces findings; humans decide.</li>
-              <li><strong>No execution of log content:</strong> Command strings are inspected as text, never executed.</li>
+            <ul style="color: var(--text-muted); line-height: 1.8; margin: var(--space-md) 0; padding-left: 1.25rem;">
+              <li style="display: flex; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-sm);"><span style="color: var(--cyan);">●</span><strong>Raw log preservation:</strong> Original payloads stored verbatim alongside normalized events.</li>
+              <li style="display: flex; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-sm);"><span style="color: var(--cyan);">●</span><strong>Evidence correlation:</strong> Detections linked to source events via the evidence table.</li>
+              <li style="display: flex; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-sm);"><span style="color: var(--cyan);">●</span><strong>No automatic remediation:</strong> The agent surfaces findings; humans decide.</li>
+              <li style="display: flex; align-items: flex-start; gap: var(--space-sm);"><span style="color: var(--cyan);">●</span><strong>No execution of log content:</strong> Command strings are inspected as text, never executed.</li>
             </ul>
           </div>
           <div class="visual">
@@ -225,10 +249,10 @@ pip install .
 sentinelforge --help</code></pre>
           </div>
           <div class="visual">
-            <div class="card" style="border-left: 3px solid var(--forge-cyan);">
+            <div class="card">
               <h3 style="margin-top: 0;">Local dashboard</h3>
-              <p style="color: var(--text-secondary); font-size: 0.875rem; margin: var(--space-sm) 0;">After ingesting data, start the read-only local dashboard:</p>
-              <pre style="font-size: 0.85rem; background: var(--bg); padding: var(--space-sm); border-radius: var(--radius); margin: var(--space-sm) 0;">sentinelforge dashboard --db-path data/sentinelforge.db</pre>
+              <p style="color: var(--text-muted); font-size: 0.875rem; margin: var(--space-sm) 0;">After ingesting data, start the read-only local dashboard:</p>
+              <pre style="font-size: 0.85rem; background: var(--surface-2); padding: var(--space-sm); border-radius: var(--radius-sm); margin: var(--space-sm) 0;">sentinelforge dashboard --db-path data/sentinelforge.db</pre>
               <p style="color: var(--text-muted); font-size: 0.8125rem; margin-top: var(--space-sm);">Binds to 127.0.0.1:8080 only. Never exposed publicly.</p>
             </div>
           </div>
@@ -254,7 +278,7 @@ sentinelforge --help</code></pre>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <h3>Sentinel<span style="color: var(--forge-cyan);">Forge</span></h3>
+          <h3>Sentinel<span>Forge</span></h3>
           <p>Evidence-first detection engineering platform for SOC analysts. Open prototype — not a production SIEM.</p>
         </div>
         <div class="footer-links">

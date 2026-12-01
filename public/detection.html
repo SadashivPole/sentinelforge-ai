@@ -4,10 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detection engineering — SentinelForge</title>
-  <meta name="description" content="Five deterministic Python detection rules with explainable results.">
+  <meta name="description" content="Six deterministic Python detection rules with explainable results.">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="canonical" href="https://sadashivpole.github.io/sentinelforge-ai/detection.html">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/chat-widget.css">
+  <meta property="og:title" content="Detection engineering — SentinelForge">
+  <meta property="og:description" content="Six deterministic Python detection rules with explainable results.">
+  <meta property="og:url" content="https://sadashivpole.github.io/sentinelforge-ai/detection.html">
+  <meta property="og:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -37,7 +44,7 @@
       <div class="nav-actions">
         <button class="btn-support" id="support-btn" aria-label="Open AI support assistant">
           <span>Support</span>
-          <span style="width:16px;height:16px;border-radius:50%;background:var(--forge-cyan);color:var(--text-on-cyan);display:flex;align-items:center;justify-content:center;font-size:0.625rem;font-weight:700;">?</span>
+          <span style="width:16px;height:16px;border-radius:50%;background:var(--cyan);color:var(--text-on-cyan);display:flex;align-items:center;justify-content:center;font-size:0.625rem;font-weight:700;">?</span>
         </button>
       </div>
     </div>
@@ -47,19 +54,45 @@
       <div class="container">
         <div class="section-header">
           <h1>Detection engineering</h1>
-          <p>Five deterministic Python detection rules with explainable results.</p>
+          <p>Six deterministic Python detection rules with explainable results.</p>
         </div>
-        <div class="table-wrapper">
-          <table>
-            <thead><tr><th>Rule</th><th>Detects</th><th>ATT&CK</th><th>Known limitation</th></tr></thead>
-            <tbody>
-              <tr><td>FailedLoginBurstRule</td><td>Rapid failed auth from single source</td><td>T1110.001</td><td>Requires threshold tuning per environment</td></tr>
-              <tr><td>PasswordSprayRule</td><td>Auth attempts across many accounts</td><td>T1110.003</td><td>Legitimate admin testing may look similar</td></tr>
-              <tr><td>SuspiciousPowerShellRule</td><td>Encoded commands, bypass flags</td><td>T1059.001</td><td>Benign admin PowerShell can contain encoded commands</td></tr>
-              <tr><td>SuspiciousProcessTreeRule</td><td>Unusual parent-child process relations</td><td>T1059</td><td>Legitimate software installers may spawn child processes</td></tr>
-              <tr><td>C2BeaconRule</td><td>Periodic beacon-like traffic</td><td>T1071</td><td>Benign periodic HTTPS traffic can trigger false positives</td></tr>
-            </tbody>
-          </table>
+        <div class="cards-grid">
+          <div class="card fade-in">
+            <h3>FailedLoginBurstRule</h3>
+            <p><strong>Detects:</strong> Rapid failed auth from single source</p>
+            <p><strong>ATT&CK:</strong> T1110.001</p>
+            <p><strong>Limitation:</strong> Requires threshold tuning per environment</p>
+          </div>
+          <div class="card fade-in">
+            <h3>PasswordSprayRule</h3>
+            <p><strong>Detects:</strong> Auth attempts across many accounts</p>
+            <p><strong>ATT&CK:</strong> T1110.003</p>
+            <p><strong>Limitation:</strong> Legitimate admin testing may look similar</p>
+          </div>
+          <div class="card fade-in">
+            <h3>SuspiciousPowerShellRule</h3>
+            <p><strong>Detects:</strong> Encoded commands, bypass flags</p>
+            <p><strong>ATT&CK:</strong> T1059.001</p>
+            <p><strong>Limitation:</strong> Benign admin PowerShell can contain encoded commands</p>
+          </div>
+          <div class="card fade-in">
+            <h3>SuspiciousProcessTreeRule</h3>
+            <p><strong>Detects:</strong> Unusual parent-child process relations</p>
+            <p><strong>ATT&CK:</strong> T1059</p>
+            <p><strong>Limitation:</strong> Legitimate software installers may spawn child processes</p>
+          </div>
+          <div class="card fade-in">
+            <h3>C2BeaconRule</h3>
+            <p><strong>Detects:</strong> Periodic beacon-like traffic</p>
+            <p><strong>ATT&CK:</strong> T1071</p>
+            <p><strong>Limitation:</strong> Benign periodic HTTPS traffic can trigger false positives</p>
+          </div>
+          <div class="card fade-in">
+            <h3>WindowsCommandShellRule</h3>
+            <p><strong>Detects:</strong> Suspicious cmd.exe from Office/script-host parents</p>
+            <p><strong>ATT&CK:</strong> T1059.003</p>
+            <p><strong>Status:</strong> Implemented and tested — unvalidated (independent evaluation pending)</p>
+          </div>
         </div>
         <div class="callout callout-info">
           <h3>All detection runs in Python</h3>
@@ -75,7 +108,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <h3>Sentinel<span style="color: var(--forge-cyan);">Forge</span></h3>
+          <h3>Sentinel<span>Forge</span></h3>
           <p>Evidence-first detection engineering platform for SOC analysts. Open prototype — not a production SIEM.</p>
         </div>
         <div class="footer-links">
