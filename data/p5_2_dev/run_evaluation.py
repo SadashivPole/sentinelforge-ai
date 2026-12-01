@@ -66,8 +66,7 @@ def main() -> None:
     rule = WindowsCommandShellRule()
     events: list[NormalizedEvent] = []
     expected_suspicious_event_ids: set[str] = set()
-    expected_child_map: dict[tuple[str, int], str] = {}
-    scenario_results: list[dict] = []
+    scenario_by_event_id: dict[str, dict] = {}
 
     # Build events from all scenarios
     all_scenarios = gt["suspicious_scenarios"] + gt["benign_scenarios"]
@@ -79,25 +78,17 @@ def main() -> None:
             parent_event = _event_from_scenario(parent)
             events.append(parent_event)
 
-        child_key = (sc["child"]["host"], sc["child"]["pid"])
-        expected_child_map[child_key] = sc["child"]["event_id"]
+        child_event_id = sc["child"]["event_id"]
+        scenario_by_event_id[child_event_id] = sc
         if sc.get("expected_alert"):
-            expected_suspicious_event_ids.add(sc["child"]["event_id"])
+            expected_suspicious_event_ids.add(child_event_id)
 
     # Run detection
     results = rule.evaluate(events)
 
     # ------------------------------------------------------------------
-    # Event-level metrics
-    #   Expected suspicious child event IDs come from scenarios with
-    #   expected_alert: true. Detected child event IDs come from matching
-    #   alert metadata (child_host + child_pid) to those expected events.
-    # ------------------------------------------------------------------
-    detected_child_event_ids: set[str] = set()
-
-    # ------------------------------------------------------------------
     # Alert-level metrics
-    #   TP: alert matched to an expected suspicious scenario.
+    #   TP: alert matched to an expected suspicious scenario (unique event).
     #   FP: alert matched to a benign scenario or to no scenario.
     #   Unassessed: alert that cannot be matched to any known event.
     # ------------------------------------------------------------------
@@ -106,27 +97,57 @@ def main() -> None:
     fp = 0
     unassessed = 0
 
-    for r in alerts:
-        key = (r.metadata.get("child_host"), r.metadata.get("child_pid"))
-        if key in expected_child_map:
-            detected_child_event_ids.add(expected_child_map[key])
-            # Classify as TP only if the scenario expected an alert.
-            for s in all_scenarios:
-                if s["child"]["event_id"] == expected_child_map[key]:
-                    if s.get("expected_alert"):
-                        tp += 1
-                    else:
-                        fp += 1
-                    break
-        else:
-            unassessed += 1
+    # Track which expected events were detected (deduplicated by event_id)
+    detected_child_event_ids: set[str] = set()
+    # Track which alert evidence event_ids we've already counted
+    counted_alert_event_ids: set[str] = set()
 
+    for r in alerts:
+        # Extract exact child event identity from evidence.
+        # Evidence contains both parent and child events; try each evidence
+        # entry's event_id against ground truth scenario event_ids.
+        child_event_id = None
+        for ev in r.evidence:
+            if ev.event_id in scenario_by_event_id:
+                child_event_id = ev.event_id
+                break
+        if child_event_id is None:
+            # No evidence event matches any ground truth event — unknown alert.
+            unassessed += 1
+            continue
+
+        # Duplicate alert for an already-counted event — skip to avoid
+        # inflating counts.
+        if child_event_id in counted_alert_event_ids:
+            continue
+        counted_alert_event_ids.add(child_event_id)
+
+        scenario = scenario_by_event_id.get(child_event_id)
+        if scenario is None:
+            # Alert references an event not in ground truth — unknown alert.
+            unassessed += 1
+            continue
+
+        if scenario.get("expected_alert"):
+            tp += 1
+            detected_child_event_ids.add(child_event_id)
+        else:
+            fp += 1
+
+    # ------------------------------------------------------------------
+    # Event-level recall
+    #   Counts only expected suspicious event IDs that were actually detected.
+    #   Benign detections, alert-level TPs on non-suspicious events,
+    #   duplicate alerts, and reused host/PID combinations cannot inflate
+    #   recall because we match by exact child event identity from evidence.
+    # ------------------------------------------------------------------
     missed_event_ids = expected_suspicious_event_ids - detected_child_event_ids
     event_level_recall = (
         len(detected_child_event_ids) / len(expected_suspicious_event_ids)
         if expected_suspicious_event_ids
         else 0.0
     )
+
     alert_precision = tp / len(alerts) if alerts else 0.0
 
     report = {
@@ -135,6 +156,7 @@ def main() -> None:
         "expected_suspicious_events": len(expected_suspicious_event_ids),
         "detected_events": len(detected_child_event_ids),
         "missed_events": len(missed_event_ids),
+        "missed_event_ids": sorted(missed_event_ids),
         "alert_count": len(alerts),
         "true_positives": tp,
         "false_positives": fp,
@@ -144,9 +166,10 @@ def main() -> None:
         "evidence_quality": "full_raw_events_preserved",
         "metric_note": "Synthetic development metrics — not production effectiveness",
         "metric_definitions": {
-            "event_level_recall": "detected expected suspicious child event IDs / total expected suspicious child event IDs",
+            "event_level_recall": "detected expected suspicious child event IDs / total expected suspicious child event IDs (matched by exact event identity from evidence)",
             "alert_precision": "true positive alerts / total alerts",
             "unassessed_alerts": "alerts that could not be matched to any ground truth scenario",
+            "duplicate_handling": "duplicate alerts for the same event_id are counted once",
         },
     }
 

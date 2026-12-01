@@ -4,6 +4,7 @@
   "expected_suspicious_events": 5,
   "detected_events": 5,
   "missed_events": 0,
+  "missed_event_ids": [],
   "alert_count": 5,
   "true_positives": 5,
   "false_positives": 0,
@@ -13,8 +14,9 @@
   "evidence_quality": "full_raw_events_preserved",
   "metric_note": "Synthetic development metrics \u2014 not production effectiveness",
   "metric_definitions": {
-    "event_level_recall": "detected expected suspicious child event IDs / total expected suspicious child event IDs",
+    "event_level_recall": "detected expected suspicious child event IDs / total expected suspicious child event IDs (matched by exact event identity from evidence)",
     "alert_precision": "true positive alerts / total alerts",
-    "unassessed_alerts": "alerts that could not be matched to any ground truth scenario"
+    "unassessed_alerts": "alerts that could not be matched to any ground truth scenario",
+    "duplicate_handling": "duplicate alerts for the same event_id are counted once"
   }
 }
