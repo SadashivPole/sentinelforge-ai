@@ -1,7 +1,7 @@
 # SentinelForge AI — Engineering Execution Report
 
 **Project:** SentinelForge AI  
-**Location:** `C:\Users\legen\Projects\sentinelforge-ai`  
+**Location:** `<your-project-directory>`  
 **Execution Type:** Autonomous engineering implementation  
 **Date:** 2026-11-20  
 **Authorization:** User-granted implementation authority (see attached message)
@@ -258,7 +258,7 @@ A new, independently generated evaluation dataset (`evaluate_independent.py`) wa
 
 ## 13. Boundaries Respected
 
-- All work inside `C:\Users\legen\Projects\sentinelforge-ai` only
+- All work inside `<your-project-directory>` only
 - EvidenceForge not modified or accessed
 - No existing datasets, ground truth, historical reports, or databases deleted
 - No existing tests weakened, removed, or skipped

@@ -184,7 +184,7 @@ The analyst can answer:
 ## 7. How to Run
 
 ```bash
-cd C:/Users/legen/Projects/sentinelforge-ai
+cd <your-project-directory>
 
 # Run the full test suite
 python -m pytest

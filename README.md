@@ -8,8 +8,7 @@
 **Classification:** Demonstrable SOC prototype — not production-ready
 **License:** MIT
 **Python:** >=3.11
-**Tests:** 642 passed each on Python 3.11, 3.12 and 3.13 in GitHub CI.
-**Local:** 641 passed, 1 skipped on Python 3.12.10, 3.13 and 3.14.9 (Windows development host).
+**Tests:** 715 passed, 1 skipped on Python 3.14.9 (Windows development host).
 **Live website:** https://sadashivpole.github.io/sentinelforge-ai/
 
 ## Project Status
@@ -63,7 +62,7 @@ sentinelforge/
 ├── cli/                  # CLI: ingest, detect, incidents, ioc, evaluate, dashboard
 ├── ingestion/            # JSON / JSONL / Sysmon readers, normalizer, adapters/
 │   └── adapters/         # Windows Security, Linux auth, auditd telemetry adapters
-├── detection/            # 5 detection rules + rule registry, detection catalog
+├── detection/            # 6 detection rules + rule registry, detection catalog
 ├── risk/                 # Explainable risk scoring + incident correlator
 ├── storage/              # SQLite schema (v5) + repositories, incident & IOC storage
 ├── threat_intel/         # IOC validation, matching, retrospective hunting
@@ -74,19 +73,18 @@ sentinelforge/
 
 ## Detection capabilities
 
-SentinelForge normalizes JSON, JSONL, and Sysmon-style logs into a common event schema while preserving the original raw payload. Five detection rules are implemented:
+SentinelForge normalizes JSON, JSONL, and Sysmon-style logs into a common event schema while preserving the original raw payload. Six detection rules are implemented:
 
-| Rule | MITRE technique | What it detects |
-|------|-----------------|-----------------|
-| FailedLoginBurstRule | T1110 / T1110.001 | Multiple failed authentications within a window, grouped by (source IP, username, host) |
-| PasswordSprayRule | T1110.003 | Auth attempts across many usernames from a common source |
-| SuspiciousPowerShellRule | T1059.001 | Encoded commands, hidden execution, bypass, download-and-execute, obfuscation |
-| SuspiciousProcessTreeRule | T1204 / T1204.002 | Suspicious parent-child relationships (e.g., Office → PowerShell) |
-| C2BeaconRule | T1071 | Statistical beaconing on connection intervals |
+| Rule | MITRE technique | What it detects | Validation |
+|------|-----------------|-----------------|------------|
+| FailedLoginBurstRule | T1110 / T1110.001 | Multiple failed authentications within a window, grouped by (source IP, username, host) | Implemented and tested |
+| PasswordSprayRule | T1110.003 | Auth attempts across many usernames from a common source | Implemented and tested |
+| SuspiciousPowerShellRule | T1059.001 | Encoded commands, hidden execution, bypass, download-and-execute, obfuscation | Implemented and tested |
+| SuspiciousProcessTreeRule | T1204 / T1204.002 | Suspicious parent-child relationships (e.g., Office → PowerShell) | Implemented and tested |
+| C2BeaconRule | T1071 | Statistical beaconing on connection intervals | Implemented and tested |
+| WindowsCommandShellRule | T1059.003 | Suspicious cmd.exe execution from Office/script-host parents with download/execution indicators | Implemented and tested, **unvalidated** (independent evaluation pending) |
 
 Explainable risk scoring (0–100) combines severity, evidence quality, event frequency, correlation, and optional asset criticality. Risk score, evidence confidence, and detection severity are kept separate — a score is not a probability of compromise.
-
-## SOC Analyst MCP Integration
 
 SentinelForge includes an optional SOC Analyst MCP integration built on MCP SDK v2 (`mcp==2.3.0`). It is **optional**: the core installation works without it, and default installation does not pull in the MCP dependency.
 
@@ -112,7 +110,7 @@ The MCP server communicates over stdio only — no network, no HTTP, no shell ex
 
 SentinelForge groups related detections into incidents using multi-key correlation across host, user, IP, and MITRE ATT&CK technique within a configurable time window. Each incident receives a deterministic ID and an explainable rationale so reviewers can verify grouping — correlation is treated as a lead, not confirmation of an attack chain. Incidents can be listed and inspected through the CLI (`sentinelforge incidents`).
 
-A detection catalog wraps the five detection rules with metadata, MITRE ATT&CK mappings, required fields, false positives, and investigation instructions. Telemetry adapters parse Windows Security (4624/4625/4648/4672/4688), Linux authentication (sshd, sudo, su), and auditd process-execution events, returning `None` and recording warnings for missing or malformed fields rather than inventing data.
+A detection catalog wraps the six detection rules with metadata, MITRE ATT&CK mappings, required fields, false positives, and investigation instructions. Telemetry adapters parse Windows Security (4624/4625/4648/4672/4688), Linux authentication (sshd, sudo, su), and auditd process-execution events, returning `None` and recording warnings for missing or malformed fields rather than inventing data.
 
 Local-first threat intelligence supports IOC types IPv4, IPv6, domain, URL, and SHA256. Indicators are imported from bounded local CSV/JSON feeds (5 MiB file limit, 10,000-record limit) with syntax validation, conservative canonicalization, duplicate handling, and rejection reasons recorded. Source name, source reference, and provenance are preserved; confidence is stored only when supplied and never invented. Matching uses explicit structured-field extraction (IP vs source/destination addresses, hash vs process hash, domain/URL vs structured fields) rather than arbitrary substring search of serialized payloads. Retrospective hunts search previously ingested events for IOC matches and record append-only findings separate from real-time detections.
 
@@ -136,6 +134,27 @@ Detection quality is evaluated against an independently authored holdout dataset
 - Full case management and autonomous response are not implemented.
 - The public demo uses synthetic, precomputed data and performs no live detection.
 
+## Unsupported and future capabilities
+
+The following capabilities are **not implemented** in v0.1.0:
+
+- External IOC enrichment (VirusTotal, MISP, OpenCTI) — not implemented
+- Dashboard IOC view — not implemented
+- Full case management — not implemented
+- Autonomous response / automated remediation — not implemented and not planned
+- T1105 (Ingress Tool Transfer) detection — not implemented
+- DNS tunnelling detection — not implemented
+- Scheduled Task persistence detection — not implemented
+- Production SIEM deployment — not planned
+- Live production telemetry ingestion — not supported; the public demo uses synthetic precomputed data
+
+The following capabilities are planned for future releases but are not part of v0.1.0:
+
+- Independent validation of T1059.003 (Windows Command Shell) detection
+- Additional MITRE ATT&CK technique coverage beyond the six implemented rules
+- External threat intelligence feed integration
+- Distributed / multi-host deployment
+
 ## Recent improvements
 
 - SOC Analyst MCP server with seven read-only tools and Hermes integration.
@@ -148,7 +167,7 @@ Detection quality is evaluated against an independently authored holdout dataset
 - Default installation and optional MCP installation verified on clean virtual environments.
 - M8.1 evaluation: event-level evaluation and the confusion matrix now share category-matching logic (`alert_categories_match` / `CATEGORY_ALIASES`); wrong-category detections on suspicious evidence are counted as attribution errors, not true detections. Regenerated report is internally consistent: 641 suspicious events, 498 detected, 143 missed, 0.7769 recall.
 - MCP stdio: fixed tool-call parameter-model registration so all seven read-only tools invoke correctly over stdio; SQLite read-only enforcement (`mode=ro` + `PRAGMA query_only=ON`) retained.
-- Detection catalog and source adapters: catalog entries with MITRE ATT&CK metadata for all five rules; Windows Security, Linux auth, and auditd telemetry adapters.
+- Detection catalog and source adapters: catalog entries with MITRE ATT&CK metadata for all six rules; Windows Security, Linux auth, and auditd telemetry adapters.
 - Incident schema and correlation: SQLite schema v4 incidents tables, multi-key incident correlation with deterministic IDs, incidents CLI.
 - Schema v5 and additive migration: IOC and retrospective-hunt tables, IOCRepository, v4-to-v5 migration preserving existing records.
 - Local-first IOC inventory and retrospective hunting: IOC validation, canonicalization, structured-field matching, append-only retro-hunts, IOC CLI.

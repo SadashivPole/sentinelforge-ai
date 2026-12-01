@@ -1,7 +1,7 @@
 # SentinelForge AI — GitHub Release Readiness Audit
 
 **Project:** SentinelForge AI  
-**Project directory:** `C:\Users\legen\Projects\sentinelforge-ai`  
+**Project directory:** `<your-project-directory>`  
 **Audit type:** Publication-readiness audit (read-only)  
 **Date:** 2026-11-20  
 **Intended repository:** `sentinelforge-ai`  
@@ -19,7 +19,7 @@
 | `git status` | Not applicable — no repo | Not initialized |
 | `git remote -v` | Not applicable — no repo | No remotes |
 | `git branch -a` | Not applicable — no repo | No branches |
-| Global Git config | `user.name=Sadashiv Pole`, `user.email=sadashivpole1@gmail.com` | Configured |
+| Global Git config | `user.name=Sadashiv Pole`, `user.email=` | Configured |
 | Git initialization | **Not done** — requires explicit user approval | Pending |
 
 **Finding:** The project is NOT yet a Git repository. `git init` has not been run and must NOT be run without explicit user approval. The first push must remain under user review.

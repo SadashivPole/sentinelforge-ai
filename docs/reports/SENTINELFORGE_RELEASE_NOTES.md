@@ -79,7 +79,7 @@
 ### Installation
 ```bash
 # Clone or navigate to project
-cd C:\Users\legen\Projects\sentinelforge-ai
+cd <your-project-directory>
 
 # No pip install required — all dependencies pre-installed in Python 3.12.10
 # Verify pytest availability
