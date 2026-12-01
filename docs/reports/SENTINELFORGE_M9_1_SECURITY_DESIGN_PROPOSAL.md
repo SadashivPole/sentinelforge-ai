@@ -4,7 +4,7 @@
 **Document:** SENTINELFORGE_M9_1_SECURITY_DESIGN_PROPOSAL.md  
 **Version:** 1.0.0  
 **Status:** Design proposal — read-only, no implementation  
-**Based on:** Repository inspection of `C:\Users\legen\Projects\sentinelforge-ai`  
+**Based on:** Repository inspection of `<your-project-directory>`  
 **Date:** 2026-11-20
 
 ---

@@ -2,7 +2,7 @@
 
 Branch: `feat/advanced-soc-ai-upgrade`
 Base commit: `ef4269f` (PR #6 merged into main)
-Worktree: `C:\Users\legen\Projects\sentinelforge-ai-soc-upgrade`
+Worktree: `<your-project-directory>/sentinelforge-ai-soc-upgrade`
 Authoritative source: latest committed `origin/main`
 
 This document records the evidence-based baseline for the SentinelForge AI SOC upgrade. All figures were recalculated from the latest committed artifacts; none are carried over as assumed values.
@@ -13,7 +13,7 @@ This document records the evidence-based baseline for the SentinelForge AI SOC u
 sentinelforge/
 ├── cli/main.py           # ingest, detect, evaluate, dashboard commands
 ├── ingestion/            # JSON / JSONL / Sysmon readers + normalizer
-├── detection/            # 5 detection rules + rule registry
+├── detection/            # 6 detection rules + rule registry
 ├── risk/                 # explainable risk scoring + correlator
 ├── storage/              # SQLite schema (v3) + repositories
 ├── datasets/             # synthetic dataset generation + evaluation
@@ -30,12 +30,13 @@ Supporting:
 
 | Area | Capability | Status | Evidence location |
 |------|-----------|--------|-------------------|
-| Detection engine | 5 rules + registry | Implemented + tested | `sentinelforge/detection/` |
+| Detection engine | 6 rules + registry | Implemented + tested | `sentinelforge/detection/` |
 | Detection rules | FailedLoginBurstRule (T1110/T1110.001) | Implemented + positive/negative tests | `sentinelforge/detection/failed_logins.py` |
-| | PasswordSprayRule (T1110.003) | Implemented + tested | `sentinelforge/detection/password_spray.py` |
-| | SuspiciousPowerShellRule (T1059.001) | Implemented + tested | `sentinelforge/detection/powershell.py` |
-| | SuspiciousProcessTreeRule (T1204/T1204.002) | Implemented + tested | `sentinelforge/detection/processtree.py` |
-| | C2BeaconRule (T1071) | Implemented + tested | `sentinelforge/detection/beacon.py` |
+|| | PasswordSprayRule (T1110.003) | Implemented + tested | `sentinelforge/detection/password_spray.py` |
+|| | SuspiciousPowerShellRule (T1059.001) | Implemented + tested | `sentinelforge/detection/powershell.py` |
+|| | SuspiciousProcessTreeRule (T1204/T1204.002) | Implemented + tested | `sentinelforge/detection/processtree.py` |
+|| | C2BeaconRule (T1071) | Implemented + tested | `sentinelforge/detection/beacon.py` |
+|| | WindowsCommandShellRule (T1059.003) | Implemented + tested | `sentinelforge/detection/windows_command_shell.py` |
 | Ingestion | JSON, JSONL, Sysmon readers | Implemented + tested | `sentinelforge/ingestion/reader.py` |
 | Normalization | Common event schema + raw preservation | Implemented + tested | `sentinelforge/ingestion/normalizer.py` |
 | Storage | SQLite schema v5, migrations, repositories | Implemented + tested | `sentinelforge/storage/schema.py`, `repositories.py` |
@@ -118,7 +119,7 @@ Ingest → normalize → detect → correlate → risk score → SQLite produces
 
 | Check | Result |
 |-------|--------|
-| `pytest tests/` | **641 passed, 1 skipped** (Python 3.14.9 local); **642 passed** (Python 3.11/3.12/3.13 GitHub CI) |
+| `pytest tests/` | **701 passed, 1 skipped** (Python 3.14.9 local); **702 passed** (Python 3.11/3.12/3.13 GitHub CI) |
 | `ruff check sentinelforge/ tests/` | All checks passed |
 | `ruff format --check sentinelforge/ tests/` | Passed |
 | `mypy sentinelforge/` | No issues in 53 source files |
@@ -160,7 +161,7 @@ Per the upgrade brief, improvement must be measured, not asserted. Candidate mea
 | Test count | Passing tests | pytest suite | 639 passed (historical baseline; current local: 641 passed, 1 skipped; current CI: 642 passed each on 3.11/3.12/3.13) |
 | MCP tools | Read-only tools | Enumerated MCP tools | 7 |
 | Dashboard views | Routes served | overview, alerts, events, rules, attacks, diagnostics | 6 |
-| ATT&CK techniques | Techniques backed by tested detections | T1110, T1110.001, T1110.003, T1059.001, T1204, T1204.002, T1071 | 7 |
+| ATT&CK techniques | Techniques backed by tested detections | T1110, T1110.001, T1110.003, T1059.001, T1059.003, T1204, T1204.002, T1071 | 8 |
 
 Relative improvement formula (higher-is-better):
 `((New - Baseline) / Baseline) × 100`

@@ -20,7 +20,7 @@
 
 ### Canonical Test Suite Results
 
-**Command:** `pytest --tb=short -q` (run from project root `C:\Users\legen\Projects\sentinelforge-ai`)
+**Command:** `pytest --tb=short -q` (run from project root `<your-project-directory>`)
 
 | Metric | Value |
 |--------|-------|

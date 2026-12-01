@@ -1,7 +1,7 @@
 # SentinelForge AI — Final Independent Publication Readiness Audit
 
 **Project:** SentinelForge AI  
-**Project directory:** `C:\Users\legen\Projects\sentinelforge-ai`  
+**Project directory:** `<your-project-directory>`  
 **Audit date:** 2026-11-19  
 **Auditor:** Hermes Agent (independent verification)  
 **Status:** READY WITH MINOR FIXES
