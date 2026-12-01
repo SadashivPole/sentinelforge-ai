@@ -6,8 +6,15 @@
   <title>Interactive demo — SentinelForge</title>
   <meta name="description" content="Synthetic security events only. Precomputed results — no live detection runs in the browser.">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="canonical" href="https://sadashivpole.github.io/sentinelforge-ai/demo.html">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/chat-widget.css">
+  <meta property="og:title" content="Interactive demo — SentinelForge">
+  <meta property="og:description" content="Synthetic security events only. Precomputed results — no live detection runs in the browser.">
+  <meta property="og:url" content="https://sadashivpole.github.io/sentinelforge-ai/demo.html">
+  <meta property="og:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:image" content="https://sadashivpole.github.io/sentinelforge-ai/img/social-preview.svg">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -37,7 +44,7 @@
       <div class="nav-actions">
         <button class="btn-support" id="support-btn" aria-label="Open AI support assistant">
           <span>Support</span>
-          <span style="width:16px;height:16px;border-radius:50%;background:var(--forge-cyan);color:var(--text-on-cyan);display:flex;align-items:center;justify-content:center;font-size:0.625rem;font-weight:700;">?</span>
+          <span style="width:16px;height:16px;border-radius:50%;background:var(--cyan);color:var(--text-on-cyan);display:flex;align-items:center;justify-content:center;font-size:0.625rem;font-weight:700;">?</span>
         </button>
       </div>
     </div>
@@ -52,15 +59,15 @@
         <div class="two-col">
           <div class="content">
             <h2>Demo scenarios</h2>
-            <ul style="color: var(--text-secondary); line-height: 1.8; margin: var(--space-md) 0; padding-left: 1.25rem;">
-              <li><strong>Failed login burst</strong> — Brute Force (T1110.001)</li>
-              <li><strong>Password spraying</strong> — Credential Access (T1110.003)</li>
-              <li><strong>Suspicious PowerShell</strong> — Execution (T1059.001)</li>
-              <li><strong>Suspicious process tree</strong> — Execution (T1059)</li>
-              <li><strong>C2-beacon-like traffic</strong> — Command &amp; Control (T1071)</li>
+            <ul style="color: var(--text-muted); line-height: 1.8; margin: var(--space-md) 0; padding-left: 1.25rem;">
+              <li style="display: flex; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-sm);"><span style="color: var(--cyan);">●</span><strong>Failed login burst</strong> — Brute Force (T1110.001)</li>
+              <li style="display: flex; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-sm);"><span style="color: var(--cyan);">●</span><strong>Password spraying</strong> — Credential Access (T1110.003)</li>
+              <li style="display: flex; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-sm);"><span style="color: var(--cyan);">●</span><strong>Suspicious PowerShell</strong> — Execution (T1059.001)</li>
+              <li style="display: flex; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-sm);"><span style="color: var(--cyan);">●</span><strong>Suspicious process tree</strong> — Execution (T1059)</li>
+              <li style="display: flex; align-items: flex-start; gap: var(--space-sm);"><span style="color: var(--cyan);">●</span><strong>C2-beacon-like traffic</strong> — Command &amp; Control (T1071)</li>
             </ul>
             <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: var(--space-md);">Results are precomputed and deterministic — clearly labeled as synthetic.</p>
-            <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: var(--space-sm);">For real Python detection results exported from synthetic data, see the <a href="detection-showcase.html" style="color: var(--forge-cyan);">detection engineering showcase</a>.</p>
+            <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: var(--space-sm);">For real Python detection results exported from synthetic data, see the <a href="detection-showcase.html" style="color: var(--cyan);">detection engineering showcase</a>.</p>
             <a href="demo/index.html" class="btn btn-primary" style="display: inline-block; margin-top: var(--space-md);">Launch interactive demo</a>
           </div>
           <div class="visual">
@@ -78,7 +85,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <h3>Sentinel<span style="color: var(--forge-cyan);">Forge</span></h3>
+          <h3>Sentinel<span>Forge</span></h3>
           <p>Evidence-first detection engineering platform for SOC analysts. Open prototype — not a production SIEM.</p>
         </div>
         <div class="footer-links">

@@ -7,10 +7,10 @@
   <meta name="description" content="SentinelForge public interactive demo using synthetic security events only.">
   <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
   <link rel="stylesheet" href="../css/main.css">
-  <link rel="stylesheet" href="css/demo.css">
+  <link rel="stylesheet" href="../demo/css/demo.css">
   <link rel="stylesheet" href="../css/chat-widget.css">
   <meta property="og:title" content="Interactive Demo — SentinelForge">
-  <meta property="og:image" content="../img/social-preview.svg">
+  <meta property="og:image" content="/img/social-preview.svg">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -30,7 +30,7 @@
         <a href="../architecture.html">Architecture</a>
         <a href="../detection.html">Detection</a>
         <a href="../soc-workflows.html">SOC Workflows</a>
-        <a href="index.html" class="active">Demo</a>
+        <a href="../demo.html">Demo</a>
         <a href="../docs.html">Docs</a>
         <a href="../installation.html">Installation</a>
         <a href="../security.html">Security</a>
@@ -42,25 +42,14 @@
   <main id="main">
     <section class="section">
       <div class="container">
-        <div class="demo-banner">
-          <span class="label" style="display:block;font-weight:600;color:#d99a2e;text-transform:uppercase;font-size:0.75rem;letter-spacing:0.5px;margin-bottom:0.5rem;">Synthetic data only</span>
-          <h2>Interactive SOC demo</h2>
-          <p>Safe demonstration using synthetic security events. All results are precomputed and deterministic — clearly labeled as such. No real logs, no local data access.</p>
+        <div class="section-header">
+          <h1>Interactive SOC Demo</h1>
+          <p>Precomputed synthetic results only. No live detection runs in the browser.</p>
         </div>
-        <div class="results-note">
-          <span class="label">Labeled results</span>
-          All events, detections, and risk scores in this demo are synthetically generated and precomputed. They demonstrate SentinelForge detection behavior but are not produced from live analysis of your data.
-        </div>
-        <div class="scenario-grid" id="scenario-grid"></div>
-        <div class="detail-panel" id="detail-panel">
-          <div class="detail-header">
-            <div>
-              <h2 id="detail-title">Select a scenario</h2>
-              <p id="detail-mitre" style="color:#9FB0C4;font-size:0.875rem;margin:0.5rem 0 0 0;"></p>
-            </div>
-            <button class="reset-btn" id="reset-btn" onclick="app.reset()">Reset selection</button>
-          </div>
-          <div id="detail-content"></div>
+        <div id="demo-container"></div>
+        <div class="callout callout-warning">
+          <h3>Synthetic data only</h3>
+          <p>This demo uses precomputed synthetic events. No real logs are processed, no local data is accessed, and no live detection runs in the browser.</p>
         </div>
       </div>
     </section>
@@ -69,10 +58,10 @@
     <div class="container">
       <div class="footer-bottom">
         <p>&copy; 2026 SentinelForge. Open prototype — not a production SIEM.</p>
-        <p><a href="../about.html">About</a> · <a href="https://github.com/SadashivPole/sentinelforge-ai" target="_blank" rel="noopener">GitHub</a></p>
+        <p><a href="../demo.html">Demo</a> · <a href="https://github.com/SadashivPole/sentinelforge-ai" target="_blank" rel="noopener">GitHub</a></p>
       </div>
     </div>
-  </footer>
+  </div>
   <div id="sentinelforge-support" aria-label="SentinelForge AI Support Assistant">
     <button id="support-float-btn" aria-label="Open SentinelForge AI Support Assistant" title="Support">
       <span style="font-size: 1.5rem;">?</span>
@@ -97,7 +86,7 @@
     </div>
   </div>
   <script src="../js/nav.js"></script>
-  <script src="js/demo.js"></script>
+  <script src="../demo/js/demo.js"></script>
   <script src="../js/chat-widget.js"></script>
 </body>
 </html>
