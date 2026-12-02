@@ -21,7 +21,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["schtasks_create"],
+      "matched_indicators": [
+        "schtasks_create"
+      ],
       "mitre_technique": "T1053.005",
       "mitre_tactic": "TA0003"
     },
@@ -41,7 +43,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["schtasks_create"],
+      "matched_indicators": [
+        "schtasks_create"
+      ],
       "mitre_technique": "T1053.005",
       "mitre_tactic": "TA0003"
     },
@@ -61,7 +65,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["schtasks_create"],
+      "matched_indicators": [
+        "schtasks_create"
+      ],
       "mitre_technique": "T1053.005",
       "mitre_tactic": "TA0003"
     },
@@ -81,7 +87,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["schtasks_create"],
+      "matched_indicators": [
+        "schtasks_create"
+      ],
       "mitre_technique": "T1053.005",
       "mitre_tactic": "TA0003"
     },
@@ -101,7 +109,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["schtasks_create"],
+      "matched_indicators": [
+        "schtasks_create"
+      ],
       "mitre_technique": "T1053.005",
       "mitre_tactic": "TA0003"
     },
@@ -121,7 +131,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["net_user_add"],
+      "matched_indicators": [
+        "net_user_add"
+      ],
       "mitre_technique": "T1136.001",
       "mitre_tactic": "TA0003"
     },
@@ -141,7 +153,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["net_user_add"],
+      "matched_indicators": [
+        "net_user_add"
+      ],
       "mitre_technique": "T1136.001",
       "mitre_tactic": "TA0003"
     },
@@ -161,7 +175,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["net_user_add"],
+      "matched_indicators": [
+        "net_user_add"
+      ],
       "mitre_technique": "T1136.001",
       "mitre_tactic": "TA0003"
     },
@@ -181,7 +197,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["net_user_add"],
+      "matched_indicators": [
+        "net_user_add"
+      ],
       "mitre_technique": "T1136.001",
       "mitre_tactic": "TA0003"
     },
@@ -201,7 +219,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["net_user_add"],
+      "matched_indicators": [
+        "net_user_add"
+      ],
       "mitre_technique": "T1136.001",
       "mitre_tactic": "TA0003"
     },
@@ -221,8 +241,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["wevtutil_cl"],
-      "mitre_technique": "T1070.001",
+      "matched_indicators": [
+        "wevtutil_cl"
+      ],
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -241,8 +263,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["wevtutil_cl"],
-      "mitre_technique": "T1070.001",
+      "matched_indicators": [
+        "wevtutil_cl"
+      ],
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -261,8 +285,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["wevtutil_cl"],
-      "mitre_technique": "T1070.001",
+      "matched_indicators": [
+        "wevtutil_cl"
+      ],
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -281,8 +307,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["wevtutil_cl"],
-      "mitre_technique": "T1070.001",
+      "matched_indicators": [
+        "wevtutil_cl"
+      ],
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -301,8 +329,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["wevtutil_cl"],
-      "mitre_technique": "T1070.001",
+      "matched_indicators": [
+        "wevtutil_cl"
+      ],
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -321,8 +351,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["disable_realtime_monitoring"],
-      "mitre_technique": "T1562.001",
+      "matched_indicators": [
+        "disable_realtime_monitoring"
+      ],
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {
@@ -341,8 +373,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["sc_stop_defender"],
-      "mitre_technique": "T1562.001",
+      "matched_indicators": [
+        "sc_stop_defender"
+      ],
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {
@@ -361,8 +395,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["net_stop_defender"],
-      "mitre_technique": "T1562.001",
+      "matched_indicators": [
+        "net_stop_defender"
+      ],
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {
@@ -381,8 +417,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["disable_realtime_monitoring"],
-      "mitre_technique": "T1562.001",
+      "matched_indicators": [
+        "disable_realtime_monitoring"
+      ],
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {
@@ -401,8 +439,10 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["dism_disable_defender"],
-      "mitre_technique": "T1562.001",
+      "matched_indicators": [
+        "dism_disable_defender"
+      ],
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {
@@ -421,7 +461,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["mshta_remote"],
+      "matched_indicators": [
+        "mshta_remote"
+      ],
       "mitre_technique": "T1218",
       "mitre_tactic": "TA0005"
     },
@@ -441,7 +483,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["rundll32_dll"],
+      "matched_indicators": [
+        "rundll32_dll"
+      ],
       "mitre_technique": "T1218",
       "mitre_tactic": "TA0005"
     },
@@ -461,7 +505,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "high",
-      "matched_indicators": ["regsvr32_scriptlet"],
+      "matched_indicators": [
+        "regsvr32_scriptlet"
+      ],
       "mitre_technique": "T1218",
       "mitre_tactic": "TA0005"
     },
@@ -481,7 +527,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["mshta_remote"],
+      "matched_indicators": [
+        "mshta_remote"
+      ],
       "mitre_technique": "T1218",
       "mitre_tactic": "TA0005"
     },
@@ -501,7 +549,9 @@
       },
       "expected_alert": true,
       "expected_confidence": "medium",
-      "matched_indicators": ["rundll32_dll"],
+      "matched_indicators": [
+        "rundll32_dll"
+      ],
       "mitre_technique": "T1218",
       "mitre_tactic": "TA0005"
     }
@@ -713,7 +763,7 @@
       },
       "expected_alert": false,
       "reason": "wevtutil el lists event logs, does not clear them",
-      "mitre_technique": "T1070.001",
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -732,7 +782,7 @@
       },
       "expected_alert": false,
       "reason": "wevtutil qe queries events, does not clear logs",
-      "mitre_technique": "T1070.001",
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -751,7 +801,7 @@
       },
       "expected_alert": false,
       "reason": "wevtutil gl gets log information, does not clear logs",
-      "mitre_technique": "T1070.001",
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -770,7 +820,7 @@
       },
       "expected_alert": false,
       "reason": "wevtutil epl exports log, does not clear it",
-      "mitre_technique": "T1070.001",
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -789,7 +839,7 @@
       },
       "expected_alert": false,
       "reason": "wevtutil cl without log name argument is malformed, not log clearing",
-      "mitre_technique": "T1070.001",
+      "mitre_technique": "T1685.005",
       "mitre_tactic": "TA0005"
     },
     {
@@ -808,7 +858,7 @@
       },
       "expected_alert": false,
       "reason": "Get-MpPreference queries Defender settings, does not disable",
-      "mitre_technique": "T1562.001",
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {
@@ -827,7 +877,7 @@
       },
       "expected_alert": false,
       "reason": "sc query checks service status, does not stop",
-      "mitre_technique": "T1562.001",
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {
@@ -846,7 +896,7 @@
       },
       "expected_alert": false,
       "reason": "net start starts service, does not stop/disable",
-      "mitre_technique": "T1562.001",
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {
@@ -865,7 +915,7 @@
       },
       "expected_alert": false,
       "reason": "Set-MpPreference -MAPSReporting configures telemetry, not disablement",
-      "mitre_technique": "T1562.001",
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {
@@ -884,7 +934,7 @@
       },
       "expected_alert": false,
       "reason": "sc start starts service, does not stop/disable",
-      "mitre_technique": "T1562.001",
+      "mitre_technique": "T1685",
       "mitre_tactic": "TA0005"
     },
     {

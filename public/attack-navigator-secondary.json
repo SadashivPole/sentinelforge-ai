@@ -353,17 +353,17 @@
       "techniqueID": "T1070"
     },
     {
-      "color": "#3a7ca5",
-      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.event_log_clearing | CONFIDENCE: medium | RATIONALE: T1070.001 (Clear Windows Event Logs) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685.005 under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear",
-      "enabled": true,
+      "color": "#f2b233",
+      "comment": "STATUS: TELEMETRY_AVAILABLE_NO_DETECTION | CONFIDENCE: none | RATIONALE: T1070.001 (Clear Windows Event Logs) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685.005 under Defense Impairment (TA0112). The SentinelForge event_log_clearing rule now maps to T1685.005. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear",
+      "enabled": false,
       "links": [
         "https://attack.mitre.org/techniques/T1070/001/"
       ],
-      "score": 1,
+      "score": 0,
       "showLabel": true,
       "showName": true,
       "showScore": false,
-      "tactic": "TA0005",
+      "tactic": "TA0112",
       "techniqueID": "T1070.001"
     },
     {
@@ -942,7 +942,7 @@
     },
     {
       "color": "#cccccc",
-      "comment": "STATUS: UNSUPPORTED_BY_CURRENT_TELEMETRY | CONFIDENCE: none | RATIONALE: No security tool impairment telemetry is available in the normalized schema. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement security tool health monitoring; Review logging service status",
+      "comment": "STATUS: UNSUPPORTED_BY_CURRENT_TELEMETRY | CONFIDENCE: none | RATIONALE: T1562 (Impair Defenses) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685 (Disable or Modify Tools) under Defense Impairment (TA0112). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement security tool health monitoring; Review logging service status",
       "enabled": false,
       "links": [
         "https://attack.mitre.org/techniques/T1562/"
@@ -955,17 +955,17 @@
       "techniqueID": "T1562"
     },
     {
-      "color": "#3a7ca5",
-      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.disable_defender | CONFIDENCE: medium | RATIONALE: T1562.001 (Disable or Modify Tools) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685.x sub-techniques under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check Windows Defender status on the host; Review which account disabled Defender and when",
-      "enabled": true,
+      "color": "#f2b233",
+      "comment": "STATUS: TELEMETRY_AVAILABLE_NO_DETECTION | CONFIDENCE: none | RATIONALE: T1562.001 (Disable or Modify Tools) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685 under Defense Impairment (TA0112). The SentinelForge disable_defender rule now maps to T1685. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check Windows Defender status on the host; Review which account disabled Defender and when",
+      "enabled": false,
       "links": [
         "https://attack.mitre.org/techniques/T1562/001/"
       ],
-      "score": 1,
+      "score": 0,
       "showLabel": true,
       "showName": true,
       "showScore": false,
-      "tactic": "TA0005",
+      "tactic": "TA0112",
       "techniqueID": "T1562.001"
     },
     {
@@ -1081,18 +1081,32 @@
       "techniqueID": "T1595"
     },
     {
-      "color": "#cccccc",
-      "comment": "STATUS: UNSUPPORTED_BY_CURRENT_TELEMETRY | CONFIDENCE: none | RATIONALE: No security tool disablement or service modification telemetry is available. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement EDR telemetry for tool disablement; Review service and process termination events",
-      "enabled": false,
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.disable_defender | CONFIDENCE: medium | RATIONALE: Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring, sc stop WinDefend, net stop WinDefend, or DISM removal maps to Disable or Modify Tools (T1685) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement EDR telemetry for tool disablement; Review service and process termination events",
+      "enabled": true,
       "links": [
         "https://attack.mitre.org/techniques/T1685/"
       ],
-      "score": 0,
+      "score": 1,
       "showLabel": true,
       "showName": true,
       "showScore": false,
       "tactic": "TA0112",
       "techniqueID": "T1685"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.event_log_clearing | CONFIDENCE: medium | RATIONALE: wevtutil cl clearing Windows event logs maps to Disable or Modify Tools: Clear Windows Event Logs (T1685.005) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear; Review backup log copies if available; Check for Event ID 1102 (Security log cleared) in remaining logs",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1685/005/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0112",
+      "techniqueID": "T1685.005"
     }
   ],
   "versions": {

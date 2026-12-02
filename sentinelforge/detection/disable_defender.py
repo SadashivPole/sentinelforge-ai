@@ -1,9 +1,9 @@
-"""Suspicious Windows Defender Disablement detection rule (T1562.001).
+"""Suspicious Windows Defender Disablement detection rule (T1685).
 
 Detects attempts to disable Windows Defender via Set-MpPreference,
-sc stop, or similar commands. This maps to T1562.001 under Stealth (TA0005)
-in ATT&CK Enterprise v20.1. T1562.001 is revoked in v20.1; its replacement
-under T1685 is categorized under Defense Impairment (TA0112).
+sc stop, net stop, or DISM removal. In ATT&CK Enterprise v20.1, this maps to
+Disable or Modify Tools (T1685) under Defense Impairment (TA0112). The
+previous sub-technique T1562.001 was revoked in v20 and replaced by T1685.
 
 Every alert cites the exact original process creation event as evidence.
 No automatic remediation is performed.
@@ -62,11 +62,11 @@ class DisableDefenderRule(DetectionRule):
     severity: Severity = Severity.CRITICAL
     metadata: dict[str, Any] = field(
         default_factory=lambda: {
-            "mitre_attack_technique": "T1562.001",
-            "mitre_attack_tactic": "Stealth",
-            "mitre_attack_tactic_id": "TA0005",
+            "mitre_attack_technique": "T1685",
+            "mitre_attack_tactic": "Defense Impairment",
+            "mitre_attack_tactic_id": "TA0112",
             "mitre_attack_mapping_confidence": "medium",
-            "mitre_attack_mapping_rationale": "Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring or sc stop WinDefend maps to Impair Defenses: Disable or Modify Tools (T1562.001). In ATT&CK Enterprise v20.1, T1562.001 is revoked; its replacement is under T1685 (Disable or Modify Tools) under Defense Impairment (TA0112). The sub-technique's tactic in v20.1 is Stealth (TA0005).",
+            "mitre_attack_mapping_rationale": "Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring, sc stop WinDefend, net stop WinDefend, or DISM removal maps to Disable or Modify Tools (T1685) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1. The previous sub-technique T1562.001 was revoked in v20 and replaced by T1685.",
             "mitre_attack_investigation_recommendations": [
                 "Check Windows Defender status on the host",
                 "Review which account disabled Defender and when",
@@ -155,12 +155,12 @@ CATALOG_ENTRY = RuleCatalogEntry(
         "Detect attempts to disable Windows Defender via Set-MpPreference, "
         "sc stop, net stop, or DISM removal"
     ),
-    category="stealth",
+    category="defense_impairment",
     severity=Severity.CRITICAL,
-    attack_technique="T1562.001",
+    attack_technique="T1685",
     attack_technique_id=None,
-    attack_tactic="Stealth",
-    attack_tactic_id="TA0005",
+    attack_tactic="Defense Impairment",
+    attack_tactic_id="TA0112",
     required_data_source="process creation logs (Sysmon Event ID 1)",
     required_fields=[
         "event_type",
@@ -184,7 +184,7 @@ CATALOG_ENTRY = RuleCatalogEntry(
         "Correlate with other defense impairment activity",
         "Check for Defender operational event 5001",
     ],
-    external_references=["MITRE ATT&CK T1562.001"],
+    external_references=["MITRE ATT&CK T1685"],
     test_references=[
         "tests/test_detection_rules.py::test_set_mppreference_disable_alert",
         "tests/test_detection_rules.py::test_sc_stop_defender_alert",

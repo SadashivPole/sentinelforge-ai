@@ -37,6 +37,9 @@ class TechniqueEntry:
     investigation_recommendations: list[str]
     validation_status: str
     last_reviewed: str
+    revoked: bool = False
+    x_mitre_deprecated: bool = False
+    revoked_replacement: str | None = None
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> TechniqueEntry:
@@ -61,6 +64,9 @@ class TechniqueEntry:
             investigation_recommendations=data.get("investigation_recommendations", []),
             validation_status=data.get("validation_status", ""),
             last_reviewed=data.get("last_reviewed", ""),
+            revoked=data.get("revoked", False),
+            x_mitre_deprecated=data.get("x_mitre_deprecated", False),
+            revoked_replacement=data.get("revoked_replacement"),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -85,6 +91,9 @@ class TechniqueEntry:
             "investigation_recommendations": self.investigation_recommendations,
             "validation_status": self.validation_status,
             "last_reviewed": self.last_reviewed,
+            "revoked": self.revoked,
+            "x_mitre_deprecated": self.x_mitre_deprecated,
+            "revoked_replacement": self.revoked_replacement,
         }
 
 

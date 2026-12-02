@@ -11,7 +11,7 @@
 
 ### What's new
 
-- **Six detection rules implemented** covering MITRE ATT&CK techniques T1110, T1110.001, T1110.003, T1059.001, T1204, T1204.002, T1071, T1059.003
+- **Eleven detection rules implemented** covering MITRE ATT&CK Enterprise v20.1 techniques: T1110.001, T1110.003, T1059.001, T1204.002, T1071, T1059.003, T1053.005, T1136.001, T1685.005, T1685, T1218
 - **Windows Command Shell detection (T1059.003)** — new rule detecting suspicious cmd.exe execution from Office/script-host parents with download/execution indicators (certutil, bitsadmin, PowerShell encoded commands, mshta, rundll32). Process GUID correlation safeguards: fail-closed on unmatched GUID, PID fallback only when unambiguous and timestamp-validated, cross-host correlation prohibited.
 - **Sysmon normalization** — Event ID 1 → process.create, Event ID 3 → network.connection, Event ID 11 → file.create, Event ID 22 → dns.query. Raw payload preserved.
 - **SOC Analyst MCP server** — seven read-only tools over stdio (JSON-RPC 2.0), SQLite read-only enforcement (`mode=ro` + `PRAGMA query_only=ON`), bounded pagination, 1 MiB response budget. MCP SDK v2.3.0 (optional `analyst-mcp` extra).
@@ -31,15 +31,20 @@
 | SuspiciousProcessTreeRule | T1204 / T1204.002 | Implemented and tested |
 | C2BeaconRule | T1071 | Implemented and tested |
 | WindowsCommandShellRule | T1059.003 | Implemented and tested, **unvalidated** (independent evaluation pending) |
+| ScheduledTaskRule | T1053.005 | Implemented and tested |
+| LocalAccountCreationRule | T1136.001 | Implemented and tested |
+| EventLogClearingRule | T1685.005 | Implemented and tested |
+| DisableDefenderRule | T1685 | Implemented and tested |
+| LolbinProxyExecutionRule | T1218 | Implemented and tested |
 
 T1059.003 is marked implemented and tested, but **unvalidated** until independent evaluation against a holdout dataset supports a stronger status.
 
 ### Test results
 
-- **715 passed, 1 skipped** on Python 3.14.9 (Windows development host)
+- **751 passed, 1 skipped** on Python 3.14.9 (Windows development host)
 - Ruff lint: all checks passed
 - Ruff format: clean
-- Mypy: no issues in 54 source files
+- Mypy: no issues in 60 source files
 - Bandit: no issues identified
 - pip-audit: no known vulnerabilities found
 

@@ -20,19 +20,19 @@ Catalogue membership is not detection coverage. Of 75 curated entries, only 11 h
 
 | Metric | Count |
 |---|---|
-| Total catalogue entries | 75 |
+| Total catalogue entries | 76 |
 | Parent technique entries | 54 |
-| Sub-technique entries | 21 |
-| Unique ATT&CK IDs | 75 |
+| Sub-technique entries | 22 |
+| Unique ATT&CK IDs | 76 |
 | Implemented and tested | 11 |
-| Telemetry available, no detection | 17 |
+| Telemetry available, no detection | 19 |
 | Planned, requires telemetry | 0 |
-| Unsupported by current telemetry | 47 |
+| Unsupported by current telemetry | 46 |
 | Direct detection mappings | 11 |
 | Unique detection rules | 11 |
-| Coverage percentage (of catalogue) | 14.666666666666666% |
+| Coverage percentage (of catalogue) | 14.473684210526317% |
 
-The coverage percentage (14.666666666666666%) is the proportion of the curated catalogue (69 entries) with direct implemented mappings (11). It is not overall ATT&CK Enterprise coverage.
+The coverage percentage (14.473684210526317%) is the proportion of the curated catalogue (69 entries) with direct implemented mappings (11). It is not overall ATT&CK Enterprise coverage.
 
 ## 5.3 Tactic Coverage (All 15 Enterprise Tactics)
 
@@ -46,8 +46,8 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 | TA0002 | Execution | 9 | 3 | 2 | 4 | sentinelforge.detection.suspicious_powershell, sentinelforge.detection.suspicious_processtree, sentinelforge.detection.windows_command_shell |
 | TA0003 | Persistence | 8 | 2 | 1 | 5 | sentinelforge.detection.local_account_creation, sentinelforge.detection.scheduled_task |
 | TA0004 | Privilege Escalation | 1 | 0 | 1 | 0 | — |
-| TA0005 | Stealth | 6 | 3 | 1 | 2 | sentinelforge.detection.disable_defender, sentinelforge.detection.event_log_clearing, sentinelforge.detection.lolbin_proxy_execution |
-| TA0112 | Defense Impairment | 3 | 0 | 0 | 3 | — |
+| TA0005 | Stealth | 4 | 1 | 1 | 2 | sentinelforge.detection.lolbin_proxy_execution |
+| TA0112 | Defense Impairment | 6 | 2 | 2 | 2 | sentinelforge.detection.disable_defender, sentinelforge.detection.event_log_clearing |
 | TA0006 | Credential Access | 10 | 2 | 2 | 6 | sentinelforge.detection.failed_login_burst, sentinelforge.detection.password_spray |
 | TA0007 | Discovery | 4 | 0 | 3 | 1 | — |
 | TA0008 | Lateral Movement | 7 | 0 | 4 | 3 | — |
@@ -60,7 +60,8 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 
 - **Execution** (TA0002): 3 mapping(s) via sentinelforge.detection.suspicious_powershell, sentinelforge.detection.suspicious_processtree, sentinelforge.detection.windows_command_shell
 - **Persistence** (TA0003): 2 mapping(s) via sentinelforge.detection.local_account_creation, sentinelforge.detection.scheduled_task
-- **Stealth** (TA0005): 3 mapping(s) via sentinelforge.detection.disable_defender, sentinelforge.detection.event_log_clearing, sentinelforge.detection.lolbin_proxy_execution
+- **Stealth** (TA0005): 1 mapping(s) via sentinelforge.detection.lolbin_proxy_execution
+- **Defense Impairment** (TA0112): 2 mapping(s) via sentinelforge.detection.disable_defender, sentinelforge.detection.event_log_clearing
 - **Credential Access** (TA0006): 2 mapping(s) via sentinelforge.detection.failed_login_burst, sentinelforge.detection.password_spray
 - **Command and Control** (TA0011): 1 mapping(s) via sentinelforge.detection.c2_beacon
 
@@ -70,7 +71,6 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 - **Resource Development** (TA0042): 2 catalogue entries, 0 implemented mappings
 - **Initial Access** (TA0001): 4 catalogue entries, 0 implemented mappings
 - **Privilege Escalation** (TA0004): 1 catalogue entries, 0 implemented mappings
-- **Defense Impairment** (TA0112): 3 catalogue entries, 0 implemented mappings
 - **Discovery** (TA0007): 4 catalogue entries, 0 implemented mappings
 - **Lateral Movement** (TA0008): 7 catalogue entries, 0 implemented mappings
 - **Collection** (TA0009): 4 catalogue entries, 0 implemented mappings
@@ -84,8 +84,8 @@ All eleven direct rule-to-technique associations are validated against the catal
 | Detection Rule | ATT&CK ID | Technique | Tactic | Confidence | Status |
 |---|---|---|---|---|---|
 | sentinelforge.detection.c2_beacon | T1071 | Application Layer Protocol | Command and Control (TA0011) | medium | IMPLEMENTED_AND_TESTED |
-| sentinelforge.detection.disable_defender | T1562.001 | Disable or Modify Tools | Stealth (TA0005) | medium | IMPLEMENTED_AND_TESTED |
-| sentinelforge.detection.event_log_clearing | T1070.001 | Clear Windows Event Logs | Stealth (TA0005) | medium | IMPLEMENTED_AND_TESTED |
+| sentinelforge.detection.disable_defender | T1685 | Disable or Modify Tools | Defense Impairment (TA0112) | medium | IMPLEMENTED_AND_TESTED |
+| sentinelforge.detection.event_log_clearing | T1685.005 | Clear Windows Event Logs | Defense Impairment (TA0112) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.failed_login_burst | T1110.001 | Password Guessing | Credential Access (TA0006) | high | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.local_account_creation | T1136.001 | Local Account | Persistence (TA0003) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.lolbin_proxy_execution | T1218 | System Binary Proxy Execution | Stealth (TA0005) | medium | IMPLEMENTED_AND_TESTED |
@@ -141,6 +141,7 @@ The following techniques have available telemetry but no detection rule implemen
 - **T1036** — Masquerading (TA0005)
 - **T1046** — Network Service Scanning (TA0007)
 - **T1059** — Command and Scripting Interpreter (TA0002)
+- **T1070.001** — Clear Windows Event Logs (TA0112)
 - **T1071.001** — Web Protocols (TA0011)
 - **T1078** — Valid Accounts (TA0004)
 - **T1082** — System Information Discovery (TA0007)
@@ -149,6 +150,7 @@ The following techniques have available telemetry but no detection rule implemen
 - **T1110.004** — Credential Stuffing (TA0006)
 - **T1136** — Create Account (TA0003)
 - **T1204** — User Execution (TA0002)
+- **T1562.001** — Disable or Modify Tools (TA0112)
 - **T1595** — Active Scanning (TA0043)
 
 The following techniques lack required telemetry entirely and are unsupported:
@@ -199,7 +201,6 @@ The following techniques lack required telemetry entirely and are unsupported:
 - **T1583** — Acquire Infrastructure (TA0042)
 - **T1586** — Compromise Accounts (TA0042)
 - **T1590** — Gather Victim Network Information (TA0043)
-- **T1685** — Disable or Modify Tools (TA0112)
 
 ## 5.7 Parent Technique Roll-Ups
 

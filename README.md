@@ -108,11 +108,13 @@ Eleven detection rules are implemented, mapped to MITRE ATT&CK Enterprise v20.1.
 | WindowsCommandShellRule | Suspicious cmd.exe execution from Office/script-host parents | [T1059.003](https://attack.mitre.org/techniques/T1059/003/) | Process logs (Sysmon Event ID 1): process name, command line, PID, PPID, host, timestamp |
 | ScheduledTaskRule | Suspicious scheduled task creation via schtasks.exe | [T1053.005](https://attack.mitre.org/techniques/T1053/005/) | Process logs: process name, command line, PID, PPID, host, timestamp |
 | LocalAccountCreationRule | Local account creation via net user /add | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | Process logs: process name, command line, PID, PPID, host, timestamp |
-| EventLogClearingRule | Windows event log clearing via wevtutil cl | [T1070.001](https://attack.mitre.org/techniques/T1070/001/) | Process logs: process name, command line, PID, PPID, host, timestamp |
-| DisableDefenderRule | Windows Defender disablement via Set-MpPreference / sc stop | [T1562.001](https://attack.mitre.org/techniques/T1562/001/) | Process logs: process name, command line, PID, PPID, host, timestamp |
+| EventLogClearingRule | Windows event log clearing via wevtutil cl | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Process logs: process name, command line, PID, PPID, host, timestamp |
+| DisableDefenderRule | Windows Defender disablement via Set-MpPreference / sc stop | [T1685](https://attack.mitre.org/techniques/T1685/) | Process logs: process name, command line, PID, PPID, host, timestamp |
 | LolbinProxyExecutionRule | Suspicious mshta/rundll32/regsvr32 execution | [T1218](https://attack.mitre.org/techniques/T1218/) | Process logs: process name, command line, PID, PPID, host, timestamp |
 
 Parent roll-up techniques (T1110, T1059, T1204) are not included as independent detections.
+
+**ATT&CK v20 technique changes:** T1070.001 (Clear Windows Event Logs) and T1562.001 (Disable or Modify Tools) were revoked in ATT&CK v20 and replaced by T1685.005 and T1685, respectively, both under Defense Impairment (TA0112). The EventLogClearingRule and DisableDefenderRule now map to the replacement IDs.
 
 ## Evaluation
 
@@ -136,14 +138,14 @@ Detection quality is measured against labeled synthetic ground truth, keeping al
 
 ## Extended evaluation (new rules)
 
-The five new detection rules (scheduled_task T1053.005, local_account_creation T1136.001, event_log_clearing T1070.001, disable_defender T1562.001, lolbin_proxy_execution T1218) were evaluated separately on an extended synthetic development dataset of 50 events (25 attack, 25 benign, 5 of each per rule). These metrics are separate from the baseline above and come from synthetic data written by the author — they show behavior on known cases, not real-world performance.
+The five new detection rules (scheduled_task T1053.005, local_account_creation T1136.001, event_log_clearing T1685.005, disable_defender T1685, lolbin_proxy_execution T1218) were evaluated separately on an extended synthetic development dataset of 50 events (25 attack, 25 benign, 5 of each per rule). These metrics are separate from the baseline above and come from synthetic data written by the author — they show behavior on known cases, not real-world performance.
 
 | Rule | Technique | Suspicious events | Detected | Missed | FP | Precision | Recall |
 |------|-----------|-------------------|----------|--------|----|-----------|--------|
 | ScheduledTaskRule | [T1053.005](https://attack.mitre.org/techniques/T1053/005/) | 5 | 3 | 2 | 1 | 0.7500 | 0.6000 |
 | LocalAccountCreationRule | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | 5 | 5 | 0 | 0 | 1.0000 | 1.0000 |
-| EventLogClearingRule | [T1070.001](https://attack.mitre.org/techniques/T1070/001/) | 5 | 5 | 0 | 1 | 0.8333 | 1.0000 |
-| DisableDefenderRule | [T1562.001](https://attack.mitre.org/techniques/T1562/001/) | 5 | 3 | 2 | 0 | 1.0000 | 0.6000 |
+| EventLogClearingRule | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | 5 | 5 | 0 | 1 | 0.8333 | 1.0000 |
+| DisableDefenderRule | [T1685](https://attack.mitre.org/techniques/T1685/) | 5 | 3 | 2 | 0 | 1.0000 | 0.6000 |
 | LolbinProxyExecutionRule | [T1218](https://attack.mitre.org/techniques/T1218/) | 5 | 4 | 1 | 1 | 0.8000 | 0.8000 |
 | **Overall** | | **25** | **20** | **5** | **3** | **0.8696** | **0.8000** |
 

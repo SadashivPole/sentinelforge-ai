@@ -74,8 +74,8 @@ def test_primary_layer_correct_technique_ids() -> None:
         "T1071",
         "T1053.005",
         "T1136.001",
-        "T1070.001",
-        "T1562.001",
+        "T1685.005",
+        "T1685",
         "T1218",
     }
     actual = {t["techniqueID"] for t in layer["techniques"]}
@@ -96,7 +96,7 @@ def test_secondary_layer_has_69_techniques() -> None:
     catalogue = _load_catalogue()
     reporter = _load_reporter()
     layer = generate_secondary_layer(catalogue, reporter, "/tmp/secondary_test.json")
-    assert len(layer["techniques"]) == 75
+    assert len(layer["techniques"]) == 76
 
 
 def test_secondary_layer_only_six_enabled() -> None:
