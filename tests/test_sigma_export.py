@@ -13,14 +13,22 @@ import os
 import subprocess
 import tempfile
 
+try:
+    import yaml
+
+    HAS_YAML = True
+except ImportError:
+    HAS_YAML = False
+
 import pytest
-import yaml
 
 from sentinelforge.cli.main import _build_registry
 from sentinelforge.detection.sigma_export import export_all
 
 
 def _load_all_yaml() -> dict[str, dict]:
+    if not HAS_YAML:
+        pytest.skip("PyYAML not installed")
     result = export_all(_build_registry())
     docs: dict[str, dict] = {}
     for export in result.exported:
@@ -49,6 +57,7 @@ def test_exported_rules_have_required_fields():
         assert not missing, f"{rule_id}: missing fields {missing}"
 
 
+@pytest.mark.skipif(not HAS_YAML, reason="PyYAML not installed")
 def test_uuid_stability():
     """The same rule always exports the same Sigma id."""
     result1 = export_all(_build_registry())
@@ -62,6 +71,7 @@ def test_uuid_stability():
     assert ids1 == ids2, "Sigma id is not stable across exports"
 
 
+@pytest.mark.skipif(not HAS_YAML, reason="PyYAML not installed")
 def test_attack_tag_format():
     """ATT&CK tags use attack.tXXXX format (no tactic tags)."""
     docs = _load_all_yaml()
@@ -82,6 +92,7 @@ def test_c2_beacon_not_exportable():
     assert "correlation" in not_exp["sentinelforge.detection.c2_beacon"].lower()
 
 
+@pytest.mark.skipif(not HAS_YAML, reason="PyYAML not installed")
 def test_exported_rule_ids():
     """Exported rules are the 5 process/auth rules, not C2Beacon."""
     docs = _load_all_yaml()
