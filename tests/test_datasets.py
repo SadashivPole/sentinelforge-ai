@@ -1168,8 +1168,8 @@ def test_ground_truth_counts_reconcile_with_generator():
         suspicious_count = sum(
             1 for e in gt["entries"] if e["classification"] == "suspicious"
         )
-        assert suspicious_count == 651, (
-            f"Expected 651 suspicious, got {suspicious_count}"
+        assert suspicious_count == 666, (
+            f"Expected 666 suspicious, got {suspicious_count}"
         )
 
         # Total labeled = suspicious + benign.
@@ -1178,7 +1178,7 @@ def test_ground_truth_counts_reconcile_with_generator():
         labeled_count = sum(
             1 for e in gt["entries"] if e["classification"] in ("suspicious", "benign")
         )
-        assert labeled_count == 1318, f"Expected 1318 labeled, got {labeled_count}"
+        assert labeled_count == 1333, f"Expected 1333 labeled, got {labeled_count}"
 
         # st-002: 8 failed_login_burst events + 1 successful login (contextual,
         # no category). Total suspicious events from st-002 = 9.
@@ -1307,6 +1307,11 @@ def test_ground_truth_derives_from_scenario_intent():
             "scenario-st-002": {"failed_login_burst"},
             "scenario-st-003": {"password_spray"},
             "scenario-st-004": {"c2_beacon"},
+            "scenario-st-020": {"scheduled_task"},
+            "scenario-st-021": {"local_account_creation"},
+            "scenario-st-022": {"event_log_clearing"},
+            "scenario-st-023": {"disable_defender"},
+            "scenario-st-024": {"lolbin_proxy_execution"},
         }
         for e in gt["entries"]:
             sid = e.get("scenario_id")

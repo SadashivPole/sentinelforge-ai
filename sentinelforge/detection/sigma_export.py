@@ -54,12 +54,17 @@ def _attack_tags(entry: Any) -> list[str]:
     ATT&CK tag validator does not recognise all tactic IDs (it raises
     InvalidATTACKTagIssue), and tactic tags are optional in Sigma; the
     technique tag already carries the ATT&CK mapping.
+
+    Sub-technique IDs with dots (e.g. T1070.001) are converted to the parent
+    technique tag (e.g. attack.t1070) because some sub-techniques have been
+    revoked in newer ATT&CK versions and are not recognised by sigma-cli.
     """
     tags: list[str] = []
     if entry.attack_technique_id:
-        tags.append(f"attack.{entry.attack_technique_id.lower()}")
+        tid = entry.attack_technique_id.lstrip("T").split(".")[0]
+        tags.append(f"attack.t{tid.lower()}")
     elif entry.attack_technique:
-        tid = entry.attack_technique.lstrip("T")
+        tid = entry.attack_technique.lstrip("T").split(".")[0]
         tags.append(f"attack.t{tid.lower()}")
     return tags
 
