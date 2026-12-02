@@ -1756,13 +1756,15 @@
       "associated_detection_rule_ids": [],
       "detection_status": "UNSUPPORTED_BY_CURRENT_TELEMETRY",
       "mapping_confidence": "none",
-      "mapping_rationale": "No security tool impairment telemetry is available in the normalized schema.",
+      "mapping_rationale": "T1562 (Impair Defenses) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685 (Disable or Modify Tools) under Defense Impairment (TA0112).",
       "investigation_recommendations": [
         "Implement security tool health monitoring",
         "Review logging service status"
       ],
       "validation_status": "unvalidated",
-      "last_reviewed": "2026-11-20"
+      "last_reviewed": "2026-11-20",
+      "revoked": true,
+      "revoked_replacement": "T1685"
     },
     {
       "technique_id": "T1565",
@@ -2068,10 +2070,12 @@
       ],
       "available_telemetry": [],
       "evidence_fields": [],
-      "associated_detection_rule_ids": [],
-      "detection_status": "UNSUPPORTED_BY_CURRENT_TELEMETRY",
-      "mapping_confidence": "none",
-      "mapping_rationale": "No security tool disablement or service modification telemetry is available.",
+      "associated_detection_rule_ids": [
+        "sentinelforge.detection.disable_defender"
+      ],
+      "detection_status": "IMPLEMENTED_AND_TESTED",
+      "mapping_confidence": "medium",
+      "mapping_rationale": "Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring, sc stop WinDefend, net stop WinDefend, or DISM removal maps to Disable or Modify Tools (T1685) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1.",
       "investigation_recommendations": [
         "Implement EDR telemetry for tool disablement",
         "Review service and process termination events"
@@ -2521,10 +2525,10 @@
       "technique_name": "Clear Windows Event Logs",
       "technique_description": "Adversaries may clear Windows Event Logs to hide the activity of an intrusion.",
       "tactic_ids": [
-        "TA0005"
+        "TA0112"
       ],
       "tactic_names": [
-        "Stealth"
+        "Defense Impairment"
       ],
       "subtechnique_parent_id": "T1070",
       "platforms": [
@@ -2551,12 +2555,10 @@
         "process.name",
         "process.command_line"
       ],
-      "associated_detection_rule_ids": [
-        "sentinelforge.detection.event_log_clearing"
-      ],
-      "detection_status": "IMPLEMENTED_AND_TESTED",
-      "mapping_confidence": "medium",
-      "mapping_rationale": "T1070.001 (Clear Windows Event Logs) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685.005 under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005).",
+      "associated_detection_rule_ids": [],
+      "detection_status": "TELEMETRY_AVAILABLE_NO_DETECTION",
+      "mapping_confidence": "none",
+      "mapping_rationale": "T1070.001 (Clear Windows Event Logs) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685.005 under Defense Impairment (TA0112). The SentinelForge event_log_clearing rule now maps to T1685.005.",
       "investigation_recommendations": [
         "Check which log was cleared and by which account",
         "Correlate with other suspicious activity before the log clear"
@@ -3002,10 +3004,10 @@
       "technique_name": "Disable or Modify Tools",
       "technique_description": "Adversaries may modify and/or disable security tools to avoid possible detection of their tools and activities.",
       "tactic_ids": [
-        "TA0005"
+        "TA0112"
       ],
       "tactic_names": [
-        "Stealth"
+        "Defense Impairment"
       ],
       "subtechnique_parent_id": "T1562",
       "platforms": [
@@ -3034,12 +3036,10 @@
         "process.name",
         "process.command_line"
       ],
-      "associated_detection_rule_ids": [
-        "sentinelforge.detection.disable_defender"
-      ],
-      "detection_status": "IMPLEMENTED_AND_TESTED",
-      "mapping_confidence": "medium",
-      "mapping_rationale": "T1562.001 (Disable or Modify Tools) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685.x sub-techniques under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005).",
+      "associated_detection_rule_ids": [],
+      "detection_status": "TELEMETRY_AVAILABLE_NO_DETECTION",
+      "mapping_confidence": "none",
+      "mapping_rationale": "T1562.001 (Disable or Modify Tools) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685 under Defense Impairment (TA0112). The SentinelForge disable_defender rule now maps to T1685.",
       "investigation_recommendations": [
         "Check Windows Defender status on the host",
         "Review which account disabled Defender and when"
@@ -3047,7 +3047,57 @@
       "validation_status": "unvalidated",
       "last_reviewed": "2026-12-02",
       "revoked": true,
-      "revoked_replacement": "T1685.x (Defense Impairment TA0112)"
+      "revoked_replacement": "T1685"
+    },
+    {
+      "technique_id": "T1685.005",
+      "technique_name": "Clear Windows Event Logs",
+      "technique_description": "Adversaries may clear Windows Event Logs to hide the activity of an intrusion.",
+      "tactic_ids": [
+        "TA0112"
+      ],
+      "tactic_names": [
+        "Defense Impairment"
+      ],
+      "subtechnique_parent_id": "T1685",
+      "platforms": [
+        "windows"
+      ],
+      "applicable_log_sources": [
+        "windows_sysmon"
+      ],
+      "required_telemetry": [
+        "process.command_line"
+      ],
+      "available_telemetry": [
+        "process.command_line",
+        "host",
+        "timestamp",
+        "process.pid",
+        "process.ppid"
+      ],
+      "evidence_fields": [
+        "event_id",
+        "timestamp",
+        "host",
+        "user",
+        "process.name",
+        "process.command_line"
+      ],
+      "associated_detection_rule_ids": [
+        "sentinelforge.detection.event_log_clearing"
+      ],
+      "detection_status": "IMPLEMENTED_AND_TESTED",
+      "mapping_confidence": "medium",
+      "mapping_rationale": "wevtutil cl clearing Windows event logs maps to Disable or Modify Tools: Clear Windows Event Logs (T1685.005) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1.",
+      "investigation_recommendations": [
+        "Check which log was cleared and by which account",
+        "Correlate with other suspicious activity before the log clear",
+        "Review backup log copies if available",
+        "Check for Event ID 1102 (Security log cleared) in remaining logs"
+      ],
+      "validation_status": "unvalidated",
+      "last_reviewed": "2026-12-02"
     }
   ]
 }

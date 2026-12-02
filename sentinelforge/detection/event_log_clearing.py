@@ -1,8 +1,9 @@
-"""Suspicious Event Log Clearing detection rule (T1070.001).
+"""Suspicious Event Log Clearing detection rule (T1685.005).
 
 Detects clearing of Windows event logs via wevtutil cl. In ATT&CK Enterprise
-v20.1, T1070.001 maps to Stealth (TA0005). T1070.001 is revoked in v20.1;
-its replacement T1685.005 is categorized under Defense Impairment (TA0112).
+v20.1, this maps to Clear Windows Event Logs (T1685.005) under Defense
+Impairment (TA0112). The previous sub-technique T1070.001 was revoked in v20
+and replaced by T1685.005.
 
 Every alert cites the exact original process creation event as evidence.
 No automatic remediation is performed.
@@ -64,11 +65,11 @@ class EventLogClearingRule(DetectionRule):
     severity: Severity = Severity.HIGH
     metadata: dict[str, Any] = field(
         default_factory=lambda: {
-            "mitre_attack_technique": "T1070.001",
-            "mitre_attack_tactic": "Stealth",
-            "mitre_attack_tactic_id": "TA0005",
+            "mitre_attack_technique": "T1685.005",
+            "mitre_attack_tactic": "Defense Impairment",
+            "mitre_attack_tactic_id": "TA0112",
             "mitre_attack_mapping_confidence": "medium",
-            "mitre_attack_mapping_rationale": "wevtutil cl clearing Windows event logs maps to Indicator Removal on Host: Clear Windows Event Logs (T1070.001). In ATT&CK Enterprise v20.1, T1070.001 is revoked; its replacement is T1685.005 under Defense Impairment (TA0112). The sub-technique's tactic in v20.1 is Stealth (TA0005).",
+            "mitre_attack_mapping_rationale": "wevtutil cl clearing Windows event logs maps to Disable or Modify Tools: Clear Windows Event Logs (T1685.005) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1. The previous sub-technique T1070.001 was revoked in v20 and replaced by T1685.005.",
             "mitre_attack_investigation_recommendations": [
                 "Check which log was cleared and by which account",
                 "Correlate with other suspicious activity before the log clear",
@@ -162,12 +163,12 @@ CATALOG_ENTRY = RuleCatalogEntry(
         "Detect Windows event log clearing via wevtutil cl, with elevated "
         "attention when the Security log is targeted"
     ),
-    category="stealth",
+    category="defense_impairment",
     severity=Severity.HIGH,
-    attack_technique="T1070.001",
+    attack_technique="T1685.005",
     attack_technique_id=None,
-    attack_tactic="Stealth",
-    attack_tactic_id="TA0005",
+    attack_tactic="Defense Impairment",
+    attack_tactic_id="TA0112",
     required_data_source="process creation logs (Sysmon Event ID 1)",
     required_fields=[
         "event_type",
@@ -191,7 +192,7 @@ CATALOG_ENTRY = RuleCatalogEntry(
         "Review backup log copies if available",
         "Check for Event ID 1102 (Security log cleared) in remaining logs",
     ],
-    external_references=["MITRE ATT&CK T1070.001"],
+    external_references=["MITRE ATT&CK T1685.005"],
     test_references=[
         "tests/test_detection_rules.py::test_wevtutil_clear_security_log_alert",
         "tests/test_detection_rules.py::test_wevtutil_clear_system_log_alert",

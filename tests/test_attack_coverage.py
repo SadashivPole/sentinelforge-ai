@@ -19,17 +19,17 @@ def _load_reporter() -> CoverageReporter:
 
 def test_catalogue_has_69_entries() -> None:
     catalogue = _load_catalogue()
-    assert catalogue.count() == 75
+    assert catalogue.count() == 76
 
 
 def test_status_distribution_matches_baseline() -> None:
     catalogue = _load_catalogue()
     counts = catalogue.count_by_status()
     assert counts.get("IMPLEMENTED_AND_TESTED", 0) == 11
-    assert counts.get("TELEMETRY_AVAILABLE_NO_DETECTION", 0) == 17
+    assert counts.get("TELEMETRY_AVAILABLE_NO_DETECTION", 0) == 19
     assert counts.get("PLANNED_REQUIRES_TELEMETRY", 0) == 0
-    assert counts.get("UNSUPPORTED_BY_CURRENT_TELEMETRY", 0) == 47
-    assert sum(counts.values()) == 75
+    assert counts.get("UNSUPPORTED_BY_CURRENT_TELEMETRY", 0) == 46
+    assert sum(counts.values()) == 76
 
 
 def test_no_duplicate_attack_ids() -> None:
@@ -76,7 +76,7 @@ def test_parent_technique_entries() -> None:
     parents = [e for e in catalogue.all() if e.subtechnique_parent_id is None]
     subtechniques = [e for e in catalogue.all() if e.subtechnique_parent_id is not None]
     assert len(parents) == 54
-    assert len(subtechniques) == 21
+    assert len(subtechniques) == 22
 
 
 # ----------------------------------------------------------- coverage tests
@@ -101,7 +101,7 @@ def test_parent_rollups_not_counted_as_implemented() -> None:
 def test_coverage_percentage_calculation() -> None:
     reporter = _load_reporter()
     metrics = reporter.compute_metrics()
-    expected = 11 / 75 * 100
+    expected = 11 / 76 * 100
     assert abs(metrics.coverage_percentage - expected) < 0.01
 
 
@@ -145,6 +145,33 @@ def test_direct_mapping_technique_ids_exist_in_catalogue() -> None:
     assert not missing, f"Technique IDs missing from catalogue: {missing}"
 
 
+def test_no_direct_mapping_to_revoked_or_deprecated_technique() -> None:
+    """No implemented detection rule may map to a revoked or deprecated ATT&CK technique.
+
+    Reads the revoked/deprecated flags from sentinelforge/attack/catalogue.json
+    (loaded from MITRE ATT&CK Enterprise v20.1 STIX data). Fails if any
+    DIRECT_MAPPINGS entry references a revoked or deprecated technique.
+    """
+    from sentinelforge.attack.coverage import DIRECT_MAPPINGS
+
+    catalogue = _load_catalogue()
+    violations = []
+    for rule_id, mapping in DIRECT_MAPPINGS.items():
+        attack_id = mapping["attack_id"]
+        entry = catalogue.get(attack_id)
+        if entry is None:
+            continue
+        if entry.revoked or entry.x_mitre_deprecated:
+            violations.append(
+                f"{rule_id} -> {attack_id} "
+                f"(revoked={entry.revoked}, deprecated={entry.x_mitre_deprecated})"
+            )
+    assert not violations, (
+        "DIRECT_MAPPINGS references revoked/deprecated techniques: "
+        + "; ".join(violations)
+    )
+
+
 def test_no_division_by_zero() -> None:
     reporter = _load_reporter()
     metrics = reporter.compute_metrics()
@@ -175,14 +202,14 @@ def test_covered_tactics_match_expected() -> None:
     tactics = reporter.compute_tactic_coverage()
     covered = [t for t in tactics if t.implemented_direct_mappings > 0]
     covered_ids = {t.tactic_id for t in covered}
-    assert covered_ids == {"TA0002", "TA0003", "TA0005", "TA0006", "TA0011"}
+    assert covered_ids == {"TA0002", "TA0003", "TA0005", "TA0006", "TA0011", "TA0112"}
 
 
 def test_tactic_counts_non_exclusive() -> None:
     reporter = _load_reporter()
     tactics = reporter.compute_tactic_coverage()
     total_entries = sum(t.catalogue_entries for t in tactics)
-    # Multi-tactic techniques mean sum != 75 necessarily
+    # Multi-tactic techniques mean sum != 76 necessarily
     assert total_entries >= 69
 
 

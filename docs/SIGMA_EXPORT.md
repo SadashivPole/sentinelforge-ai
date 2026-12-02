@@ -28,8 +28,8 @@ Ten of eleven detection rules can be faithfully expressed in Sigma:
 | WindowsCommandShellRule | T1059.003 | process_creation / windows / sysmon |
 | ScheduledTaskRule | T1053.005 | process_creation / windows / sysmon |
 | LocalAccountCreationRule | T1136.001 | process_creation / windows / sysmon |
-| EventLogClearingRule | T1070.001 | process_creation / windows / sysmon |
-| DisableDefenderRule | T1562.001 | process_creation / windows / sysmon |
+| EventLogClearingRule | T1685.005 | process_creation / windows / sysmon |
+| DisableDefenderRule | T1685 | process_creation / windows / sysmon |
 | LolbinProxyExecutionRule | T1218 | process_creation / windows / sysmon |
 
 Each exported Sigma file includes:
@@ -58,8 +58,13 @@ author with SentinelForge as the source.
 
 Exported Sigma YAML is validated with [sigma-cli / pySigma](https://github.com/SigmaHQ/pySigma)
 when available. Validation runs as part of the test suite
-(`tests/test_sigma_export.py`). All exported rules validate with 0 errors and
-0 issues.
+(`tests/test_sigma_export.py`). All exported rules validate with 0 errors.
+
+**ATT&CK tag note:** Sigma tags use sub-technique form (e.g. `attack.t1685.005`,
+`attack.t1685`) per ATT&CK Enterprise v20.1. sigma-cli's own ATT&CK tag list
+may be older and may emit `InvalidATTACKTagIssue` warnings for these IDs.
+The correct tags are kept per the STIX data; rules are not downgraded to
+revoked parent techniques.
 
 ## Licence notes
 

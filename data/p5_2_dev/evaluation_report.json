@@ -47,7 +47,7 @@
     {
       "rule_id": "sentinelforge.detection.event_log_clearing",
       "rule_name": "Event Log Clearing",
-      "technique": "T1070.001",
+      "technique": "T1685.005",
       "total_alerts": 6,
       "true_positives": 5,
       "false_positives": 1,
@@ -61,7 +61,7 @@
     {
       "rule_id": "sentinelforge.detection.disable_defender",
       "rule_name": "Disable Windows Defender",
-      "technique": "T1562.001",
+      "technique": "T1685",
       "total_alerts": 3,
       "true_positives": 3,
       "false_positives": 0,

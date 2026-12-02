@@ -1888,8 +1888,8 @@ class ScenarioLibrary:
                 classification="suspicious",
                 expected_detection_category="event_log_clearing",
                 expected_severity_range="high",
-                att_ck_candidate_mappings=("T1070.001",),
-                explanation="Event log clearing via wevtutil cl — consistent with T1070.001 under Stealth (TA0005). In ATT&CK v20.1, T1070.001 is revoked; its replacement T1685.005 is under Defense Impairment (TA0112).",
+                att_ck_candidate_mappings=("T1685.005",),
+                explanation="Event log clearing via wevtutil cl — consistent with T1685.005 under Defense Impairment (TA0112). T1070.001 was revoked in ATT&CK v20 and replaced by T1685.005.",
             )
         )
         self.register(
@@ -1900,8 +1900,8 @@ class ScenarioLibrary:
                 classification="suspicious",
                 expected_detection_category="disable_defender",
                 expected_severity_range="critical",
-                att_ck_candidate_mappings=("T1562.001",),
-                explanation="Windows Defender disablement — consistent with T1562.001 under Stealth (TA0005). In ATT&CK v20.1, T1562.001 is revoked; its replacement under T1685 is under Defense Impairment (TA0112).",
+                att_ck_candidate_mappings=("T1685",),
+                explanation="Windows Defender disablement — consistent with T1685 under Defense Impairment (TA0112). T1562.001 was revoked in ATT&CK v20 and replaced by T1685.",
             )
         )
         self.register(

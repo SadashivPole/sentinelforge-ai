@@ -77,17 +77,17 @@ DIRECT_MAPPINGS: dict[str, dict[str, Any]] = {
         "confidence": "medium",
     },
     "sentinelforge.detection.event_log_clearing": {
-        "attack_id": "T1070.001",
+        "attack_id": "T1685.005",
         "technique_name": "Clear Windows Event Logs",
-        "tactic": "Stealth",
-        "tactic_id": "TA0005",
+        "tactic": "Defense Impairment",
+        "tactic_id": "TA0112",
         "confidence": "medium",
     },
     "sentinelforge.detection.disable_defender": {
-        "attack_id": "T1562.001",
+        "attack_id": "T1685",
         "technique_name": "Disable or Modify Tools",
-        "tactic": "Stealth",
-        "tactic_id": "TA0005",
+        "tactic": "Defense Impairment",
+        "tactic_id": "TA0112",
         "confidence": "medium",
     },
     "sentinelforge.detection.lolbin_proxy_execution": {
