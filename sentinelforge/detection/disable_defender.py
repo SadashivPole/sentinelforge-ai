@@ -1,8 +1,9 @@
 """Suspicious Windows Defender Disablement detection rule (T1562.001).
 
 Detects attempts to disable Windows Defender via Set-MpPreference,
-sc stop, or similar commands. This is a Defense Impairment technique in
-ATT&CK v20.
+sc stop, or similar commands. This maps to T1562.001 under Stealth (TA0005)
+in ATT&CK Enterprise v20.1. T1562.001 is revoked in v20.1; its replacement
+under T1685 is categorized under Defense Impairment (TA0112).
 
 Every alert cites the exact original process creation event as evidence.
 No automatic remediation is performed.
@@ -62,10 +63,10 @@ class DisableDefenderRule(DetectionRule):
     metadata: dict[str, Any] = field(
         default_factory=lambda: {
             "mitre_attack_technique": "T1562.001",
-            "mitre_attack_tactic": "Defense Impairment",
-            "mitre_attack_tactic_id": "TA0112",
+            "mitre_attack_tactic": "Stealth",
+            "mitre_attack_tactic_id": "TA0005",
             "mitre_attack_mapping_confidence": "medium",
-            "mitre_attack_mapping_rationale": "Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring or sc stop WinDefend is consistent with Impair Defenses: Disable or Modify Tools (T1562.001) under Defense Impairment (TA0112) in ATT&CK v20.",
+            "mitre_attack_mapping_rationale": "Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring or sc stop WinDefend maps to Impair Defenses: Disable or Modify Tools (T1562.001). In ATT&CK Enterprise v20.1, T1562.001 is revoked; its replacement is under T1685 (Disable or Modify Tools) under Defense Impairment (TA0112). The sub-technique's tactic in v20.1 is Stealth (TA0005).",
             "mitre_attack_investigation_recommendations": [
                 "Check Windows Defender status on the host",
                 "Review which account disabled Defender and when",
@@ -154,12 +155,12 @@ CATALOG_ENTRY = RuleCatalogEntry(
         "Detect attempts to disable Windows Defender via Set-MpPreference, "
         "sc stop, net stop, or DISM removal"
     ),
-    category="defense_impairment",
+    category="stealth",
     severity=Severity.CRITICAL,
     attack_technique="T1562.001",
     attack_technique_id=None,
-    attack_tactic="Defense Impairment",
-    attack_tactic_id="TA0112",
+    attack_tactic="Stealth",
+    attack_tactic_id="TA0005",
     required_data_source="process creation logs (Sysmon Event ID 1)",
     required_fields=[
         "event_type",

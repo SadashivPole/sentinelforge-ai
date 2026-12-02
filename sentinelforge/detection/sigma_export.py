@@ -55,16 +55,20 @@ def _attack_tags(entry: Any) -> list[str]:
     InvalidATTACKTagIssue), and tactic tags are optional in Sigma; the
     technique tag already carries the ATT&CK mapping.
 
-    Sub-technique IDs with dots (e.g. T1070.001) are converted to the parent
-    technique tag (e.g. attack.t1070) because some sub-techniques have been
-    revoked in newer ATT&CK versions and are not recognised by sigma-cli.
+    Sub-technique IDs with dots (e.g. T1070.001) are kept in sub-technique
+    form (e.g. attack.t1070.001) because the data from MITRE ATT&CK Enterprise
+    v20.1 confirms they exist as sub-techniques. If sigma-cli warns because
+    its own tag list is older and does not recognise a revoked sub-technique
+    (e.g. T1070.001 or T1562.001), keep our correct tag and document the
+    warning; do not downgrade to a parent technique unless the STIX data says
+    the sub-technique does not exist.
     """
     tags: list[str] = []
     if entry.attack_technique_id:
-        tid = entry.attack_technique_id.lstrip("T").split(".")[0]
+        tid = entry.attack_technique_id.lstrip("T")
         tags.append(f"attack.t{tid.lower()}")
     elif entry.attack_technique:
-        tid = entry.attack_technique.lstrip("T").split(".")[0]
+        tid = entry.attack_technique.lstrip("T")
         tags.append(f"attack.t{tid.lower()}")
     return tags
 

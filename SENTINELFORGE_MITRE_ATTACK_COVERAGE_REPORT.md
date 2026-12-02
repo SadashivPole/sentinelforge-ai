@@ -14,25 +14,25 @@ This report describes the ATT&CK coverage reporting engine for SentinelForge AI.
 
 The report measures three distinct things: catalogue coverage (the reference inventory), direct detection coverage (techniques with actual detection rules), and telemetry availability (techniques with supporting telemetry but no detection rule). These measurements are never conflated.
 
-Catalogue membership is not detection coverage. Of 69 curated entries, only 5 have implemented detection mappings (~7.25% of the curated catalogue). The remaining entries are either telemetry-available without detection (17) or unsupported by current telemetry (47).
+Catalogue membership is not detection coverage. Of 75 curated entries, only 11 have implemented detection mappings (~14.67% of the curated catalogue). The remaining entries are either telemetry-available without detection (17) or unsupported by current telemetry (47).
 
 ## 5.2 Coverage Summary
 
 | Metric | Count |
 |---|---|
-| Total catalogue entries | 69 |
-| Parent technique entries | 52 |
-| Sub-technique entries | 17 |
-| Unique ATT&CK IDs | 69 |
-| Implemented and tested | 5 |
+| Total catalogue entries | 75 |
+| Parent technique entries | 54 |
+| Sub-technique entries | 21 |
+| Unique ATT&CK IDs | 75 |
+| Implemented and tested | 11 |
 | Telemetry available, no detection | 17 |
 | Planned, requires telemetry | 0 |
 | Unsupported by current telemetry | 47 |
-| Direct detection mappings | 5 |
-| Unique detection rules | 5 |
-| Coverage percentage (of catalogue) | 7.246376811594203% |
+| Direct detection mappings | 11 |
+| Unique detection rules | 11 |
+| Coverage percentage (of catalogue) | 14.666666666666666% |
 
-The coverage percentage (7.246376811594203%) is the proportion of the curated catalogue (69 entries) with direct implemented mappings (5). It is not overall ATT&CK Enterprise coverage.
+The coverage percentage (14.666666666666666%) is the proportion of the curated catalogue (69 entries) with direct implemented mappings (11). It is not overall ATT&CK Enterprise coverage.
 
 ## 5.3 Tactic Coverage (All 15 Enterprise Tactics)
 
@@ -43,10 +43,10 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 | TA0043 | Reconnaissance | 2 | 0 | 1 | 1 | — |
 | TA0042 | Resource Development | 2 | 0 | 0 | 2 | — |
 | TA0001 | Initial Access | 4 | 0 | 0 | 4 | — |
-| TA0002 | Execution | 9 | 2 | 3 | 4 | sentinelforge.detection.suspicious_powershell, sentinelforge.detection.suspicious_processtree |
-| TA0003 | Persistence | 5 | 0 | 0 | 5 | — |
+| TA0002 | Execution | 9 | 3 | 2 | 4 | sentinelforge.detection.suspicious_powershell, sentinelforge.detection.suspicious_processtree, sentinelforge.detection.windows_command_shell |
+| TA0003 | Persistence | 8 | 2 | 1 | 5 | sentinelforge.detection.local_account_creation, sentinelforge.detection.scheduled_task |
 | TA0004 | Privilege Escalation | 1 | 0 | 1 | 0 | — |
-| TA0005 | Stealth | 3 | 0 | 1 | 2 | — |
+| TA0005 | Stealth | 6 | 3 | 1 | 2 | sentinelforge.detection.disable_defender, sentinelforge.detection.event_log_clearing, sentinelforge.detection.lolbin_proxy_execution |
 | TA0112 | Defense Impairment | 3 | 0 | 0 | 3 | — |
 | TA0006 | Credential Access | 10 | 2 | 2 | 6 | sentinelforge.detection.failed_login_burst, sentinelforge.detection.password_spray |
 | TA0007 | Discovery | 4 | 0 | 3 | 1 | — |
@@ -58,7 +58,9 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 
 ### Tactics with Implemented Detection Coverage
 
-- **Execution** (TA0002): 2 mapping(s) via sentinelforge.detection.suspicious_powershell, sentinelforge.detection.suspicious_processtree
+- **Execution** (TA0002): 3 mapping(s) via sentinelforge.detection.suspicious_powershell, sentinelforge.detection.suspicious_processtree, sentinelforge.detection.windows_command_shell
+- **Persistence** (TA0003): 2 mapping(s) via sentinelforge.detection.local_account_creation, sentinelforge.detection.scheduled_task
+- **Stealth** (TA0005): 3 mapping(s) via sentinelforge.detection.disable_defender, sentinelforge.detection.event_log_clearing, sentinelforge.detection.lolbin_proxy_execution
 - **Credential Access** (TA0006): 2 mapping(s) via sentinelforge.detection.failed_login_burst, sentinelforge.detection.password_spray
 - **Command and Control** (TA0011): 1 mapping(s) via sentinelforge.detection.c2_beacon
 
@@ -67,9 +69,7 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 - **Reconnaissance** (TA0043): 2 catalogue entries, 0 implemented mappings
 - **Resource Development** (TA0042): 2 catalogue entries, 0 implemented mappings
 - **Initial Access** (TA0001): 4 catalogue entries, 0 implemented mappings
-- **Persistence** (TA0003): 5 catalogue entries, 0 implemented mappings
 - **Privilege Escalation** (TA0004): 1 catalogue entries, 0 implemented mappings
-- **Stealth** (TA0005): 3 catalogue entries, 0 implemented mappings
 - **Defense Impairment** (TA0112): 3 catalogue entries, 0 implemented mappings
 - **Discovery** (TA0007): 4 catalogue entries, 0 implemented mappings
 - **Lateral Movement** (TA0008): 7 catalogue entries, 0 implemented mappings
@@ -79,15 +79,21 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 
 ## 5.4 Detection Mapping Matrix
 
-All five direct rule-to-technique associations are validated against the catalogue. Parent roll-ups (T1110, T1059, T1204) are not counted as independent detections.
+All eleven direct rule-to-technique associations are validated against the catalogue. Parent roll-ups (T1110, T1059, T1204) are not counted as independent detections.
 
 | Detection Rule | ATT&CK ID | Technique | Tactic | Confidence | Status |
 |---|---|---|---|---|---|
 | sentinelforge.detection.c2_beacon | T1071 | Application Layer Protocol | Command and Control (TA0011) | medium | IMPLEMENTED_AND_TESTED |
+| sentinelforge.detection.disable_defender | T1562.001 | Disable or Modify Tools | Stealth (TA0005) | medium | IMPLEMENTED_AND_TESTED |
+| sentinelforge.detection.event_log_clearing | T1070.001 | Clear Windows Event Logs | Stealth (TA0005) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.failed_login_burst | T1110.001 | Password Guessing | Credential Access (TA0006) | high | IMPLEMENTED_AND_TESTED |
+| sentinelforge.detection.local_account_creation | T1136.001 | Local Account | Persistence (TA0003) | medium | IMPLEMENTED_AND_TESTED |
+| sentinelforge.detection.lolbin_proxy_execution | T1218 | System Binary Proxy Execution | Stealth (TA0005) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.password_spray | T1110.003 | Password Spraying | Credential Access (TA0006) | high | IMPLEMENTED_AND_TESTED |
+| sentinelforge.detection.scheduled_task | T1053.005 | Scheduled Task | Persistence (TA0003) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.suspicious_powershell | T1059.001 | PowerShell | Execution (TA0002) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.suspicious_processtree | T1204.002 | Malicious File | Execution (TA0002) | medium | IMPLEMENTED_AND_TESTED |
+| sentinelforge.detection.windows_command_shell | T1059.003 | Windows Command Shell | Execution (TA0002) | medium | IMPLEMENTED_AND_TESTED |
 
 ## 5.5 Telemetry Coverage Analysis
 
@@ -135,13 +141,13 @@ The following techniques have available telemetry but no detection rule implemen
 - **T1036** — Masquerading (TA0005)
 - **T1046** — Network Service Scanning (TA0007)
 - **T1059** — Command and Scripting Interpreter (TA0002)
-- **T1059.003** — Windows Command Shell (TA0002)
 - **T1071.001** — Web Protocols (TA0011)
 - **T1078** — Valid Accounts (TA0004)
 - **T1082** — System Information Discovery (TA0007)
 - **T1087** — Account Discovery (TA0007)
 - **T1110** — Brute Force (TA0006)
 - **T1110.004** — Credential Stuffing (TA0006)
+- **T1136** — Create Account (TA0003)
 - **T1204** — User Execution (TA0002)
 - **T1595** — Active Scanning (TA0043)
 
@@ -210,7 +216,7 @@ These parent techniques are marked TELEMETRY_AVAILABLE_NO_DETECTION in the catal
 ## 5.8 Limitations
 
 - The catalogue is a curated subset of ATT&CK Enterprise v20.1, not the full matrix.
-- Only five direct detection mappings are implemented across five rules.
+- Only eleven direct detection mappings are implemented across eleven rules.
 - Synthetic test results do not demonstrate real-world detection effectiveness.
 - T1204.002 mapping is conditional on file-activity correlation evidence — a process-tree anomaly alone does not prove malicious file execution.
 - T1071 mapping is conditional on protocol-specific C2 context (non-standard port + suspicious process/raw IP) — it is not confirmation of Command and Control.

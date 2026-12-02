@@ -69,7 +69,7 @@ def generate_coverage_json(
             ),
             "direct_detection_coverage": (
                 "Number of techniques/sub-techniques with an actual direct "
-                "association to a validated detection rule (5 of 69, ~7.25%)."
+                "association to a validated detection rule (11 of 69, ~14.67%)."
             ),
             "telemetry_availability": (
                 "Number of catalogue entries with available telemetry but "
@@ -139,8 +139,8 @@ def generate_markdown_report(
     )
     lines.append("")
     lines.append(
-        "Catalogue membership is not detection coverage. Of 69 curated "
-        "entries, only 5 have implemented detection mappings (~7.25% of the "
+        "Catalogue membership is not detection coverage. Of 75 curated "
+        "entries, only 11 have implemented detection mappings (~14.67% of the "
         "curated catalogue). The remaining entries are either telemetry-"
         "available without detection (17) or unsupported by current telemetry "
         "(47)."
@@ -175,7 +175,7 @@ def generate_markdown_report(
     lines.append(
         f"The coverage percentage ({metrics.coverage_percentage}%) is the "
         f"proportion of the curated catalogue (69 entries) with direct "
-        f"implemented mappings (5). It is not overall ATT&CK Enterprise "
+        f"implemented mappings (11). It is not overall ATT&CK Enterprise "
         f"coverage."
     )
     lines.append("")

@@ -2521,10 +2521,10 @@
       "technique_name": "Clear Windows Event Logs",
       "technique_description": "Adversaries may clear Windows Event Logs to hide the activity of an intrusion.",
       "tactic_ids": [
-        "TA0112"
+        "TA0005"
       ],
       "tactic_names": [
-        "Defense Impairment"
+        "Stealth"
       ],
       "subtechnique_parent_id": "T1070",
       "platforms": [
@@ -2556,13 +2556,15 @@
       ],
       "detection_status": "IMPLEMENTED_AND_TESTED",
       "mapping_confidence": "medium",
-      "mapping_rationale": "wevtutil cl clearing Windows event logs is consistent with Indicator Removal on Host: Clear Windows Event Logs (T1070.001). In ATT&CK v20, wholesale log clearing is classified under Defense Impairment (TA0112).",
+      "mapping_rationale": "T1070.001 (Clear Windows Event Logs) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685.005 under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005).",
       "investigation_recommendations": [
         "Check which log was cleared and by which account",
         "Correlate with other suspicious activity before the log clear"
       ],
       "validation_status": "unvalidated",
-      "last_reviewed": "2026-12-02"
+      "last_reviewed": "2026-12-02",
+      "revoked": true,
+      "revoked_replacement": "T1685.005"
     },
     {
       "technique_id": "T1071.001",
@@ -3000,10 +3002,10 @@
       "technique_name": "Disable or Modify Tools",
       "technique_description": "Adversaries may modify and/or disable security tools to avoid possible detection of their tools and activities.",
       "tactic_ids": [
-        "TA0112"
+        "TA0005"
       ],
       "tactic_names": [
-        "Defense Impairment"
+        "Stealth"
       ],
       "subtechnique_parent_id": "T1562",
       "platforms": [
@@ -3037,13 +3039,15 @@
       ],
       "detection_status": "IMPLEMENTED_AND_TESTED",
       "mapping_confidence": "medium",
-      "mapping_rationale": "Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring or sc stop WinDefend is consistent with Impair Defenses: Disable or Modify Tools (T1562.001) under Defense Impairment (TA0112).",
+      "mapping_rationale": "T1562.001 (Disable or Modify Tools) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685.x sub-techniques under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005).",
       "investigation_recommendations": [
         "Check Windows Defender status on the host",
         "Review which account disabled Defender and when"
       ],
       "validation_status": "unvalidated",
-      "last_reviewed": "2026-12-02"
+      "last_reviewed": "2026-12-02",
+      "revoked": true,
+      "revoked_replacement": "T1685.x (Defense Impairment TA0112)"
     }
   ]
 }

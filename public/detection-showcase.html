@@ -223,6 +223,34 @@
           </p>
         </div>
 
+        <div class="section-header" style="margin-top: var(--space-xl);">
+          <h2>Extended evaluation (new detection rules)</h2>
+          <p>Separate synthetic development evaluation on 50 labeled events (25 attack, 25 benign, 5 of each per new rule). Synthetic data only — shows behavior on known cases, not real-world performance.</p>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>Rule</th><th>ATT&CK</th><th>Suspicious</th><th>Detected</th><th>Missed</th><th>FP</th><th>Precision</th><th>Recall</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>ScheduledTaskRule</td><td>T1053.005</td><td>5</td><td>3</td><td>2</td><td>1</td><td>0.7500</td><td>0.6000</td></tr>
+              <tr><td>LocalAccountCreationRule</td><td>T1136.001</td><td>5</td><td>5</td><td>0</td><td>0</td><td>1.0000</td><td>1.0000</td></tr>
+              <tr><td>EventLogClearingRule</td><td>T1070.001</td><td>5</td><td>5</td><td>0</td><td>1</td><td>0.8333</td><td>1.0000</td></tr>
+              <tr><td>DisableDefenderRule</td><td>T1562.001</td><td>5</td><td>3</td><td>2</td><td>0</td><td>1.0000</td><td>0.6000</td></tr>
+              <tr><td>LolbinProxyExecutionRule</td><td>T1218</td><td>5</td><td>4</td><td>1</td><td>1</td><td>0.8000</td><td>0.8000</td></tr>
+              <tr><td style="font-weight: bold;">Overall</td><td style="font-weight: bold;">—</td><td style="font-weight: bold;">25</td><td style="font-weight: bold;">20</td><td style="font-weight: bold;">5</td><td style="font-weight: bold;">3</td><td style="font-weight: bold;">0.8696</td><td style="font-weight: bold;">0.8000</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card callout-info" style="margin-top: var(--space-lg);">
+          <h3 style="margin-top: 0;">Extended evaluation results</h3>
+          <p style="color: var(--text-muted); margin: var(--space-sm) 0;">
+            <strong>F1 score: 0.8333</strong> (harmonic mean of 0.8696 precision and 0.8000 recall). Reproduce with: <code>python data/p5_2_dev/run_evaluation.py</code>
+          </p>
+        </div>
+
         <div style="margin-top: var(--space-lg); color: var(--text-muted); font-size: 0.875rem;">
           <p><strong>Export source:</strong> <code>/demo/data/detection-showcase.json</code></p>
           <p><strong>Pipeline:</strong> <code>sentinelforge ingest</code> → <code>sentinelforge detect</code> → static JSON export</p>
