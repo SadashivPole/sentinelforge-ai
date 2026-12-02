@@ -74,7 +74,7 @@ python -m venv .venv
 source .venv/bin/activate   # Linux/macOS  |  Windows: .venv\Scripts\Activate.ps1
 pip install -e .
 pip install -r requirements.txt "mcp==2.3.0"
-SENTINELFORGE_AI_PROVIDER=mock python -m pytest   # 715 passed, 1 skipped
+SENTINELFORGE_AI_PROVIDER=mock python -m pytest   # 751 passed, 1 skipped on Python 3.14.9
 sentinelforge ingest data/generated/benign_activity.jsonl && sentinelforge detect
 sentinelforge dashboard                               # http://127.0.0.1:8080
 ```
@@ -133,6 +133,28 @@ Detection quality is measured against labeled synthetic ground truth, keeping al
 **Methodology:** Event-level evaluation. TP = suspicious events with at least one matching detection; FP = benign events flagged by at least one detection; FN = suspicious events with no detection; TN = benign events with no detection. Reproduce with `sentinelforge evaluate` against a labeled ground-truth JSON file.
 
 **Known limitation:** All 18 false positives originated from C2BeaconRule flagging benign periodic HTTPS traffic (software updates, EDR heartbeats). All other rules produced zero false positives. C2BeaconRule cannot reliably distinguish benign periodic traffic from low-frequency C2 beaconing; analyst investigation with destination reputation and process context is required.
+
+## Extended evaluation (new rules)
+
+The five new detection rules (scheduled_task T1053.005, local_account_creation T1136.001, event_log_clearing T1070.001, disable_defender T1562.001, lolbin_proxy_execution T1218) were evaluated separately on an extended synthetic development dataset of 50 events (25 attack, 25 benign, 5 of each per rule). These metrics are separate from the baseline above and come from synthetic data written by the author — they show behavior on known cases, not real-world performance.
+
+| Rule | Technique | Suspicious events | Detected | Missed | FP | Precision | Recall |
+|------|-----------|-------------------|----------|--------|----|-----------|--------|
+| ScheduledTaskRule | [T1053.005](https://attack.mitre.org/techniques/T1053/005/) | 5 | 3 | 2 | 1 | 0.7500 | 0.6000 |
+| LocalAccountCreationRule | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | 5 | 5 | 0 | 0 | 1.0000 | 1.0000 |
+| EventLogClearingRule | [T1070.001](https://attack.mitre.org/techniques/T1070/001/) | 5 | 5 | 0 | 1 | 0.8333 | 1.0000 |
+| DisableDefenderRule | [T1562.001](https://attack.mitre.org/techniques/T1562/001/) | 5 | 3 | 2 | 0 | 1.0000 | 0.6000 |
+| LolbinProxyExecutionRule | [T1218](https://attack.mitre.org/techniques/T1218/) | 5 | 4 | 1 | 1 | 0.8000 | 0.8000 |
+| **Overall** | | **25** | **20** | **5** | **3** | **0.8696** | **0.8000** |
+
+**False positives (3):** scheduled_task rule flagged `schtasks /query` read-only invocation (benign); event_log_clearing flagged `wevtutil cl` without a log name argument (malformed); lolbin_proxy_execution flagged `mshta.exe` without arguments (benign). All are near-miss benign scenarios that contain rule-indicator substrings without malicious context.
+
+**Missed detections (5):** scheduled_task missed 2 events with no suspicious indicators (plain `/sc daily` and `/sc weekly` tasks); disable_defender missed `Set-MpPreference -DisableBehaviorMonitoring` and `dism.exe /disable-feature` (not covered by current rule patterns). These are known pattern gaps; the rules correctly require specific indicators rather than flagging every tool invocation.
+
+**F1 score: 0.8333** (harmonic mean of 0.8696 precision and 0.8000 recall).
+
+Reproduce with: `python data/p5_2_dev/run_evaluation.py` from the repository root.
+
 
 ## Telemetry and integrations
 

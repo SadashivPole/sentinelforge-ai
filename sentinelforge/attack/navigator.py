@@ -2,8 +2,8 @@
 
 Generates ATT&CK Navigator layer v4.5-compatible JSON files:
 
-1. Primary export: only the 5 genuine implemented detection mappings.
-2. Secondary export: full catalogue readiness inventory (69 entries, only 5 enabled).
+1. Primary export: only the 11 genuine implemented detection mappings.
+2. Secondary export: full catalogue readiness inventory (74 entries, only 11 enabled).
 
 Format specification:
 https://github.com/mitre-attack/attack-navigator/blob/main/layers/spec/v4.5/layerformat.md
@@ -182,7 +182,7 @@ def generate_secondary_layer(
         },
         "domain": DOMAIN,
         "description": (
-            "Catalogue readiness inventory showing all 74 curated ATT&CK "
+            "Catalogue readiness inventory showing all 75 curated ATT&CK "
             "Enterprise techniques. Only the eleven genuine implemented "
             "detection mappings are enabled. All other entries are disabled "
             "and marked with their actual catalogue status. This is NOT a "

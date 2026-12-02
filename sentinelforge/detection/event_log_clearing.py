@@ -1,8 +1,8 @@
 """Suspicious Event Log Clearing detection rule (T1070.001).
 
-Detects clearing of Windows event logs via wevtutil cl, a common defense
-impairment technique. Wholesale log clearing is now classified under Defense
-Impairment (TA0112) in ATT&CK v20, not Stealth.
+Detects clearing of Windows event logs via wevtutil cl. In ATT&CK Enterprise
+v20.1, T1070.001 maps to Stealth (TA0005). T1070.001 is revoked in v20.1;
+its replacement T1685.005 is categorized under Defense Impairment (TA0112).
 
 Every alert cites the exact original process creation event as evidence.
 No automatic remediation is performed.
@@ -65,10 +65,10 @@ class EventLogClearingRule(DetectionRule):
     metadata: dict[str, Any] = field(
         default_factory=lambda: {
             "mitre_attack_technique": "T1070.001",
-            "mitre_attack_tactic": "Defense Impairment",
-            "mitre_attack_tactic_id": "TA0112",
+            "mitre_attack_tactic": "Stealth",
+            "mitre_attack_tactic_id": "TA0005",
             "mitre_attack_mapping_confidence": "medium",
-            "mitre_attack_mapping_rationale": "wevtutil cl clearing Windows event logs is consistent with Indicator Removal on Host: Clear Windows Event Logs (T1070.001). In ATT&CK v20, wholesale log clearing is classified under Defense Impairment (TA0112), not Stealth.",
+            "mitre_attack_mapping_rationale": "wevtutil cl clearing Windows event logs maps to Indicator Removal on Host: Clear Windows Event Logs (T1070.001). In ATT&CK Enterprise v20.1, T1070.001 is revoked; its replacement is T1685.005 under Defense Impairment (TA0112). The sub-technique's tactic in v20.1 is Stealth (TA0005).",
             "mitre_attack_investigation_recommendations": [
                 "Check which log was cleared and by which account",
                 "Correlate with other suspicious activity before the log clear",
@@ -162,12 +162,12 @@ CATALOG_ENTRY = RuleCatalogEntry(
         "Detect Windows event log clearing via wevtutil cl, with elevated "
         "attention when the Security log is targeted"
     ),
-    category="defense_impairment",
+    category="stealth",
     severity=Severity.HIGH,
     attack_technique="T1070.001",
     attack_technique_id=None,
-    attack_tactic="Defense Impairment",
-    attack_tactic_id="TA0112",
+    attack_tactic="Stealth",
+    attack_tactic_id="TA0005",
     required_data_source="process creation logs (Sysmon Event ID 1)",
     required_fields=[
         "event_type",

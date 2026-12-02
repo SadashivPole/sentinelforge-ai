@@ -1,5 +1,5 @@
 {
-  "description": "Primary ATT&CK Navigator layer showing the ten genuine implemented detection mappings in SentinelForge AI. Parent roll-up techniques (T1110, T1059, T1204) are NOT included as independent detections. Catalogue membership is not detection coverage. ATT&CK version v20.1.",
+  "description": "Primary ATT&CK Navigator layer showing the eleven genuine implemented detection mappings in SentinelForge AI. Parent roll-up techniques (T1110, T1059, T1204) are NOT included as independent detections. Catalogue membership is not detection coverage. ATT&CK version v20.1.",
   "domain": "enterprise-attack",
   "filters": {
     "platforms": [],
@@ -25,7 +25,7 @@
   "legend": [
     {
       "color": "#3a7ca5",
-      "label": "Implemented detection (10 techniques)"
+      "label": "Implemented detection (11 techniques)"
     }
   ],
   "metadata": [],
@@ -136,7 +136,7 @@
     },
     {
       "color": "#3a7ca5",
-      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.event_log_clearing | CONFIDENCE: medium | RATIONALE: wevtutil cl clearing Windows event logs is consistent with Indicator Removal on Host: Clear Windows Event Logs (T1070.001). In ATT&CK v20, wholesale log clearing is classified under Defense Impairment (TA0112). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.event_log_clearing | CONFIDENCE: medium | RATIONALE: wevtutil cl clearing Windows event logs maps to Indicator Removal on Host: Clear Windows Event Logs (T1070.001). In ATT&CK Enterprise v20.1, T1070.001 is revoked; its replacement is T1685.005 under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear",
       "enabled": true,
       "links": [
         "https://attack.mitre.org/techniques/T1070/001/"
@@ -145,12 +145,12 @@
       "showLabel": true,
       "showName": true,
       "showScore": false,
-      "tactic": "TA0112",
+      "tactic": "TA0005",
       "techniqueID": "T1070.001"
     },
     {
       "color": "#3a7ca5",
-      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.disable_defender | CONFIDENCE: medium | RATIONALE: Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring or sc stop WinDefend is consistent with Impair Defenses: Disable or Modify Tools (T1562.001) under Defense Impairment (TA0112). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check Windows Defender status on the host; Review which account disabled Defender and when",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.disable_defender | CONFIDENCE: medium | RATIONALE: Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring or sc stop WinDefend maps to Impair Defenses: Disable or Modify Tools (T1562.001). In ATT&CK Enterprise v20.1, T1562.001 is revoked; its replacement is under T1685 (Disable or Modify Tools) under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check Windows Defender status on the host; Review which account disabled Defender and when",
       "enabled": true,
       "links": [
         "https://attack.mitre.org/techniques/T1562/001/"
@@ -159,7 +159,7 @@
       "showLabel": true,
       "showName": true,
       "showScore": false,
-      "tactic": "TA0112",
+      "tactic": "TA0005",
       "techniqueID": "T1562.001"
     },
     {

@@ -131,6 +131,20 @@ def test_mapping_validation_passes() -> None:
     assert not errors
 
 
+def test_direct_mapping_technique_ids_exist_in_catalogue() -> None:
+    """Every technique ID referenced by DIRECT_MAPPINGS must exist in catalogue.json."""
+    from sentinelforge.attack.coverage import DIRECT_MAPPINGS
+
+    catalogue = _load_catalogue()
+    missing = []
+    for rule_id, mapping in DIRECT_MAPPINGS.items():
+        attack_id = mapping["attack_id"]
+        entry = catalogue.get(attack_id)
+        if entry is None:
+            missing.append(f"{rule_id} -> {attack_id}")
+    assert not missing, f"Technique IDs missing from catalogue: {missing}"
+
+
 def test_no_division_by_zero() -> None:
     reporter = _load_reporter()
     metrics = reporter.compute_metrics()
@@ -161,7 +175,7 @@ def test_covered_tactics_match_expected() -> None:
     tactics = reporter.compute_tactic_coverage()
     covered = [t for t in tactics if t.implemented_direct_mappings > 0]
     covered_ids = {t.tactic_id for t in covered}
-    assert covered_ids == {"TA0002", "TA0003", "TA0005", "TA0006", "TA0011", "TA0112"}
+    assert covered_ids == {"TA0002", "TA0003", "TA0005", "TA0006", "TA0011"}
 
 
 def test_tactic_counts_non_exclusive() -> None:
