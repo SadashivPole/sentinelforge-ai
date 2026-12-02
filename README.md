@@ -31,7 +31,7 @@ Local-first, evidence-first SOC detection engineering platform in Python.
 - [License](#license)
 - [Author](#author)
 
-## What is SentinelForge?
+## What is SentinelForge
 
 SentinelForge is a SOC detection engineering platform written in Python. Detection rules are hard to test and justify: teams write rules, but it is unclear whether they actually catch anything, or how many false alarms they produce.
 
