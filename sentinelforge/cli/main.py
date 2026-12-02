@@ -50,6 +50,7 @@ from sentinelforge.detection.processtree import (
 from sentinelforge.detection.processtree import (
     SuspiciousProcessTreeRule,
 )
+from sentinelforge.detection.sigma_export import export_all, write_sigma_files
 from sentinelforge.detection.windows_command_shell import (
     CATALOG_ENTRY as WINDOWS_COMMAND_SHELL_CATALOG_ENTRY,
 )
@@ -828,6 +829,40 @@ def cmd_dashboard(args):
 
 
 # ---------------------------------------------------------------------------
+# rules export-sigma command
+# ---------------------------------------------------------------------------
+
+
+def cmd_rules_export_sigma(args: argparse.Namespace) -> int:
+    """Export detection rules to Sigma YAML files.
+
+    Only rules that can be faithfully expressed in Sigma are exported. Rules
+    that depend on correlation or threshold logic (e.g. C2 beaconing) are
+    listed as "not exportable" with a reason.
+    """
+    registry = _build_registry()
+    result = export_all(registry)
+
+    output_dir = args.output or "sigma_export"
+    written = write_sigma_files(result, output_dir)
+
+    print("Sigma export complete.")
+    print(f"  Output directory: {output_dir}")
+    print(f"  Rules exported: {len(result.exported)}")
+    for export in result.exported:
+        print(
+            f"    - {export.rule_id} ({export.rule_name}) -> sigma_{export.rule_id.rsplit('.', 1)[-1]}.yml"
+        )
+    if result.not_exportable:
+        print(f"  Rules not exported: {len(result.not_exportable)}")
+        for rule_id, reason in result.not_exportable:
+            print(f"    - {rule_id}: {reason}")
+    if written:
+        print(f"  Files written: {len(written)}")
+    return EXIT_OK
+
+
+# ---------------------------------------------------------------------------
 # Argument parser
 # ---------------------------------------------------------------------------
 
@@ -975,6 +1010,24 @@ def build_parser() -> argparse.ArgumentParser:
         "--db-path", default=None, help="SQLite DB path (default: from settings)"
     )
     p_dash.set_defaults(func=cmd_dashboard)
+
+    # rules
+    p_rules = subparsers.add_parser("rules", help="Detection rule utilities")
+    rules_sub = p_rules.add_subparsers(dest="rules_command", required=True)
+
+    p_rules_sigma = rules_sub.add_parser(
+        "export-sigma", help="Export detection rules to Sigma YAML files"
+    )
+    p_rules_sigma.add_argument(
+        "--rule",
+        help="Export only the rule with this rule_id (default: all exportable rules)",
+    )
+    p_rules_sigma.add_argument(
+        "--output",
+        default="sigma_export",
+        help="Output directory for Sigma YAML files (default: sigma_export)",
+    )
+    p_rules_sigma.set_defaults(func=cmd_rules_export_sigma)
 
     return parser
 

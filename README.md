@@ -169,6 +169,7 @@ Planned items, not implemented and without committed dates:
 | [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Installation, dashboard, tests, CI/CD issues |
 | [SOC_ANALYST_WORKFLOW.md](docs/SOC_ANALYST_WORKFLOW.md) | Typical analyst investigation workflows |
 | [docs/reports/README.md](docs/reports/README.md) | Engineering validation reports index |
+| [SIGMA_EXPORT.md](docs/SIGMA_EXPORT.md) | Exporting detection rules to Sigma YAML format |
 
 ## Contributing
 
