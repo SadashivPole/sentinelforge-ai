@@ -1,5 +1,5 @@
 {
-  "description": "Primary ATT&CK Navigator layer showing only the five genuine implemented detection mappings in SentinelForge AI. Parent roll-up techniques (T1110, T1059, T1204) are NOT included as independent detections. Catalogue membership is not detection coverage. ATT&CK version v20.1.",
+  "description": "Primary ATT&CK Navigator layer showing the ten genuine implemented detection mappings in SentinelForge AI. Parent roll-up techniques (T1110, T1059, T1204) are NOT included as independent detections. Catalogue membership is not detection coverage. ATT&CK version v20.1.",
   "domain": "enterprise-attack",
   "filters": {
     "platforms": [],
@@ -25,11 +25,11 @@
   "legend": [
     {
       "color": "#3a7ca5",
-      "label": "Implemented detection (5 techniques)"
+      "label": "Implemented detection (10 techniques)"
     }
   ],
   "metadata": [],
-  "name": "SentinelForge AI — Implemented Detection Coverage",
+  "name": "SentinelForge AI \u2014 Implemented Detection Coverage",
   "selectTechniquesAcrossTactics": true,
   "selectVisibleTechniques": true,
   "showTacticRowBackground": false,
@@ -94,7 +94,7 @@
     },
     {
       "color": "#3a7ca5",
-      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.suspicious_processtree | CONFIDENCE: medium | RATIONALE: Parent-child process correlation (Office → PowerShell) plus correlated file activity can indicate malicious file execution. The SuspiciousProcessTreeRule maps T1204.002 when correlated file activity (create/download/open) exists on the same host/user within the time window. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check email attachments and web downloads; Review parent process context; Isolate host if malicious; Check for additional spawned processes",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.suspicious_processtree | CONFIDENCE: medium | RATIONALE: Parent-child process correlation (Office \u2192 PowerShell) plus correlated file activity can indicate malicious file execution. The SuspiciousProcessTreeRule maps T1204.002 when correlated file activity (create/download/open) exists on the same host/user within the time window. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check email attachments and web downloads; Review parent process context; Isolate host if malicious; Check for additional spawned processes",
       "enabled": true,
       "links": [
         "https://attack.mitre.org/techniques/T1204/002/"
@@ -105,6 +105,76 @@
       "showScore": false,
       "tactic": "TA0002",
       "techniqueID": "T1204.002"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.scheduled_task | CONFIDENCE: medium | RATIONALE: schtasks.exe creating a scheduled task with hidden, SYSTEM, or logon/start-trigger indicators is consistent with Scheduled Task/Job (T1053.005) for persistence. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review the scheduled task definition and trigger; Check the task action for suspicious executables; Correlate with the user account that created the task",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1053/005/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0003",
+      "techniqueID": "T1053.005"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.local_account_creation | CONFIDENCE: medium | RATIONALE: net user /add creating a local account is consistent with Create Account: Local Account (T1136.001) for persistence. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review the newly created account and its group memberships; Check for account creation outside approved change windows",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1136/001/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0003",
+      "techniqueID": "T1136.001"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.event_log_clearing | CONFIDENCE: medium | RATIONALE: wevtutil cl clearing Windows event logs is consistent with Indicator Removal on Host: Clear Windows Event Logs (T1070.001). In ATT&CK v20, wholesale log clearing is classified under Defense Impairment (TA0112). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1070/001/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0112",
+      "techniqueID": "T1070.001"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.disable_defender | CONFIDENCE: medium | RATIONALE: Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring or sc stop WinDefend is consistent with Impair Defenses: Disable or Modify Tools (T1562.001) under Defense Impairment (TA0112). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check Windows Defender status on the host; Review which account disabled Defender and when",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1562/001/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0112",
+      "techniqueID": "T1562.001"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.lolbin_proxy_execution | CONFIDENCE: medium | RATIONALE: mshta.exe (T1218.005), rundll32.exe (T1218.011), and regsvr32.exe (T1218.010) executing with suspicious arguments are consistent with System Binary Proxy Execution (T1218) under Stealth (TA0005) in ATT&CK v20. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review the command-line arguments for remote URLs or scripts; Check for child processes spawned by the LOLBin; Correlate with network connections from the host",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1218/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0005",
+      "techniqueID": "T1218"
     }
   ],
   "versions": {

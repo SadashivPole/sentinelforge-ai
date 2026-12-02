@@ -19,17 +19,17 @@ def _load_reporter() -> CoverageReporter:
 
 def test_catalogue_has_69_entries() -> None:
     catalogue = _load_catalogue()
-    assert catalogue.count() == 69
+    assert catalogue.count() == 75
 
 
 def test_status_distribution_matches_baseline() -> None:
     catalogue = _load_catalogue()
     counts = catalogue.count_by_status()
-    assert counts.get("IMPLEMENTED_AND_TESTED", 0) == 6
-    assert counts.get("TELEMETRY_AVAILABLE_NO_DETECTION", 0) == 16
+    assert counts.get("IMPLEMENTED_AND_TESTED", 0) == 11
+    assert counts.get("TELEMETRY_AVAILABLE_NO_DETECTION", 0) == 17
     assert counts.get("PLANNED_REQUIRES_TELEMETRY", 0) == 0
     assert counts.get("UNSUPPORTED_BY_CURRENT_TELEMETRY", 0) == 47
-    assert sum(counts.values()) == 69
+    assert sum(counts.values()) == 75
 
 
 def test_no_duplicate_attack_ids() -> None:
@@ -75,8 +75,8 @@ def test_parent_technique_entries() -> None:
     catalogue = _load_catalogue()
     parents = [e for e in catalogue.all() if e.subtechnique_parent_id is None]
     subtechniques = [e for e in catalogue.all() if e.subtechnique_parent_id is not None]
-    assert len(parents) == 52
-    assert len(subtechniques) == 17
+    assert len(parents) == 54
+    assert len(subtechniques) == 21
 
 
 # ----------------------------------------------------------- coverage tests
@@ -85,14 +85,14 @@ def test_parent_technique_entries() -> None:
 def test_direct_mapping_count_is_six() -> None:
     reporter = _load_reporter()
     metrics = reporter.compute_metrics()
-    assert metrics.direct_mapping_count == 6
+    assert metrics.direct_mapping_count == 11
 
 
 def test_parent_rollups_not_counted_as_implemented() -> None:
     reporter = _load_reporter()
     mapping_table = reporter.get_direct_mapping_table()
     rule_ids = {m["detection_rule"] for m in mapping_table}
-    assert len(rule_ids) == 6
+    assert len(rule_ids) == 11
     # No parent technique (T1110, T1059, T1204) appears as a direct mapping
     for m in mapping_table:
         assert m["attack_id"] not in ("T1110", "T1059", "T1204")
@@ -101,7 +101,7 @@ def test_parent_rollups_not_counted_as_implemented() -> None:
 def test_coverage_percentage_calculation() -> None:
     reporter = _load_reporter()
     metrics = reporter.compute_metrics()
-    expected = 6 / 69 * 100
+    expected = 11 / 75 * 100
     assert abs(metrics.coverage_percentage - expected) < 0.01
 
 
@@ -115,6 +115,11 @@ def test_implemented_entries_have_valid_rules() -> None:
         "sentinelforge.detection.suspicious_processtree",
         "sentinelforge.detection.c2_beacon",
         "sentinelforge.detection.windows_command_shell",
+        "sentinelforge.detection.scheduled_task",
+        "sentinelforge.detection.local_account_creation",
+        "sentinelforge.detection.event_log_clearing",
+        "sentinelforge.detection.disable_defender",
+        "sentinelforge.detection.lolbin_proxy_execution",
     }
     for m in mapping_table:
         assert m["detection_rule"] in valid_rules
@@ -156,14 +161,14 @@ def test_covered_tactics_match_expected() -> None:
     tactics = reporter.compute_tactic_coverage()
     covered = [t for t in tactics if t.implemented_direct_mappings > 0]
     covered_ids = {t.tactic_id for t in covered}
-    assert covered_ids == {"TA0002", "TA0006", "TA0011"}
+    assert covered_ids == {"TA0002", "TA0003", "TA0005", "TA0006", "TA0011", "TA0112"}
 
 
 def test_tactic_counts_non_exclusive() -> None:
     reporter = _load_reporter()
     tactics = reporter.compute_tactic_coverage()
     total_entries = sum(t.catalogue_entries for t in tactics)
-    # Multi-tactic techniques mean sum != 69 necessarily
+    # Multi-tactic techniques mean sum != 75 necessarily
     assert total_entries >= 69
 
 

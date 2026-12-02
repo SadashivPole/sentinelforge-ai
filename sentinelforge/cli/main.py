@@ -26,12 +26,28 @@ from sentinelforge.detection.beacon import (
 from sentinelforge.detection.beacon import (
     C2BeaconRule,
 )
+from sentinelforge.detection.disable_defender import (
+    CATALOG_ENTRY as DISABLE_DEFENDER_CATALOG_ENTRY,
+)
+from sentinelforge.detection.disable_defender import DisableDefenderRule
+from sentinelforge.detection.event_log_clearing import (
+    CATALOG_ENTRY as EVENT_LOG_CLEARING_CATALOG_ENTRY,
+)
+from sentinelforge.detection.event_log_clearing import EventLogClearingRule
 from sentinelforge.detection.failed_logins import (
     CATALOG_ENTRY as FAILED_LOGIN_BURST_CATALOG_ENTRY,
 )
 from sentinelforge.detection.failed_logins import (
     FailedLoginBurstRule,
 )
+from sentinelforge.detection.local_account_creation import (
+    CATALOG_ENTRY as LOCAL_ACCOUNT_CREATION_CATALOG_ENTRY,
+)
+from sentinelforge.detection.local_account_creation import LocalAccountCreationRule
+from sentinelforge.detection.lolbin_proxy_execution import (
+    CATALOG_ENTRY as LOLBIN_PROXY_EXECUTION_CATALOG_ENTRY,
+)
+from sentinelforge.detection.lolbin_proxy_execution import LolbinProxyExecutionRule
 from sentinelforge.detection.password_spray import (
     CATALOG_ENTRY as PASSWORD_SPRAY_CATALOG_ENTRY,
 )
@@ -50,6 +66,10 @@ from sentinelforge.detection.processtree import (
 from sentinelforge.detection.processtree import (
     SuspiciousProcessTreeRule,
 )
+from sentinelforge.detection.scheduled_task import (
+    CATALOG_ENTRY as SCHEDULED_TASK_CATALOG_ENTRY,
+)
+from sentinelforge.detection.scheduled_task import ScheduledTaskRule
 from sentinelforge.detection.sigma_export import export_all, write_sigma_files
 from sentinelforge.detection.windows_command_shell import (
     CATALOG_ENTRY as WINDOWS_COMMAND_SHELL_CATALOG_ENTRY,
@@ -79,12 +99,22 @@ def _build_registry() -> RuleRegistry:
     registry.register(SuspiciousProcessTreeRule())
     registry.register(WindowsCommandShellRule())
     registry.register(C2BeaconRule())
+    registry.register(ScheduledTaskRule())
+    registry.register(LocalAccountCreationRule())
+    registry.register(EventLogClearingRule())
+    registry.register(DisableDefenderRule())
+    registry.register(LolbinProxyExecutionRule())
     registry.register_catalog_entry(FAILED_LOGIN_BURST_CATALOG_ENTRY)
     registry.register_catalog_entry(PASSWORD_SPRAY_CATALOG_ENTRY)
     registry.register_catalog_entry(SUSPICIOUS_POWERSHELL_CATALOG_ENTRY)
     registry.register_catalog_entry(SUSPICIOUS_PROCESSTREE_CATALOG_ENTRY)
     registry.register_catalog_entry(WINDOWS_COMMAND_SHELL_CATALOG_ENTRY)
     registry.register_catalog_entry(BEACON_CATALOG_ENTRY)
+    registry.register_catalog_entry(SCHEDULED_TASK_CATALOG_ENTRY)
+    registry.register_catalog_entry(LOCAL_ACCOUNT_CREATION_CATALOG_ENTRY)
+    registry.register_catalog_entry(EVENT_LOG_CLEARING_CATALOG_ENTRY)
+    registry.register_catalog_entry(DISABLE_DEFENDER_CATALOG_ENTRY)
+    registry.register_catalog_entry(LOLBIN_PROXY_EXECUTION_CATALOG_ENTRY)
     return registry
 
 

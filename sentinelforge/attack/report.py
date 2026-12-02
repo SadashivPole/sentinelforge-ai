@@ -85,7 +85,7 @@ def generate_coverage_json(
         },
         "limitations": [
             "Catalogue is a curated subset of ATT&CK Enterprise v20.1.",
-            "Only five direct detection mappings are implemented.",
+            "Only eleven direct detection mappings are implemented.",
             "Synthetic test results do not demonstrate real-world detection effectiveness.",
             "T1204.002 mapping is conditional on file-activity correlation evidence.",
             "T1071 mapping is conditional on protocol-specific C2 context — not confirmation of Command and Control.",
@@ -229,7 +229,7 @@ def generate_markdown_report(
     lines.append("## 5.4 Detection Mapping Matrix")
     lines.append("")
     lines.append(
-        "All five direct rule-to-technique associations are validated against "
+        "All eleven direct rule-to-technique associations are validated against "
         "the catalogue. Parent roll-ups (T1110, T1059, T1204) are not counted "
         "as independent detections."
     )
@@ -353,7 +353,7 @@ def generate_markdown_report(
         "the full matrix."
     )
     lines.append(
-        "- Only five direct detection mappings are implemented across five rules."
+        "- Only eleven direct detection mappings are implemented across eleven rules."
     )
     lines.append(
         "- Synthetic test results do not demonstrate real-world detection "

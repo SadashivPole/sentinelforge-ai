@@ -96,7 +96,7 @@ Ingest → Normalize → Detect → Store evidence → Evaluate → Investigate
 
 ## Detection coverage
 
-Six detection rules are implemented, mapped to MITRE ATT&CK Enterprise v20.1. Catalogue membership is not detection coverage: only rules with executable code and tests count.
+Eleven detection rules are implemented, mapped to MITRE ATT&CK Enterprise v20.1. Catalogue membership is not detection coverage: only rules with executable code and tests count.
 
 | Rule | What it detects | MITRE ATT&CK | Telemetry |
 |------|-----------------|--------------|-----------|
@@ -106,6 +106,11 @@ Six detection rules are implemented, mapped to MITRE ATT&CK Enterprise v20.1. Ca
 | SuspiciousProcessTreeRule | Unusual parent-child process relationships (e.g., Office → PowerShell) | [T1204.002](https://attack.mitre.org/techniques/T1204/002/) | Process logs: process name, parent process, PID, PPID, host, timestamp |
 | C2BeaconRule | Periodic beacon-like network traffic | [T1071](https://attack.mitre.org/techniques/T1071/) | Network logs: source/destination IP and port, protocol, timestamp |
 | WindowsCommandShellRule | Suspicious cmd.exe execution from Office/script-host parents | [T1059.003](https://attack.mitre.org/techniques/T1059/003/) | Process logs (Sysmon Event ID 1): process name, command line, PID, PPID, host, timestamp |
+| ScheduledTaskRule | Suspicious scheduled task creation via schtasks.exe | [T1053.005](https://attack.mitre.org/techniques/T1053/005/) | Process logs: process name, command line, PID, PPID, host, timestamp |
+| LocalAccountCreationRule | Local account creation via net user /add | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | Process logs: process name, command line, PID, PPID, host, timestamp |
+| EventLogClearingRule | Windows event log clearing via wevtutil cl | [T1070.001](https://attack.mitre.org/techniques/T1070/001/) | Process logs: process name, command line, PID, PPID, host, timestamp |
+| DisableDefenderRule | Windows Defender disablement via Set-MpPreference / sc stop | [T1562.001](https://attack.mitre.org/techniques/T1562/001/) | Process logs: process name, command line, PID, PPID, host, timestamp |
+| LolbinProxyExecutionRule | Suspicious mshta/rundll32/regsvr32 execution | [T1218](https://attack.mitre.org/techniques/T1218/) | Process logs: process name, command line, PID, PPID, host, timestamp |
 
 Parent roll-up techniques (T1110, T1059, T1204) are not included as independent detections.
 
@@ -152,7 +157,7 @@ See [SECURITY.md](SECURITY.md) for the full security model, disclosure process, 
 Planned items, not implemented and without committed dates:
 
 - Independent validation of the Windows Command Shell detection (T1059.003) against a holdout dataset.
-- Additional MITRE ATT&CK technique coverage beyond the six implemented rules.
+- Additional MITRE ATT&CK technique coverage beyond the eleven implemented rules.
 - External threat intelligence feed enrichment (VirusTotal, MISP, OpenCTI).
 - Windows Security, Linux auth, and auditd telemetry adapters.
 - Investigation audit ledger and entity relationship context.

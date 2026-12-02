@@ -17,7 +17,7 @@ sentinelforge rules export-sigma --rule sentinelforge.detection.suspicious_power
 
 ## What is exported
 
-Five of six detection rules can be faithfully expressed in Sigma:
+Ten of eleven detection rules can be faithfully expressed in Sigma:
 
 | Rule | ATT&CK technique | Sigma logsource |
 |------|-----------------|-----------------|
@@ -26,6 +26,11 @@ Five of six detection rules can be faithfully expressed in Sigma:
 | SuspiciousPowerShellRule | T1059.001 | process_creation / windows / sysmon |
 | SuspiciousProcessTreeRule | T1204.002 | process_creation / windows / sysmon |
 | WindowsCommandShellRule | T1059.003 | process_creation / windows / sysmon |
+| ScheduledTaskRule | T1053.005 | process_creation / windows / sysmon |
+| LocalAccountCreationRule | T1136.001 | process_creation / windows / sysmon |
+| EventLogClearingRule | T1070.001 | process_creation / windows / sysmon |
+| DisableDefenderRule | T1562.001 | process_creation / windows / sysmon |
+| LolbinProxyExecutionRule | T1218 | process_creation / windows / sysmon |
 
 Each exported Sigma file includes:
 

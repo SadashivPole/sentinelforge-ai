@@ -62,6 +62,41 @@ DIRECT_MAPPINGS: dict[str, dict[str, Any]] = {
         "tactic_id": "TA0011",
         "confidence": "medium",
     },
+    "sentinelforge.detection.scheduled_task": {
+        "attack_id": "T1053.005",
+        "technique_name": "Scheduled Task",
+        "tactic": "Persistence",
+        "tactic_id": "TA0003",
+        "confidence": "medium",
+    },
+    "sentinelforge.detection.local_account_creation": {
+        "attack_id": "T1136.001",
+        "technique_name": "Local Account",
+        "tactic": "Persistence",
+        "tactic_id": "TA0003",
+        "confidence": "medium",
+    },
+    "sentinelforge.detection.event_log_clearing": {
+        "attack_id": "T1070.001",
+        "technique_name": "Clear Windows Event Logs",
+        "tactic": "Defense Impairment",
+        "tactic_id": "TA0112",
+        "confidence": "medium",
+    },
+    "sentinelforge.detection.disable_defender": {
+        "attack_id": "T1562.001",
+        "technique_name": "Disable or Modify Tools",
+        "tactic": "Defense Impairment",
+        "tactic_id": "TA0112",
+        "confidence": "medium",
+    },
+    "sentinelforge.detection.lolbin_proxy_execution": {
+        "attack_id": "T1218",
+        "technique_name": "System Binary Proxy Execution",
+        "tactic": "Stealth",
+        "tactic_id": "TA0005",
+        "confidence": "medium",
+    },
 }
 
 # Normalized telemetry inventory derived from sentinelforge/ingestion/normalizer.py

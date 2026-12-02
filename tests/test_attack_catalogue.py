@@ -137,8 +137,8 @@ def test_entry_serialization_roundtrip() -> None:
 def test_implemented_entries_count() -> None:
     catalogue = _load_catalogue()
     implemented = catalogue.implemented_and_tested()
-    assert len(implemented) >= 5, (
-        f"Expected at least 5 implemented entries, got {len(implemented)}"
+    assert len(implemented) >= 11, (
+        f"Expected at least 11 implemented entries, got {len(implemented)}"
     )
 
 
@@ -151,6 +151,11 @@ def test_implemented_entries_match_existing_rules() -> None:
         "sentinelforge.detection.suspicious_processtree",
         "sentinelforge.detection.c2_beacon",
         "sentinelforge.detection.windows_command_shell",
+        "sentinelforge.detection.scheduled_task",
+        "sentinelforge.detection.local_account_creation",
+        "sentinelforge.detection.event_log_clearing",
+        "sentinelforge.detection.disable_defender",
+        "sentinelforge.detection.lolbin_proxy_execution",
     }
     for entry in catalogue.implemented_and_tested():
         for rule_id in entry.associated_detection_rule_ids:

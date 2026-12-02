@@ -61,9 +61,9 @@ def generate_primary_layer(
     reporter: CoverageReporter,
     output_path: str | Path,
 ) -> dict[str, Any]:
-    """Generate the primary Navigator layer — only 5 implemented mappings.
+    """Generate the primary Navigator layer — only 11 implemented mappings.
 
-    No parent roll-ups, no unimplemented entries. Only the five genuine
+    No parent roll-ups, no unimplemented entries. Only the eleven genuine
     detection mappings are included as enabled techniques.
     """
     mapping_table = reporter.get_direct_mapping_table()
@@ -99,7 +99,7 @@ def generate_primary_layer(
         },
         "domain": DOMAIN,
         "description": (
-            "Primary ATT&CK Navigator layer showing only the five genuine "
+            "Primary ATT&CK Navigator layer showing only the eleven genuine "
             "implemented detection mappings in SentinelForge AI. Parent "
             "roll-up techniques (T1110, T1059, T1204) are NOT included as "
             "independent detections. Catalogue membership is not detection "
@@ -121,7 +121,7 @@ def generate_primary_layer(
         "techniques": techniques,
         "legend": [
             {
-                "label": "Implemented detection (5 techniques)",
+                "label": "Implemented detection (11 techniques)",
                 "color": "#3a7ca5",
             },
         ],
@@ -148,7 +148,7 @@ def generate_secondary_layer(
 ) -> dict[str, Any]:
     """Generate the secondary Navigator layer — full catalogue readiness inventory.
 
-    All 69 entries are included, but only the 5 implemented ones are enabled.
+    All 74 entries are included, but only the 11 implemented ones are enabled.
     All other entries are disabled with their catalogue status in comments.
     """
     implemented_ids = {e.technique_id for e in catalogue.implemented_and_tested()}
@@ -182,8 +182,8 @@ def generate_secondary_layer(
         },
         "domain": DOMAIN,
         "description": (
-            "Catalogue readiness inventory showing all 69 curated ATT&CK "
-            "Enterprise techniques. Only the five genuine implemented "
+            "Catalogue readiness inventory showing all 74 curated ATT&CK "
+            "Enterprise techniques. Only the eleven genuine implemented "
             "detection mappings are enabled. All other entries are disabled "
             "and marked with their actual catalogue status. This is NOT a "
             "representation of implemented detection coverage. "
@@ -206,7 +206,7 @@ def generate_secondary_layer(
         "techniques": techniques,
         "legend": [
             {
-                "label": "Implemented detection (5 techniques)",
+                "label": "Implemented detection (11 techniques)",
                 "color": "#3a7ca5",
             },
             {
