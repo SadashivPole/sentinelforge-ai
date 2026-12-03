@@ -3,7 +3,7 @@
 Generates ATT&CK Navigator layer v4.5-compatible JSON files:
 
 1. Primary export: only the 11 genuine implemented detection mappings.
-2. Secondary export: full catalogue readiness inventory (74 entries, only 11 enabled).
+2. Secondary export: full catalogue readiness inventory (73 non-revoked entries, only 11 enabled).
 
 Format specification:
 https://github.com/mitre-attack/attack-navigator/blob/main/layers/spec/v4.5/layerformat.md
@@ -148,13 +148,17 @@ def generate_secondary_layer(
 ) -> dict[str, Any]:
     """Generate the secondary Navigator layer — full catalogue readiness inventory.
 
-    All 74 entries are included, but only the 11 implemented ones are enabled.
-    All other entries are disabled with their catalogue status in comments.
+    All non-revoked entries are included, but only the 11 implemented ones
+    are enabled. Revoked/deprecated techniques are excluded entirely since
+    they are not valid detection targets.
     """
     implemented_ids = {e.technique_id for e in catalogue.implemented_and_tested()}
 
     techniques: list[dict[str, Any]] = []
     for entry in sorted(catalogue.all(), key=lambda e: e.technique_id):
+        # Skip revoked/deprecated techniques — they are not valid targets
+        if entry.revoked or entry.x_mitre_deprecated:
+            continue
         is_implemented = entry.technique_id in implemented_ids
         techniques.append(
             {
@@ -214,7 +218,7 @@ def generate_secondary_layer(
                 "color": "#f2b233",
             },
             {
-                "label": "Unsupported by current telemetry (47 entries)",
+                "label": "Unsupported by current telemetry (45 entries)",
                 "color": "#cccccc",
             },
         ],

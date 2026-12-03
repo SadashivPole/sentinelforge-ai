@@ -298,7 +298,11 @@ def generate_markdown_report(
         "rule implemented:"
     )
     lines.append("")
-    telemetry_available = catalogue.by_status("TELEMETRY_AVAILABLE_NO_DETECTION")
+    telemetry_available = [
+        e
+        for e in catalogue.by_status("TELEMETRY_AVAILABLE_NO_DETECTION")
+        if not e.revoked and not e.x_mitre_deprecated
+    ]
     for entry in sorted(telemetry_available, key=lambda e: e.technique_id):
         lines.append(
             f"- **{entry.technique_id}** — {entry.technique_name} "
@@ -309,12 +313,41 @@ def generate_markdown_report(
         "The following techniques lack required telemetry entirely and are unsupported:"
     )
     lines.append("")
-    unsupported = catalogue.by_status("UNSUPPORTED_BY_CURRENT_TELEMETRY")
+    unsupported = [
+        e
+        for e in catalogue.by_status("UNSUPPORTED_BY_CURRENT_TELEMETRY")
+        if not e.revoked and not e.x_mitre_deprecated
+    ]
     for entry in sorted(unsupported, key=lambda e: e.technique_id):
         lines.append(
             f"- **{entry.technique_id}** — {entry.technique_name} "
             f"({entry.tactic_ids[0] if entry.tactic_ids else 'N/A'})"
         )
+    lines.append("")
+
+    # Revoked techniques note
+    revoked_entries = [e for e in catalogue.all() if e.revoked or e.x_mitre_deprecated]
+    if revoked_entries:
+        lines.append("## 5.10 Revoked ATT&CK Techniques (v20)")
+        lines.append("")
+        lines.append(
+            "The following catalogue entries correspond to ATT&CK techniques "
+            "revoked or deprecated in Enterprise v20. They are retained in the "
+            "catalogue for reference but are NOT listed as detection targets: "
+            "use their replacements instead."
+        )
+        lines.append("")
+        for entry in sorted(revoked_entries, key=lambda e: e.technique_id):
+            replacement = (
+                f" — replaced by {entry.revoked_replacement}"
+                if entry.revoked_replacement
+                else ""
+            )
+            lines.append(
+                f"- **{entry.technique_id}** — {entry.technique_name} "
+                f"({entry.tactic_ids[0] if entry.tactic_ids else 'N/A'})"
+                f"{replacement}"
+            )
     lines.append("")
 
     # 5.7 Parent roll-ups
