@@ -58,7 +58,7 @@ The following subsystems were reviewed against source code:
 | MITRE ATT&CK coverage engine | PARTIAL | ATT&CK IDs in rule metadata; no machine-readable coverage map or gap report (MATURITY.md marks as DOCS-ONLY) |
 | Local read-only dashboard | VERIFIED | `sentinelforge/dashboard/`, binds 127.0.0.1:8080, read-only |
 | Seven read-only MCP tools | VERIFIED | 7 `_tool` registrations in `sentinelforge/analyst/mcp_server.py`; SQLite `mode=ro` + `PRAGMA query_only=ON` |
-| Hermes SOC analyst skill | VERIFIED | Documents MCP tools; integration in `integrations/hermes/` |
+| Hermes SOC analyst skill | VERIFIED | Documents MCP tools; integration in `integrations/` |
 
 **Key finding:** `AnalystMCPServer.__init__` raised `NameError: name 'Server' is not defined` when the MCP extra was not installed (Python 3.13 locally). Fixed with an `_MCP_AVAILABLE` guard that raises a clear `ImportError` directing users to install `sentinelforge[analyst-mcp]`. **Status: FIXED.**
 

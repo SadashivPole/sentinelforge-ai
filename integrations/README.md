@@ -1,6 +1,6 @@
-# SentinelForge Hermes Integrations
+# SentinelForge Integrations
 
-This directory contains Hermes integrations for SentinelForge AI.
+This directory contains agent integrations for SentinelForge AI.
 
 ## SOC Analyst Skill
 
@@ -46,7 +46,7 @@ mcp:
    ```
 3. Copy the skill to your Hermes skills directory:
    ```
-   cp -r integrations/hermes/skills/sentinelforge-soc-analyst/ ~/.config/hermes/skills/
+   cp -r integrations/skills/sentinelforge-soc-analyst/ ~/.config/hermes/skills/
    ```
 4. Reload Hermes MCP servers and verify the 7 tools are discovered.
 

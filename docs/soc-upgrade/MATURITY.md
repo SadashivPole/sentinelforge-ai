@@ -44,7 +44,7 @@ This register classifies each SentinelForge capability using evidence-based matu
 | Investigation audit ledger | NOT IMPLEMENTED | No ledger table | — | Planned in P3-2 |
 | Sigma / pySigma integration | NOT IMPLEMENTED | No Sigma parser/converter | — | Optional; not implemented |
 | Governed response / playbooks | NOT IMPLEMENTED | Advisory-only by design; no playbook templates | — | Planned in P7-1 (advisory only) |
-| Hermes soc-analyst skill | WORKING | Documents 7 verified MCP tools | `integrations/hermes/skills/sentinelforge-soc-analyst/SKILL.md` | Must be updated to match final tool set |
+| Hermes soc-analyst skill | WORKING | Documents 7 verified MCP tools | `integrations/skills/sentinelforge-soc-analyst/SKILL.md` | Must be updated to match final tool set |
 | Hermes detection-engineer skill | NOT IMPLEMENTED | No skill exists | — | Planned in P6-2 |
 | Dashboard AI chat (public website) | DEMO-ONLY | UI preview; no backend; no AI responses | Public website | Not connected to SentinelForge |
 

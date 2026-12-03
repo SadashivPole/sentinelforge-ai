@@ -28,6 +28,7 @@ Local-first, evidence-first SOC detection engineering platform in Python.
 - [Roadmap](#roadmap)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
+- [Contributors](#contributors)
 - [License](#license)
 - [Author](#author)
 
@@ -203,6 +204,16 @@ Planned items, not implemented and without committed dates:
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute, run the test suite and validation checks, and submit a pull request.
+
+## Contributors
+
+See the [contributors graph](https://github.com/SadashivPole/sentinelforge-ai/graphs/contributors).
+
+**Acknowledgements**
+
+- [@26Shwetacs](https://github.com/26Shwetacs) - [ROLE: replace with what she actually helped with, e.g. testing / review / feedback]
+
+> **Note:** The `[ROLE]` placeholder must be filled in (e.g., "testing", "review", "feedback") or the line removed before the README is final. No email or LinkedIn is included.
 
 ## License
 
