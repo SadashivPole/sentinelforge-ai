@@ -28,7 +28,7 @@ This document is the detection coverage design. It maps ATT&CK techniques to det
 | T1059.003 | Execution | WindowsCommandShellRule | Suspicious cmd.exe execution from Office/script-host parents with download/execution indicators | Process logs (Sysmon Event ID 1) | event_type, process_name, process.command_line, process.pid, process.ppid, process.process_guid, process.parent_process_guid, host, timestamp | Positive, negative, boundary, missing-field | 5/5 detected (P5.2 dev dataset) | Implemented and tested, unvalidated |
 
 Notes:
-- Event-level recall 0.7769 (498 detected / 641 suspicious) is an aggregate across all six rules on the 11,298-event synthetic dataset. Per-rule breakdown is not currently reported separately.
+- Event-level recall 0.7769 (498 detected / 641 suspicious) is an aggregate across all eleven rules on the 11,298-event synthetic dataset. Per-rule breakdown is not currently reported separately.
 - The 69-event independent holdout evaluation is separate from the M8.1 dataset results.
 - Per-rule metrics are multi-label (an event can count under multiple expected categories); global counts use unique event IDs.
 - T1059.003 (WindowsCommandShellRule) is implemented and tested on the P5.2 dev dataset (5/5 detected), but remains **unvalidated** pending independent evaluation against a holdout dataset.

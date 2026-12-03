@@ -214,7 +214,7 @@ Most detection engineering examples show individual rules in isolation. Sentinel
 
 1. **Ingestion** — Multiple log formats, no silent data loss
 2. **Normalization** — Common schema, raw evidence preserved
-3. **Detection** — Five rules, each with traceable evidence
+3. **Detection** — Eleven rules, each with traceable evidence
 4. **Risk scoring** — Explainable 0-100 score with factor breakdown
 5. **Storage** — SQLite with FK enforcement and immutability
 6. **Evaluation** — Independent precision/recall models against holdout data
