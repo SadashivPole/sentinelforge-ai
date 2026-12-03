@@ -22,7 +22,7 @@ sentinelforge/
 ```
 
 Supporting:
-- `integrations/hermes/skills/sentinelforge-soc-analyst/SKILL.md`
+- `integrations/skills/sentinelforge-soc-analyst/SKILL.md`
 - `scripts/`, `tests/` (14 test modules)
 - `docs/` (architecture, security, installation, SOC analyst workflows)
 

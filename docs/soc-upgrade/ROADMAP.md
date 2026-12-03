@@ -204,7 +204,7 @@ Classification per item:
 - **Existing status**: `sentinelforge-soc-analyst` skill exists; needs update to match final tools.
 - **Problem: No skill guiding detection engineering workflows.
 - **Solution**: Update soc-analyst skill to verified tools; add `sentinelforge-detection-engineer` skill (rule development, validation, Sigma analysis, ATT&CK mapping, tuning, false-positive analysis, evaluation interpretation).
-- **Modules**: `integrations/hermes/skills/sentinelforge-soc-analyst/SKILL.md`, `integrations/hermes/skills/sentinelforge-detection-engineer/SKILL.md` (new).
+- **Modules**: `integrations/skills/sentinelforge-soc-analyst/SKILL.md`, `integrations/skills/sentinelforge-detection-engineer/SKILL.md` (new).
 - **Dependencies**: P1-1, P1-3, P6-1.
 - **Security**: Document only verified tools.
 - **Tests**: Skill content review against implementation.

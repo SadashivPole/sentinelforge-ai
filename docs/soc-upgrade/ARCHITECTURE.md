@@ -113,7 +113,7 @@ Key properties preserved in the upgrade:
 | `sentinelforge/datasets/` | Synthetic datasets + evaluation | Holdout evaluation preserved; evaluation consistency checks |
 | `sentinelforge/dashboard/` | Local read-only HTTP | Add detection catalog, ATT&CK coverage, evaluation, investigation views |
 | `sentinelforge/analyst/` | MCP server | Add read-only tools backed by actual data (catalog, coverage, IOC, incident, entity) |
-| `integrations/hermes/skills/` | Hermes skill docs | Update soc-analyst skill; add detection-engineer skill |
+| `integrations/skills/` | Hermes skill docs | Update soc-analyst skill; add detection-engineer skill |
 
 ## 4. Security boundaries (mandatory, unchanged)
 
