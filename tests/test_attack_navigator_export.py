@@ -96,7 +96,8 @@ def test_secondary_layer_has_69_techniques() -> None:
     catalogue = _load_catalogue()
     reporter = _load_reporter()
     layer = generate_secondary_layer(catalogue, reporter, "/tmp/secondary_test.json")
-    assert len(layer["techniques"]) == 76
+    # 76 total - 3 revoked (T1070.001, T1562.001, T1562) = 73 non-revoked entries
+    assert len(layer["techniques"]) == 73
 
 
 def test_secondary_layer_only_six_enabled() -> None:
@@ -331,3 +332,45 @@ def test_secondary_layer_expanded_subtechniques_is_string() -> None:
     assert val in ("none", "all", "annotated"), (
         f"expandedSubtechniques must be one of 'none', 'all', 'annotated', got {val!r}"
     )
+
+
+# ----------------------------------------------------------- root vs public layer consistency tests
+
+
+def _implemented_technique_ids(layer_path: str) -> set[str]:
+    """Return the set of techniqueIDs that are enabled (implemented) in a Navigator layer."""
+    with open(layer_path) as fh:
+        layer = json.load(fh)
+    return {t["techniqueID"] for t in layer["techniques"] if t.get("enabled")}
+
+
+def test_root_and_public_primary_layers_have_same_implemented_ids() -> None:
+    """Root and public primary Navigator layers must list the same implemented IDs."""
+    root_ids = _implemented_technique_ids(
+        "sentinelforge_implemented_detection_coverage.json"
+    )
+    public_ids = _implemented_technique_ids("public/attack-navigator-primary.json")
+    assert root_ids == public_ids, (
+        f"Root and public primary layers differ: "
+        f"root-only={root_ids - public_ids}, "
+        f"public-only={public_ids - root_ids}"
+    )
+
+
+def test_implemented_ids_not_revoked_or_deprecated() -> None:
+    """Every implemented techniqueID in both primary layers must not be revoked/deprecated."""
+    catalogue = _load_catalogue()
+    for layer_path in (
+        "sentinelforge_implemented_detection_coverage.json",
+        "public/attack-navigator-primary.json",
+    ):
+        ids = _implemented_technique_ids(layer_path)
+        for tid in ids:
+            entry = catalogue.get(tid)
+            assert entry is not None, f"{tid} missing from catalogue ({layer_path})"
+            assert not entry.revoked, (
+                f"{tid} is revoked in catalogue but implemented in {layer_path}"
+            )
+            assert not entry.x_mitre_deprecated, (
+                f"{tid} is deprecated in catalogue but implemented in {layer_path}"
+            )
