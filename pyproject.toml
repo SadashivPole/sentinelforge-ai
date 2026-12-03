@@ -8,6 +8,23 @@ version = "0.1.0"
 description = "SentinelForge AI — SOC log analysis and detection prototype"
 requires-python = ">=3.11"
 dependencies = []
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Sadashiv Pole" }]
+keywords = ["soc", "detection", "att&ck", "siem", "security"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://sadashivpole.github.io/sentinelforge-ai/"
+Repository = "https://github.com/SadashivPole/sentinelforge-ai"
+Issues = "https://github.com/SadashivPole/sentinelforge-ai/issues"
+Changelog = "https://github.com/SadashivPole/sentinelforge-ai/blob/main/CHANGELOG.md"
 
 [project.scripts]
 sentinelforge = "sentinelforge.cli.main:main"

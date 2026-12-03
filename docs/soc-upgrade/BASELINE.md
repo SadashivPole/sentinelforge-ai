@@ -30,7 +30,7 @@ Supporting:
 
 | Area | Capability | Status | Evidence location |
 |------|-----------|--------|-------------------|
-| Detection engine | 6 rules + registry | Implemented + tested | `sentinelforge/detection/` |
+| Detection engine | 11 rules + registry | Implemented + tested | `sentinelforge/detection/` |
 | Detection rules | FailedLoginBurstRule (T1110/T1110.001) | Implemented + positive/negative tests | `sentinelforge/detection/failed_logins.py` |
 || | PasswordSprayRule (T1110.003) | Implemented + tested | `sentinelforge/detection/password_spray.py` |
 || | SuspiciousPowerShellRule (T1059.001) | Implemented + tested | `sentinelforge/detection/powershell.py` |
