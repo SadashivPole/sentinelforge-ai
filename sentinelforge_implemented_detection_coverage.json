@@ -1,5 +1,5 @@
 {
-  "description": "Primary ATT&CK Navigator layer showing the eleven genuine implemented detection mappings in SentinelForge AI. Parent roll-up techniques (T1110, T1059, T1204) are NOT included as independent detections. Catalogue membership is not detection coverage. ATT&CK version v20.1.",
+  "description": "Primary ATT&CK Navigator layer showing only the eleven genuine implemented detection mappings in SentinelForge AI. Parent roll-up techniques (T1110, T1059, T1204) are NOT included as independent detections. Catalogue membership is not detection coverage. ATT&CK version v20.1.",
   "domain": "enterprise-attack",
   "filters": {
     "platforms": [],
@@ -29,13 +29,27 @@
     }
   ],
   "metadata": [],
-  "name": "SentinelForge AI \u2014 Implemented Detection Coverage",
+  "name": "SentinelForge AI — Implemented Detection Coverage",
   "selectTechniquesAcrossTactics": true,
   "selectVisibleTechniques": true,
   "showTacticRowBackground": false,
   "sorting": 0,
   "tacticRowBackground": "#dddddd",
   "techniques": [
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.scheduled_task | CONFIDENCE: medium | RATIONALE: schtasks.exe creating a scheduled task with hidden, SYSTEM, or logon/start-trigger indicators is consistent with Scheduled Task/Job (T1053.005) for persistence. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review the scheduled task definition and trigger; Check the task action for suspicious executables; Correlate with the user account that created the task",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1053/005/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0003",
+      "techniqueID": "T1053.005"
+    },
     {
       "color": "#3a7ca5",
       "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.suspicious_powershell | CONFIDENCE: medium | RATIONALE: PowerShell process execution with suspicious indicators (encoded command, execution policy bypass, download-and-execute) is consistent with T1059.001, but benign administrative PowerShell usage can also contain encoded commands. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Decode encoded commands; Check user account activity; Review PowerShell transcription logs; Isolate host if command is malicious",
@@ -49,6 +63,20 @@
       "showScore": false,
       "tactic": "TA0002",
       "techniqueID": "T1059.001"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.windows_command_shell | CONFIDENCE: medium | RATIONALE: WindowsCommandShellRule detects suspicious cmd.exe execution based on process relationships (Office/script host parents) and command-line indicators (certutil, bitsadmin, curl/wget download chains, PowerShell/mshta/rundll32/regsvr32 execution). Prefers Sysmon Event ID 1 ProcessGuid/ParentProcessGuid for reliable parent-child correlation; falls back to unambiguous host-scoped PID correlation with timestamp validation when GUID data is unavailable. cmd.exe alone, /c /k alone, and ordinary admin commands are excluded. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review command line content for suspicious patterns; Check parent process context; Correlate with file system and network activity",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1059/003/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0002",
+      "techniqueID": "T1059.003"
     },
     {
       "color": "#3a7ca5",
@@ -94,34 +122,6 @@
     },
     {
       "color": "#3a7ca5",
-      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.suspicious_processtree | CONFIDENCE: medium | RATIONALE: Parent-child process correlation (Office \u2192 PowerShell) plus correlated file activity can indicate malicious file execution. The SuspiciousProcessTreeRule maps T1204.002 when correlated file activity (create/download/open) exists on the same host/user within the time window. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check email attachments and web downloads; Review parent process context; Isolate host if malicious; Check for additional spawned processes",
-      "enabled": true,
-      "links": [
-        "https://attack.mitre.org/techniques/T1204/002/"
-      ],
-      "score": 1,
-      "showLabel": true,
-      "showName": true,
-      "showScore": false,
-      "tactic": "TA0002",
-      "techniqueID": "T1204.002"
-    },
-    {
-      "color": "#3a7ca5",
-      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.scheduled_task | CONFIDENCE: medium | RATIONALE: schtasks.exe creating a scheduled task with hidden, SYSTEM, or logon/start-trigger indicators is consistent with Scheduled Task/Job (T1053.005) for persistence. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review the scheduled task definition and trigger; Check the task action for suspicious executables; Correlate with the user account that created the task",
-      "enabled": true,
-      "links": [
-        "https://attack.mitre.org/techniques/T1053/005/"
-      ],
-      "score": 1,
-      "showLabel": true,
-      "showName": true,
-      "showScore": false,
-      "tactic": "TA0003",
-      "techniqueID": "T1053.005"
-    },
-    {
-      "color": "#3a7ca5",
       "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.local_account_creation | CONFIDENCE: medium | RATIONALE: net user /add creating a local account is consistent with Create Account: Local Account (T1136.001) for persistence. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review the newly created account and its group memberships; Check for account creation outside approved change windows",
       "enabled": true,
       "links": [
@@ -136,31 +136,17 @@
     },
     {
       "color": "#3a7ca5",
-      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.event_log_clearing | CONFIDENCE: medium | RATIONALE: wevtutil cl clearing Windows event logs maps to Indicator Removal on Host: Clear Windows Event Logs (T1070.001). In ATT&CK Enterprise v20.1, T1070.001 is revoked; its replacement is T1685.005 under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.suspicious_processtree | CONFIDENCE: medium | RATIONALE: Parent-child process correlation (Office → PowerShell) plus correlated file activity can indicate malicious file execution. The SuspiciousProcessTreeRule maps T1204.002 when correlated file activity (create/download/open) exists on the same host/user within the time window. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check email attachments and web downloads; Review parent process context; Isolate host if malicious; Check for additional spawned processes",
       "enabled": true,
       "links": [
-        "https://attack.mitre.org/techniques/T1070/001/"
+        "https://attack.mitre.org/techniques/T1204/002/"
       ],
       "score": 1,
       "showLabel": true,
       "showName": true,
       "showScore": false,
-      "tactic": "TA0005",
-      "techniqueID": "T1070.001"
-    },
-    {
-      "color": "#3a7ca5",
-      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.disable_defender | CONFIDENCE: medium | RATIONALE: Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring or sc stop WinDefend maps to Impair Defenses: Disable or Modify Tools (T1562.001). In ATT&CK Enterprise v20.1, T1562.001 is revoked; its replacement is under T1685 (Disable or Modify Tools) under Defense Impairment (TA0112). The sub-technique tactic in v20.1 is Stealth (TA0005). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check Windows Defender status on the host; Review which account disabled Defender and when",
-      "enabled": true,
-      "links": [
-        "https://attack.mitre.org/techniques/T1562/001/"
-      ],
-      "score": 1,
-      "showLabel": true,
-      "showName": true,
-      "showScore": false,
-      "tactic": "TA0005",
-      "techniqueID": "T1562.001"
+      "tactic": "TA0002",
+      "techniqueID": "T1204.002"
     },
     {
       "color": "#3a7ca5",
@@ -175,6 +161,34 @@
       "showScore": false,
       "tactic": "TA0005",
       "techniqueID": "T1218"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.disable_defender | CONFIDENCE: medium | RATIONALE: Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring, sc stop WinDefend, net stop WinDefend, or DISM removal maps to Disable or Modify Tools (T1685) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement EDR telemetry for tool disablement; Review service and process termination events",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1685/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0112",
+      "techniqueID": "T1685"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.event_log_clearing | CONFIDENCE: medium | RATIONALE: wevtutil cl clearing Windows event logs maps to Disable or Modify Tools: Clear Windows Event Logs (T1685.005) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear; Review backup log copies if available; Check for Event ID 1102 (Security log cleared) in remaining logs",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1685/005/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0112",
+      "techniqueID": "T1685.005"
     }
   ],
   "versions": {

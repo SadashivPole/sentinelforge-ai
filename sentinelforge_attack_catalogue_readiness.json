@@ -1,5 +1,5 @@
 {
-  "description": "Catalogue readiness inventory showing all 69 curated ATT&CK Enterprise techniques. Only the five genuine implemented detection mappings are enabled. All other entries are disabled and marked with their actual catalogue status. This is NOT a representation of implemented detection coverage. Parent roll-up techniques (T1110, T1059, T1204) remain disabled as independent detections. ATT&CK version v20.1.",
+  "description": "Catalogue readiness inventory showing all 75 curated ATT&CK Enterprise techniques. Only the eleven genuine implemented detection mappings are enabled. All other entries are disabled and marked with their actual catalogue status. This is NOT a representation of implemented detection coverage. Parent roll-up techniques (T1110, T1059, T1204) remain disabled as independent detections. ATT&CK version v20.1.",
   "domain": "enterprise-attack",
   "filters": {
     "platforms": [],
@@ -25,7 +25,7 @@
   "legend": [
     {
       "color": "#3a7ca5",
-      "label": "Implemented detection (5 techniques)"
+      "label": "Implemented detection (11 techniques)"
     },
     {
       "color": "#f2b233",
@@ -33,7 +33,7 @@
     },
     {
       "color": "#cccccc",
-      "label": "Unsupported by current telemetry (47 entries)"
+      "label": "Unsupported by current telemetry (45 entries)"
     }
   ],
   "metadata": [],
@@ -241,6 +241,20 @@
       "techniqueID": "T1053"
     },
     {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.scheduled_task | CONFIDENCE: medium | RATIONALE: schtasks.exe creating a scheduled task with hidden, SYSTEM, or logon/start-trigger indicators is consistent with Scheduled Task/Job (T1053.005) for persistence. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review the scheduled task definition and trigger; Check the task action for suspicious executables; Correlate with the user account that created the task",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1053/005/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0003",
+      "techniqueID": "T1053.005"
+    },
+    {
       "color": "#f2b233",
       "comment": "STATUS: TELEMETRY_AVAILABLE_NO_DETECTION | CONFIDENCE: medium | RATIONALE: Parent-level coverage for T1059.001 (PowerShell). The SuspiciousPowerShellRule implements the sub-technique; T1059 itself has no independent detection beyond its sub-technique. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Decode encoded commands; Check user account activity; Review PowerShell transcription logs; Isolate host if command is malicious",
       "enabled": false,
@@ -269,13 +283,13 @@
       "techniqueID": "T1059.001"
     },
     {
-      "color": "#f2b233",
-      "comment": "STATUS: TELEMETRY_AVAILABLE_NO_DETECTION | CONFIDENCE: low | RATIONALE: cmd.exe process execution is observable via Sysmon Event ID 1, but no detection rule exists for Windows Command Shell usage. Normal command shell use is common and requires careful threshold tuning. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review command line content for suspicious patterns; Check parent process context; Correlate with file system and network activity",
-      "enabled": false,
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.windows_command_shell | CONFIDENCE: medium | RATIONALE: WindowsCommandShellRule detects suspicious cmd.exe execution based on process relationships (Office/script host parents) and command-line indicators (certutil, bitsadmin, curl/wget download chains, PowerShell/mshta/rundll32/regsvr32 execution). Prefers Sysmon Event ID 1 ProcessGuid/ParentProcessGuid for reliable parent-child correlation; falls back to unambiguous host-scoped PID correlation with timestamp validation when GUID data is unavailable. cmd.exe alone, /c /k alone, and ordinary admin commands are excluded. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review command line content for suspicious patterns; Check parent process context; Correlate with file system and network activity",
+      "enabled": true,
       "links": [
         "https://attack.mitre.org/techniques/T1059/003/"
       ],
-      "score": 0,
+      "score": 1,
       "showLabel": true,
       "showName": true,
       "showScore": false,
@@ -535,6 +549,34 @@
       "techniqueID": "T1133"
     },
     {
+      "color": "#f2b233",
+      "comment": "STATUS: TELEMETRY_AVAILABLE_NO_DETECTION | CONFIDENCE: none | RATIONALE: Parent-level coverage for T1136.001 (Local Account). No independent detection exists for T1136 itself. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review account creation events; Check for unauthorized account creation",
+      "enabled": false,
+      "links": [
+        "https://attack.mitre.org/techniques/T1136/"
+      ],
+      "score": 0,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0003",
+      "techniqueID": "T1136"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.local_account_creation | CONFIDENCE: medium | RATIONALE: net user /add creating a local account is consistent with Create Account: Local Account (T1136.001) for persistence. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review the newly created account and its group memberships; Check for account creation outside approved change windows",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1136/001/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0003",
+      "techniqueID": "T1136.001"
+    },
+    {
       "color": "#cccccc",
       "comment": "STATUS: UNSUPPORTED_BY_CURRENT_TELEMETRY | CONFIDENCE: none | RATIONALE: No web browser or web proxy telemetry is available in the normalized schema. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement web proxy logging; Review browser telemetry for exploit kits",
       "enabled": false,
@@ -631,6 +673,20 @@
       "showScore": false,
       "tactic": "TA0008",
       "techniqueID": "T1210"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.lolbin_proxy_execution | CONFIDENCE: medium | RATIONALE: mshta.exe (T1218.005), rundll32.exe (T1218.011), and regsvr32.exe (T1218.010) executing with suspicious arguments are consistent with System Binary Proxy Execution (T1218) under Stealth (TA0005) in ATT&CK v20. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Review the command-line arguments for remote URLs or scripts; Check for child processes spawned by the LOLBin; Correlate with network connections from the host",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1218/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0005",
+      "techniqueID": "T1218"
     },
     {
       "color": "#cccccc",
@@ -872,20 +928,6 @@
     },
     {
       "color": "#cccccc",
-      "comment": "STATUS: UNSUPPORTED_BY_CURRENT_TELEMETRY | CONFIDENCE: none | RATIONALE: No security tool impairment telemetry is available in the normalized schema. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement security tool health monitoring; Review logging service status",
-      "enabled": false,
-      "links": [
-        "https://attack.mitre.org/techniques/T1562/"
-      ],
-      "score": 0,
-      "showLabel": true,
-      "showName": true,
-      "showScore": false,
-      "tactic": "TA0112",
-      "techniqueID": "T1562"
-    },
-    {
-      "color": "#cccccc",
       "comment": "STATUS: UNSUPPORTED_BY_CURRENT_TELEMETRY | CONFIDENCE: none | RATIONALE: No file modification or database write telemetry is available. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement file modification monitoring; Review database write patterns",
       "enabled": false,
       "links": [
@@ -997,18 +1039,32 @@
       "techniqueID": "T1595"
     },
     {
-      "color": "#cccccc",
-      "comment": "STATUS: UNSUPPORTED_BY_CURRENT_TELEMETRY | CONFIDENCE: none | RATIONALE: No security tool disablement or service modification telemetry is available. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement EDR telemetry for tool disablement; Review service and process termination events",
-      "enabled": false,
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.disable_defender | CONFIDENCE: medium | RATIONALE: Disabling Windows Defender via Set-MpPreference -DisableRealtimeMonitoring, sc stop WinDefend, net stop WinDefend, or DISM removal maps to Disable or Modify Tools (T1685) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement EDR telemetry for tool disablement; Review service and process termination events",
+      "enabled": true,
       "links": [
         "https://attack.mitre.org/techniques/T1685/"
       ],
-      "score": 0,
+      "score": 1,
       "showLabel": true,
       "showName": true,
       "showScore": false,
       "tactic": "TA0112",
       "techniqueID": "T1685"
+    },
+    {
+      "color": "#3a7ca5",
+      "comment": "STATUS: Implemented detection | RULE: sentinelforge.detection.event_log_clearing | CONFIDENCE: medium | RATIONALE: wevtutil cl clearing Windows event logs maps to Disable or Modify Tools: Clear Windows Event Logs (T1685.005) under Defense Impairment (TA0112) in ATT&CK Enterprise v20.1. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear; Review backup log copies if available; Check for Event ID 1102 (Security log cleared) in remaining logs",
+      "enabled": true,
+      "links": [
+        "https://attack.mitre.org/techniques/T1685/005/"
+      ],
+      "score": 1,
+      "showLabel": true,
+      "showName": true,
+      "showScore": false,
+      "tactic": "TA0112",
+      "techniqueID": "T1685.005"
     }
   ],
   "versions": {

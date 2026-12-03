@@ -141,7 +141,6 @@ The following techniques have available telemetry but no detection rule implemen
 - **T1036** — Masquerading (TA0005)
 - **T1046** — Network Service Scanning (TA0007)
 - **T1059** — Command and Scripting Interpreter (TA0002)
-- **T1070.001** — Clear Windows Event Logs (TA0112)
 - **T1071.001** — Web Protocols (TA0011)
 - **T1078** — Valid Accounts (TA0004)
 - **T1082** — System Information Discovery (TA0007)
@@ -150,7 +149,6 @@ The following techniques have available telemetry but no detection rule implemen
 - **T1110.004** — Credential Stuffing (TA0006)
 - **T1136** — Create Account (TA0003)
 - **T1204** — User Execution (TA0002)
-- **T1562.001** — Disable or Modify Tools (TA0112)
 - **T1595** — Active Scanning (TA0043)
 
 The following techniques lack required telemetry entirely and are unsupported:
@@ -193,7 +191,6 @@ The following techniques lack required telemetry entirely and are unsupported:
 - **T1558** — Steal or Forge Kerberos Tickets (TA0006)
 - **T1560** — Archive Collected Data (TA0009)
 - **T1561** — Impair Defenses (TA0112)
-- **T1562** — Impair Defenses (TA0112)
 - **T1565** — Data Manipulation (TA0040)
 - **T1566** — Phishing (TA0001)
 - **T1567** — Exfiltration Over Web Service (TA0010)
@@ -201,6 +198,14 @@ The following techniques lack required telemetry entirely and are unsupported:
 - **T1583** — Acquire Infrastructure (TA0042)
 - **T1586** — Compromise Accounts (TA0042)
 - **T1590** — Gather Victim Network Information (TA0043)
+
+## 5.10 Revoked ATT&CK Techniques (v20)
+
+The following catalogue entries correspond to ATT&CK techniques revoked or deprecated in Enterprise v20. They are retained in the catalogue for reference but are NOT listed as detection targets: use their replacements instead.
+
+- **T1070.001** — Clear Windows Event Logs (TA0112) — replaced by T1685.005
+- **T1562** — Impair Defenses (TA0112) — replaced by T1685
+- **T1562.001** — Disable or Modify Tools (TA0112) — replaced by T1685
 
 ## 5.7 Parent Technique Roll-Ups
 

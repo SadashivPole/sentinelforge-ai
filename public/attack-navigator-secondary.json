@@ -33,7 +33,7 @@
     },
     {
       "color": "#cccccc",
-      "label": "Unsupported by current telemetry (47 entries)"
+      "label": "Unsupported by current telemetry (45 entries)"
     }
   ],
   "metadata": [],
@@ -351,20 +351,6 @@
       "showScore": false,
       "tactic": "TA0005",
       "techniqueID": "T1070"
-    },
-    {
-      "color": "#f2b233",
-      "comment": "STATUS: TELEMETRY_AVAILABLE_NO_DETECTION | CONFIDENCE: none | RATIONALE: T1070.001 (Clear Windows Event Logs) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685.005 under Defense Impairment (TA0112). The SentinelForge event_log_clearing rule now maps to T1685.005. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check which log was cleared and by which account; Correlate with other suspicious activity before the log clear",
-      "enabled": false,
-      "links": [
-        "https://attack.mitre.org/techniques/T1070/001/"
-      ],
-      "score": 0,
-      "showLabel": true,
-      "showName": true,
-      "showScore": false,
-      "tactic": "TA0112",
-      "techniqueID": "T1070.001"
     },
     {
       "color": "#3a7ca5",
@@ -939,34 +925,6 @@
       "showScore": false,
       "tactic": "TA0112",
       "techniqueID": "T1561"
-    },
-    {
-      "color": "#cccccc",
-      "comment": "STATUS: UNSUPPORTED_BY_CURRENT_TELEMETRY | CONFIDENCE: none | RATIONALE: T1562 (Impair Defenses) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685 (Disable or Modify Tools) under Defense Impairment (TA0112). | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Implement security tool health monitoring; Review logging service status",
-      "enabled": false,
-      "links": [
-        "https://attack.mitre.org/techniques/T1562/"
-      ],
-      "score": 0,
-      "showLabel": true,
-      "showName": true,
-      "showScore": false,
-      "tactic": "TA0112",
-      "techniqueID": "T1562"
-    },
-    {
-      "color": "#f2b233",
-      "comment": "STATUS: TELEMETRY_AVAILABLE_NO_DETECTION | CONFIDENCE: none | RATIONALE: T1562.001 (Disable or Modify Tools) is revoked in ATT&CK Enterprise v20.1. Replacement: T1685 under Defense Impairment (TA0112). The SentinelForge disable_defender rule now maps to T1685. | CATALOGUE VERSION: v20.1 | RECOMMENDATIONS: Check Windows Defender status on the host; Review which account disabled Defender and when",
-      "enabled": false,
-      "links": [
-        "https://attack.mitre.org/techniques/T1562/001/"
-      ],
-      "score": 0,
-      "showLabel": true,
-      "showName": true,
-      "showScore": false,
-      "tactic": "TA0112",
-      "techniqueID": "T1562.001"
     },
     {
       "color": "#cccccc",
