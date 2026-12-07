@@ -91,7 +91,7 @@ def _to_iso(value: Any) -> str | None:
         "%Y-%m-%d %H:%M:%S",
     ):
         try:
-            dt = datetime.strptime(text, fmt)
+            dt = datetime.strptime(text, fmt)  # noqa: DTZ007 — naive timestamps from logs are explicitly assigned UTC below
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=UTC)
             return dt.isoformat()

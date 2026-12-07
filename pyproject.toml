@@ -36,3 +36,8 @@ analyst-mcp = ["mcp==2.3.0"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["sentinelforge", "sentinelforge.analyst", "sentinelforge.dashboard"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+lint.select = ["E7", "E9", "F", "DTZ"]
