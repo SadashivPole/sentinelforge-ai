@@ -106,3 +106,7 @@ See [SECURITY.md](SECURITY.md) for details.
 ## 5. Recognition
 
 Contributors are acknowledged in release notes. All contributions are made under the project's MIT License.
+
+## 6. Adding a Detection Rule
+
+See [docs/ADDING_A_RULE.md](docs/ADDING_A_RULE.md) for the end-to-end process of adding a new detection rule, including rule class, registry, catalogue entry, ATT&CK ID validation, scenario fixtures, noise ceiling, Sigma export, and documentation updates.

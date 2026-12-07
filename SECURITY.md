@@ -30,7 +30,9 @@ Include:
 - Potential impact
 - Suggested remediation (if any)
 
-We will acknowledge receipt within 5 business days and provide a remediation timeline within 10 business days.
+We will acknowledge receipt within 5 business days and provide a remediation timeline within 10 business days. We aim to reply within seven days.
+
+False positives are normal issues — report them through the standard issue process (see the False Positive Report issue form), not as security vulnerabilities.
 
 ---
 

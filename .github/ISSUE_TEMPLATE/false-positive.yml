@@ -1,0 +1,49 @@
+name: False Positive Report
+description: Report a detection rule firing on benign activity
+title: "[FP] <rule id>: <brief description>"
+labels: ["false-positive"]
+body:
+  - type: markdown
+    attributes:
+      value: "## False Positive Report\n\nHelp us improve detection accuracy. Please provide as much detail as possible without including real hostnames, IP addresses, or usernames."
+  - type: input
+    id: rule-id
+    attributes:
+      label: Rule ID
+      description: The rule id from the detection table (e.g. sentinelforge.detection.c2_beacon)
+      placeholder: sentinelforge.detection.c2_beacon
+    validations:
+      required: true
+  - type: textarea
+    id: event-shape
+    attributes:
+      label: Shape of the event
+      description: Describe the event that triggered the false positive. Do NOT include real hostnames, IP addresses, or usernames. Use placeholders like <HOST>, <IP>, <USER>.
+      placeholder: |
+        Process: svchost.exe
+        Command line: svchost.exe -k netsvcs
+        Destination: <IP>:443
+        Timestamp: 2024-01-15T10:00:00Z
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What should have happened (e.g. "no alert" or "alert from a different rule")
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What actually happened (e.g. "rule fired an alert")
+    validations:
+      required: true
+  - type: textarea
+    id: raw-log
+    attributes:
+      label: Raw log excerpt (sanitized)
+      description: Paste the raw log line(s) with real hostnames, IPs, and usernames replaced by placeholders.
+    validations:
+      required: false

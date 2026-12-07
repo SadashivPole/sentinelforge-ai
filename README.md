@@ -158,6 +158,14 @@ The five new detection rules (scheduled_task T1053.005, local_account_creation T
 
 Reproduce with: `python data/p5_2_dev/run_evaluation.py` from the repository root.
 
+## Evaluation scope
+
+The 54-event baseline (recall 1.0000) is a small hand-built set. On the
+11,298-event generated corpus, event-level recall is 0.7769, with
+FailedLoginBurst recall at 0.3270 (see `data/p5_1_dev/reproduce_baseline_metrics.py`
+and `docs/reports/P5_1_DETECTION_QUALITY_REPORT.md`). These are synthetic
+development metrics — not production effectiveness.
+
 
 ## Telemetry and integrations
 
@@ -181,11 +189,13 @@ See [SECURITY.md](SECURITY.md) for the full security model, disclosure process, 
 
 Planned items, not implemented and without committed dates:
 
-- Independent validation of the Windows Command Shell detection (T1059.003) against a holdout dataset.
-- Additional MITRE ATT&CK technique coverage beyond the eleven implemented rules.
-- External threat intelligence feed enrichment (VirusTotal, MISP, OpenCTI).
-- Windows Security, Linux auth, and auditd telemetry adapters.
-- Investigation audit ledger and entity relationship context.
+| Horizon | Focus | Items |
+|---------|-------|-------|
+| Now | Accuracy | Accuracy of FailedLoginBurst coverage; C2 false-positive reduction |
+| Next | AI-agent behavior | AI-agent behavior detections; tactic-diversity correlation; read-only MCP analyst tools |
+| Later | More telemetry | Zeek/Suricata telemetry; real public datasets |
+
+All items are planned, not implemented.
 
 ## Documentation
 
@@ -200,6 +210,7 @@ Planned items, not implemented and without committed dates:
 | [SOC_ANALYST_WORKFLOW.md](docs/SOC_ANALYST_WORKFLOW.md) | Typical analyst investigation workflows |
 | [docs/reports/README.md](docs/reports/README.md) | Engineering validation reports index |
 | [SIGMA_EXPORT.md](docs/SIGMA_EXPORT.md) | Exporting detection rules to Sigma YAML format |
+| [ADDING_A_RULE.md](docs/ADDING_A_RULE.md) | Step-by-step guide for adding a new detection rule |
 
 ## Contributing
 
