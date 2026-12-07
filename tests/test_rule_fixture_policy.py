@@ -40,6 +40,7 @@ def _event_from_dict(raw: dict) -> NormalizedEvent:
     auth_info = None
     if auth is not None:
         from sentinelforge.ingestion.normalizer import AuthenticationInfo
+
         auth_info = AuthenticationInfo(
             outcome=auth.get("outcome"),
             username=auth.get("username"),
@@ -49,6 +50,7 @@ def _event_from_dict(raw: dict) -> NormalizedEvent:
     net_info = None
     if net is not None:
         from sentinelforge.ingestion.normalizer import NetworkInfo
+
         net_info = NetworkInfo(
             direction=net.get("direction"),
             local_address=net.get("local_address"),
@@ -125,9 +127,7 @@ def test_every_rule_has_minimum_fixture_counts() -> None:
             violations.append(f"{rule_id}: only {benign} benign (need >= {MIN_BENIGN})")
         if edge < MIN_EDGE:
             violations.append(f"{rule_id}: only {edge} edge (need >= {MIN_EDGE})")
-    assert not violations, (
-        f"Fixture count violations:\n  " + "\n  ".join(violations)
-    )
+    assert not violations, "Fixture count violations:\n  " + "\n  ".join(violations)
 
 
 def test_every_rule_matches_its_fixtures() -> None:
@@ -140,7 +140,6 @@ def test_every_rule_matches_its_fixtures() -> None:
             continue
 
         tp_count = sum(1 for ev in events if ev.get("expected_alert"))
-        benign_count = sum(1 for ev in events if not ev.get("expected_alert"))
 
         if tp_count == 0:
             continue
@@ -151,10 +150,6 @@ def test_every_rule_matches_its_fixtures() -> None:
         results = rule.evaluate(normalized)
 
         if len(results) == 0:
-            mismatches.append(
-                f"{rule_id}: {tp_count} TP events produced 0 alerts"
-            )
+            mismatches.append(f"{rule_id}: {tp_count} TP events produced 0 alerts")
 
-    assert not mismatches, (
-        f"Rule/fixture mismatches:\n  " + "\n  ".join(mismatches)
-    )
+    assert not mismatches, "Rule/fixture mismatches:\n  " + "\n  ".join(mismatches)

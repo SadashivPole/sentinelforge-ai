@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate SentinelForge public website files, links, and demo data."""
+
 import json
 import re
 import sys
@@ -11,17 +12,30 @@ errors = []
 
 # 1. All required files exist and are non-empty (.nojekyll is intentionally empty)
 required = [
-    "public/index.html", "public/overview.html", "public/features.html",
-    "public/architecture.html", "public/detection.html",
-    "public/soc-workflows.html", "public/demo.html", "public/docs.html",
-    "public/installation.html", "public/security.html",
-    "public/roadmap.html", "public/about.html",    "public/demo/index.html",
+    "public/index.html",
+    "public/overview.html",
+    "public/features.html",
+    "public/architecture.html",
+    "public/detection.html",
+    "public/soc-workflows.html",
+    "public/demo.html",
+    "public/docs.html",
+    "public/installation.html",
+    "public/security.html",
+    "public/roadmap.html",
+    "public/about.html",
+    "public/demo/index.html",
     "public/detection-showcase.html",
-    "public/css/main.css", "public/css/chat-widget.css", "public/js/nav.js",
-    "public/js/chat-widget.js", "public/img/favicon.svg",
+    "public/css/main.css",
+    "public/css/chat-widget.css",
+    "public/js/nav.js",
+    "public/js/chat-widget.js",
+    "public/img/favicon.svg",
     "public/img/architecture.svg",
-    "public/local-dashboard.html", "public/.nojekyll",
-    "public/robots.txt", "public/sitemap.xml",
+    "public/local-dashboard.html",
+    "public/.nojekyll",
+    "public/robots.txt",
+    "public/sitemap.xml",
 ]
 for f in required:
     p = Path(f)
@@ -42,9 +56,15 @@ for hf in html_files:
     rel = hf.relative_to(public_dir).as_posix()
     if 'id="sentinelforge-support"' not in content:
         errors.append(f"Missing support widget: {rel}")
-    if 'src="js/chat-widget.js"' not in content and 'src="../js/chat-widget.js"' not in content:
+    if (
+        'src="js/chat-widget.js"' not in content
+        and 'src="../js/chat-widget.js"' not in content
+    ):
         errors.append(f"Missing chat-widget.js: {rel}")
-    if 'href="css/chat-widget.css"' not in content and 'href="../css/chat-widget.css"' not in content:
+    if (
+        'href="css/chat-widget.css"' not in content
+        and 'href="../css/chat-widget.css"' not in content
+    ):
         errors.append(f"Missing chat-widget.css: {rel}")
 if errors:
     for e in errors:
@@ -57,8 +77,11 @@ with open("public/demo/data/scenarios.json") as f:
     data = json.load(f)
 scenarios = data["scenarios"]
 expected = {
-    "failed-login-burst", "password-spraying", "suspicious-powershell",
-    "suspicious-processtree", "c2-beacon",
+    "failed-login-burst",
+    "password-spraying",
+    "suspicious-powershell",
+    "suspicious-processtree",
+    "c2-beacon",
 }
 actual = {s["id"] for s in scenarios}
 if actual != expected:
@@ -78,12 +101,14 @@ for html_file in html_files:
     content = html_file.read_text()
     if 'href="#"' in content:
         rel = html_file.relative_to(public_dir).as_posix()
-        print(f"FAIL: Placeholder href=\"#\" in {rel}")
+        print(f'FAIL: Placeholder href="#" in {rel}')
         sys.exit(1)
-print("No placeholder href=\"#\" links found")
+print('No placeholder href="#" links found')
 
 # 5. Internal links resolve
-existing = {f.relative_to(public_dir).as_posix() for f in public_dir.rglob("*") if f.is_file()}
+existing = {
+    f.relative_to(public_dir).as_posix() for f in public_dir.rglob("*") if f.is_file()
+}
 link_errors = []
 for hf in html_files:
     rel = hf.relative_to(public_dir).as_posix()
@@ -113,10 +138,10 @@ img_errors = []
 for hf in html_files:
     rel = hf.relative_to(public_dir).as_posix()
     content = hf.read_text()
-    for m in re.finditer(r'<img\s+[^>]*>', content):
+    for m in re.finditer(r"<img\s+[^>]*>", content):
         img_tag = m.group(0)
         # Check for invalid src attribute usage (e.g., <svg src=...>)
-        if 'src=' not in img_tag:
+        if "src=" not in img_tag:
             img_errors.append(f"{rel}: img tag without src: {img_tag[:80]}")
             continue
         sm = re.search(r'src=["]([^"]+)["]', img_tag)
@@ -133,7 +158,7 @@ for hf in html_files:
             if tr not in existing:
                 img_errors.append(f"{rel}: missing image {t} -> {tr}")
     # Check for <svg src="..."> which is invalid HTML
-    for m in re.finditer(r'<svg\s+[^>]*src=', content):
+    for m in re.finditer(r"<svg\s+[^>]*src=", content):
         img_errors.append(f"{rel}: invalid <svg src=...> tag (use <img>)")
 if img_errors:
     for e in img_errors:
@@ -146,21 +171,21 @@ css_vars = set()
 main_css = Path("public/css/main.css")
 if main_css.exists():
     css_content = main_css.read_text()
-    for m in re.finditer(r'--[a-zA-Z0-9_-]+:', css_content):
-        css_vars.add(m.group(0).rstrip(':'))
+    for m in re.finditer(r"--[a-zA-Z0-9_-]+:", css_content):
+        css_vars.add(m.group(0).rstrip(":"))
 
 chat_css = Path("public/css/chat-widget.css")
 if chat_css.exists():
     css_content = chat_css.read_text()
-    for m in re.finditer(r'--[a-zA-Z0-9_-]+:', css_content):
-        css_vars.add(m.group(0).rstrip(':'))
+    for m in re.finditer(r"--[a-zA-Z0-9_-]+:", css_content):
+        css_vars.add(m.group(0).rstrip(":"))
 
 var_errors = []
 for hf in html_files:
     rel = hf.relative_to(public_dir).as_posix()
     content = hf.read_text()
-    for m in re.finditer(r'var\(--([a-zA-Z0-9_-]+)', content):
-        var_name = '--' + m.group(1)
+    for m in re.finditer(r"var\(--([a-zA-Z0-9_-]+)", content):
+        var_name = "--" + m.group(1)
         if var_name not in css_vars:
             var_errors.append(f"{rel}: undefined CSS variable {var_name}")
 if var_errors:
@@ -173,7 +198,7 @@ print("No undefined CSS variables referenced in HTML")
 css_files = [public_dir / "css" / "main.css", public_dir / "css" / "chat-widget.css"]
 has_media_query = False
 for cf in css_files:
-    if cf.exists() and '@media' in cf.read_text():
+    if cf.exists() and "@media" in cf.read_text():
         has_media_query = True
         break
 if not has_media_query:

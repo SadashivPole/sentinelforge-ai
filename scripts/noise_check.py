@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import json
 import sys
-import tempfile
 from pathlib import Path
 
 import yaml
@@ -56,6 +55,7 @@ def _load_benign_corpus() -> list[NormalizedEvent]:
                         NormalizedEvent,
                         ProcessInfo,
                     )
+
                     events.append(
                         NormalizedEvent(
                             event_id=raw.get("event_id", "unknown"),
@@ -112,9 +112,7 @@ def _generate_report(fp_counts: dict[str, int], allow: dict[str, int]) -> str:
         status = "OK" if count <= ceiling else "EXCEEDS CEILING"
         if count > ceiling:
             all_ok = False
-        lines.append(
-            f"| {rule_id} | {count} | {ceiling} | {status} |"
-        )
+        lines.append(f"| {rule_id} | {count} | {ceiling} | {status} |")
     lines.append("")
     lines.append(
         "*Ceilings are set in tests/benign/allow.yml. "
@@ -125,7 +123,6 @@ def _generate_report(fp_counts: dict[str, int], allow: dict[str, int]) -> str:
 
 def check_generated() -> bool:
     """Regenerate NOISE_REPORT.md and compare. Return True if up to date."""
-    from sentinelforge.cli.main import _build_registry
 
     registry = _build_registry()
     rules = [
@@ -178,7 +175,7 @@ def main() -> None:
         action="store_true",
         help="Check mode: exit 1 if report is stale or any rule exceeds ceiling.",
     )
-    args = parser.parse_args()
+    parser.parse_args()
 
     ok = check_generated()
     sys.exit(0 if ok else 1)
