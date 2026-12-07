@@ -1,0 +1,14 @@
+# Benign false-positive ceilings per detection rule.
+# Ceiling = maximum acceptable FP count on the benign corpus.
+# Update only after reviewing whether new FPs are acceptable.
+sentinelforge.detection.failed_login_burst: 0
+sentinelforge.detection.password_spray: 0
+sentinelforge.detection.suspicious_powershell: 165  # high FP count on benign corpus - known pattern, tracked for accuracy PR
+sentinelforge.detection.suspicious_processtree: 4
+sentinelforge.detection.windows_command_shell: 4
+sentinelforge.detection.c2_beacon: 3  # known false positives on benign periodic HTTPS, tracked for the accuracy PR
+sentinelforge.detection.scheduled_task: 2
+sentinelforge.detection.local_account_creation: 3
+sentinelforge.detection.event_log_clearing: 4
+sentinelforge.detection.disable_defender: 3
+sentinelforge.detection.lolbin_proxy_execution: 4
