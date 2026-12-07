@@ -4,5 +4,5 @@ pytest-cov==7.1.0
 mypy==2.4.1
 ruff==0.17.6
 bandit==1.9.4
-pip-audit==2.9.1
+pip-audit==2.10.1
 build==1.6.1
