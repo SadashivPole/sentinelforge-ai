@@ -1167,7 +1167,7 @@ def test_pid_fallback_ambiguous_candidates_no_alert() -> None:
 def test_st018_st019_ground_truth_labels() -> None:
     """build_event_ground_truth labels st-018 events suspicious/powershell and
     st-019 events benign/none, keyed by scenario-scoped event ids."""
-    from datetime import datetime
+    from datetime import datetime, UTC
 
     from sentinelforge.datasets.ground_truth_labels import build_event_ground_truth
     from sentinelforge.datasets.scenarios import ScenarioLibrary
@@ -1175,7 +1175,7 @@ def test_st018_st019_ground_truth_labels() -> None:
     lib = ScenarioLibrary()
     hosts = ["HOST-1", "HOST-2"]
     users = ["alice", "bob"]
-    start = datetime(2026, 1, 1, 0, 0, 0)
+    start = datetime(2026, 1, 1, 0, 0, 0, tzinfo=UTC)
     dataset_id = "sentinelforge-ds-p51-dev"
     events: list[dict] = []
     scenario_entries = []
@@ -1220,11 +1220,11 @@ def _dev_generate(scenario, seed: int):
     existing ``expected_event_count`` class attribute — no change to the
     Scenario constructor interface.
     """
-    from datetime import datetime
+    from datetime import datetime, UTC
 
     hosts = ["HOST-1", "HOST-2"]
     users = ["alice", "bob"]
-    start = datetime(2026, 1, 1, 0, 0, 0)
+    start = datetime(2026, 1, 1, 0, 0, 0, tzinfo=UTC)
     ev, _, _ = scenario.generate(seed=seed, start_time=start, hosts=hosts, users=users)
     return ev
 
