@@ -43,6 +43,9 @@ jobs:
         run: |
           python -m pytest tests/ --cov=sentinelforge --cov-report=xml -q
 
+      - name: Run noise check
+        run: python scripts/noise_check.py --check
+
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4
         with:
