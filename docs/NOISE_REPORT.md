@@ -1,19 +1,28 @@
 # Noise Report
 
-False-positive counts for each detection rule run over the benign corpus (generated datasets + rule fixtures). Counts are the number of benign events that triggered each rule.
+False-positive counts for each detection rule run over the labeled benign corpus. Counts are the number of distinct benign EVENTS flagged (event ids appearing as evidence in any alert), not the number of alerts. Alert counts are shown separately for reference.
 
-| Rule | Benign FP Count | Ceiling | Status |
-|------|-----------------|---------|--------|
-| sentinelforge.detection.c2_beacon | 0 | 3 | OK |
-| sentinelforge.detection.disable_defender | 3 | 3 | OK |
-| sentinelforge.detection.event_log_clearing | 3 | 4 | OK |
-| sentinelforge.detection.failed_login_burst | 0 | 0 | OK |
-| sentinelforge.detection.local_account_creation | 3 | 3 | OK |
-| sentinelforge.detection.lolbin_proxy_execution | 4 | 4 | OK |
-| sentinelforge.detection.password_spray | 0 | 0 | OK |
-| sentinelforge.detection.scheduled_task | 1 | 2 | OK |
-| sentinelforge.detection.suspicious_powershell | 165 | 165 | OK |
-| sentinelforge.detection.suspicious_processtree | 4 | 4 | OK |
-| sentinelforge.detection.windows_command_shell | 4 | 4 | OK |
+## Corpus Composition
+
+| Source | Benign Events |
+|--------|---------------|
+| data/generated (event_ground_truth.json, benign) | 657 |
+| data/p5_2_dev/ground_truth.json (benign_scenarios) | 25 |
+| tests/fixtures/rules (benign_near_miss + edge) | 68 |
+| **Total** | **750** |
+
+| Rule | Benign Events Flagged | Alerts | Ceiling | Status |
+|------|-----------------------|--------|---------|--------|
+| sentinelforge.detection.c2_beacon | 14 | 2 | 14 | OK |
+| sentinelforge.detection.disable_defender | 0 | 0 | 0 | OK |
+| sentinelforge.detection.event_log_clearing | 1 | 1 | 1 | OK |
+| sentinelforge.detection.failed_login_burst | 9 | 1 | 9 | OK |
+| sentinelforge.detection.local_account_creation | 0 | 0 | 0 | OK |
+| sentinelforge.detection.lolbin_proxy_execution | 1 | 1 | 1 | OK |
+| sentinelforge.detection.password_spray | 0 | 0 | 0 | OK |
+| sentinelforge.detection.scheduled_task | 1 | 1 | 1 | OK |
+| sentinelforge.detection.suspicious_powershell | 1 | 1 | 1 | OK |
+| sentinelforge.detection.suspicious_processtree | 0 | 0 | 0 | OK |
+| sentinelforge.detection.windows_command_shell | 0 | 0 | 0 | OK |
 
 *Ceilings are set in tests/benign/allow.yml. Update only after reviewing whether new FPs are acceptable.*
