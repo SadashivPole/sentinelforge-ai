@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from sentinelforge.config import settings
+from sentinelforge.correlation.engine import CorrelationEngine
 from sentinelforge.datasets.evaluation import evaluate_detections
 from sentinelforge.detection.base import (
     RuleRegistry,
@@ -354,6 +355,28 @@ def cmd_detect(args: argparse.Namespace) -> int:
         print("  Alerts by rule:")
         for rule_id, count in sorted(rule_counts.items()):
             print(f"    - {rule_id}: {count}")
+
+    # Correlation: raise incidents from multi-tactic alert clusters.
+    incident_repo = IncidentRepository(db)
+    engine = CorrelationEngine()
+    incidents = engine.correlate(results)
+    total_incidents_stored = 0
+    for inc in incidents:
+        try:
+            incident_repo.insert_incident(inc)
+            for detection_id in inc.related_alert_ids:
+                incident_repo.link_alert(inc.incident_id, detection_id)
+            total_incidents_stored += 1
+        except DuplicateIdCollisionError:
+            # Idempotent re-correlation — skip.
+            pass
+    if incidents:
+        print(f"  Correlated incidents: {len(incidents)}")
+        for inc in incidents:
+            print(
+                f"    - {inc.incident_id}: {inc.title} "
+                f"({inc.related_alert_count} alerts, {inc.related_event_count} events)"
+            )
 
     # Optional structured output.
     if args.output:
