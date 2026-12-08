@@ -25,8 +25,8 @@ def test_catalogue_has_69_entries() -> None:
 def test_status_distribution_matches_baseline() -> None:
     catalogue = _load_catalogue()
     counts = catalogue.count_by_status()
-    assert counts.get("IMPLEMENTED_AND_TESTED", 0) == 11
-    assert counts.get("TELEMETRY_AVAILABLE_NO_DETECTION", 0) == 19
+    assert counts.get("IMPLEMENTED_AND_TESTED", 0) == 12
+    assert counts.get("TELEMETRY_AVAILABLE_NO_DETECTION", 0) == 18
     assert counts.get("PLANNED_REQUIRES_TELEMETRY", 0) == 0
     assert counts.get("UNSUPPORTED_BY_CURRENT_TELEMETRY", 0) == 46
     assert sum(counts.values()) == 76
@@ -101,7 +101,7 @@ def test_parent_rollups_not_counted_as_implemented() -> None:
 def test_coverage_percentage_calculation() -> None:
     reporter = _load_reporter()
     metrics = reporter.compute_metrics()
-    expected = 11 / 76 * 100
+    expected = 12 / 76 * 100
     assert abs(metrics.coverage_percentage - expected) < 0.01
 
 
@@ -202,7 +202,7 @@ def test_covered_tactics_match_expected() -> None:
     tactics = reporter.compute_tactic_coverage()
     covered = [t for t in tactics if t.implemented_direct_mappings > 0]
     covered_ids = {t.tactic_id for t in covered}
-    assert covered_ids == {"TA0002", "TA0003", "TA0005", "TA0006", "TA0011", "TA0112"}
+    assert covered_ids == {"TA0002", "TA0003", "TA0005", "TA0006", "TA0007", "TA0011", "TA0112"}
 
 
 def test_tactic_counts_non_exclusive() -> None:

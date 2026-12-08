@@ -156,6 +156,7 @@ def test_implemented_entries_match_existing_rules() -> None:
         "sentinelforge.detection.event_log_clearing",
         "sentinelforge.detection.disable_defender",
         "sentinelforge.detection.lolbin_proxy_execution",
+        "sentinelforge.detection.automated_discovery_burst",
     }
     for entry in catalogue.implemented_and_tested():
         for rule_id in entry.associated_detection_rule_ids:

@@ -90,14 +90,14 @@ Ingest → Normalize → Detect → Store evidence → Evaluate → Investigate
 
 1. **Ingest** — JSON, JSONL, and Sysmon-converted logs are read by content-sniffed readers into `sentinelforge/ingestion/`.
 2. **Normalize** — Events are mapped to a common schema in `sentinelforge/ingestion/normalizer.py`; the original raw payload is preserved verbatim.
-3. **Detect** — Deterministic Python rules in `sentinelforge/detection/` run against normalized events and emit alerts with evidence citations.
+3. **Detect** — Deterministic Python rules in `sentinelforge/detection/` run against normalized events and emit alerts with evidence citations. A **correlation layer** (`sentinelforge/correlation/`) then groups alerts from at least 3 distinct ATT&CK tactics on the same host within a configurable window into correlated incidents.
 4. **Store** — Alerts, evidence, and incidents are written to SQLite in `sentinelforge/storage/` with schema migrations and foreign-key enforcement.
 5. **Evaluate** — Detection quality is computed against labeled ground truth in `sentinelforge/datasets/evaluation.py`, keeping alert-level precision separate from event-level recall.
 6. **Investigate** — Alerts are inspected through the read-only local dashboard (`sentinelforge/dashboard/`) or the optional SOC Analyst MCP server (`sentinelforge/analyst/mcp_server/`).
 
 ## Detection coverage
 
-Eleven detection rules are implemented, mapped to MITRE ATT&CK Enterprise v20.1. Catalogue membership is not detection coverage: only rules with executable code and tests count.
+Twelve detection rules are implemented, mapped to MITRE ATT&CK Enterprise v20.1. Catalogue membership is not detection coverage: only rules with executable code and tests count.
 
 | Rule | What it detects | MITRE ATT&CK | Telemetry |
 |------|-----------------|--------------|-----------|
@@ -112,6 +112,7 @@ Eleven detection rules are implemented, mapped to MITRE ATT&CK Enterprise v20.1.
 | EventLogClearingRule | Windows event log clearing via wevtutil cl | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | Process logs: process name, command line, PID, PPID, host, timestamp |
 | DisableDefenderRule | Windows Defender disablement via Set-MpPreference / sc stop | [T1685](https://attack.mitre.org/techniques/T1685/) | Process logs: process name, command line, PID, PPID, host, timestamp |
 | LolbinProxyExecutionRule | Suspicious mshta/rundll32/regsvr32 execution | [T1218](https://attack.mitre.org/techniques/T1218/) | Process logs: process name, command line, PID, PPID, host, timestamp |
+| AutomatedDiscoveryBurstRule | Rapid sequence of distinct discovery commands from one host/user/parent process | [T1087](https://attack.mitre.org/techniques/T1087/) | Process logs: process name, command line, parent process, PID, PPID, host, timestamp |
 
 Parent roll-up techniques (T1110, T1059, T1204) are not included as independent detections.
 
@@ -201,13 +202,41 @@ All 5 false negatives and 3 false positives from the historical evaluation are r
 
 Reproduce with: `python data/p5_2_dev/run_evaluation.py` from the repository root.
 
+### Prompt 3 held-out set (data/p7_heldout/) — validation set
+
+The p7 held-out set was generated **before** any Prompt 3 rule code was written, with a recorded seed and file hashes. It contains automated discovery bursts, human-paced discovery, admin maintenance scripts, multi-tactic correlation scenarios, two-tactic scenarios, split-host scenarios, and alert storms. It was examined during rule and correlation design, so treat it as a validation set, not a fully blind test.
+
+| Metric | Value |
+|--------|-------|
+| Rules evaluated | 12 |
+| Total TP | 21 |
+| Total FP | 5 |
+| Total FN | 0 |
+| Overall precision | 0.8077 |
+| Overall recall | 1.0000 |
+| Overall F1 | 0.8936 |
+
+**automated_discovery_burst**: 14 TP, 5 FP, 0 FN (P=0.7368, R=1.0000, F1=0.8485). The 5 FPs are admin maintenance scripts running discovery commands — documented in docs/KNOWN_LIMITATIONS.md.
+
+**Correlation**: TP=1, FP=0, FN=0 (P=1.0000, R=1.0000, F1=1.0000). Multi-tactic incidents on one host correlate; two-tactic, split-host, and single-tactic-storm scenarios do not.
+
+Reproduce with: `python scripts/score_p7.py` from the repository root.
+
+See `docs/reports/PROMPT3_RESULTS.md` for full details.
+
+### Correlation
+
+A post-detection correlation layer (`sentinelforge/correlation/`) groups detection alerts into correlated incidents when alerts from at least 3 distinct ATT&CK tactics occur on the same host within a configurable window (default 15 minutes). Incidents are stored in SQLite and surfaced through the CLI (`sentinelforge detect`), the dashboard, and the MCP server (`sentinelforge_list_incidents`, `sentinelforge_get_incident`, `sentinelforge_tactic_coverage`).
+
+Correlation is deterministic: one incident per cluster, no repeated incidents for the same alerts, evidence IDs are the union of all underlying alert evidence IDs. See `docs/design/AGENTIC_AND_CORRELATION.md` for the full design.
+
 ## Telemetry and integrations
 
 **Supported log sources:** JSON, JSONL, and Sysmon-converted JSON (Event IDs 1, 3, 11, 22). Authentication logs (Windows Security, Linux SSH), process logs (Sysmon), and network logs are understood through content-sniffed reader selection in `sentinelforge/ingestion/`.
 
 **IOC:** Validation, import, persistence, and retrospective hunting are available through `sentinelforge ioc` and `sentinelforge/threat_intel/`.
 
-**Optional MCP server:** `sentinelforge-mcp` exposes seven read-only tools over stdio (JSON-RPC 2.0) with SQLite read-only enforcement (`mode=ro` + `PRAGMA query_only=ON`) and bounded pagination. Install with `pip install "sentinelforge[analyst-mcp]"`.
+**Optional MCP server:** `sentinelforge-mcp` exposes ten read-only tools over stdio (JSON-RPC 2.0) with SQLite read-only enforcement (`mode=ro` + `PRAGMA query_only=ON`) and bounded pagination. Install with `pip install "sentinelforge[analyst-mcp]"`.
 
 ## Security and limitations
 
@@ -221,15 +250,14 @@ See [SECURITY.md](SECURITY.md) for the full security model, disclosure process, 
 
 ## Roadmap
 
-Planned items, not implemented and without committed dates:
-
-| Horizon | Focus | Items |
-|---------|-------|-------|
-| Now | Accuracy | Accuracy of FailedLoginBurst coverage; C2 false-positive reduction |
-| Next | AI-agent behavior | AI-agent behavior detections; tactic-diversity correlation; read-only MCP analyst tools |
-| Later | More telemetry | Zeek/Suricata telemetry; real public datasets |
-
-All items are planned, not implemented.
+| Horizon | Focus | Items | Status |
+|---------|-------|-------|--------|
+| Now | Accuracy | Accuracy of FailedLoginBurst coverage; C2 false-positive reduction | In progress |
+| Delivered | Discovery burst detection | Automated discovery burst rule (T1087) with fixtures and noise ceiling | Done |
+| Delivered | Correlation | Tactic-diversity correlation engine (≥3 tactics, same host, 15 min window) | Done |
+| Delivered | Read-only MCP tools | sentinelforge_list_incidents, sentinelforge_get_incident, sentinelforge_tactic_coverage | Done |
+| Later | More telemetry | Zeek/Suricata telemetry; real public datasets | Planned |
+| Later | Governed response | Case management, threat intel adapters, real-time ingestion | Planned |
 
 ## Documentation
 

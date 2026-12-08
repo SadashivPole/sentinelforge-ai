@@ -1,18 +1,18 @@
 {
   "attack_version": "v20.1",
   "catalogue_summary": {
-    "coverage_percentage": 14.4737,
+    "coverage_percentage": 15.7895,
     "direct_mapping_count": 11,
-    "implemented_and_tested": 11,
+    "implemented_and_tested": 12,
     "parent_rollups": 6,
     "parent_technique_entries": 54,
     "planned_requires_telemetry": 0,
     "subtechnique_entries": 22,
-    "telemetry_available_no_detection": 19,
+    "telemetry_available_no_detection": 18,
     "total_entries": 76,
     "unique_attack_ids": 76,
     "unique_detection_rule_count": 11,
-    "unique_mapped_techniques": 11,
+    "unique_mapped_techniques": 12,
     "unsupported_by_current_telemetry": 46
   },
   "coverage_terminology": {
@@ -500,12 +500,14 @@
     },
     {
       "catalogue_entries": 4,
-      "detection_rules": [],
-      "implemented_direct_mappings": 0,
+      "detection_rules": [
+        "sentinelforge.detection.automated_discovery_burst"
+      ],
+      "implemented_direct_mappings": 1,
       "planned_requires_telemetry": 0,
       "tactic_id": "TA0007",
       "tactic_name": "Discovery",
-      "telemetry_available_no_detection": 3,
+      "telemetry_available_no_detection": 2,
       "telemetry_gaps": [
         "file.enumerate",
         "process.command_line"

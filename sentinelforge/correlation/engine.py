@@ -13,10 +13,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from typing import Any
 import hashlib
 
 from sentinelforge.detection.base import DetectionResult
+from sentinelforge.storage.schema import Incident
 
 
 def _parse_timestamp(value: str | None) -> datetime | None:
@@ -72,23 +72,10 @@ def _incident_id(alert_ids: list[str]) -> str:
     return "inc-" + hashlib.sha256(joined.encode("utf-8")).hexdigest()[:16]
 
 
-@dataclass
-class CorrelatedIncident:
+@dataclass(frozen=True)
+class CorrelatedIncident(Incident):
     """A correlated grouping of related detection alerts."""
 
-    incident_id: str
-    title: str
-    correlation_rationale: str
-    severity: str = "high"
-    hosts: list[str] = field(default_factory=list)
-    users: list[str] = field(default_factory=list)
-    source_addresses: list[str] = field(default_factory=list)
-    destination_addresses: list[str] = field(default_factory=list)
-    first_seen: str = ""
-    last_seen: str = ""
-    evidence_complete: bool = False
-    related_alert_count: int = 0
-    related_event_count: int = 0
     related_alert_ids: list[str] = field(default_factory=list)
     related_event_ids: list[str] = field(default_factory=list)
 
@@ -113,9 +100,7 @@ class CorrelationEngine:
         self.window_seconds = window_seconds
         self.min_tactics = min_tactics
 
-    def correlate(
-        self, alerts: list[DetectionResult]
-    ) -> list[CorrelatedIncident]:
+    def correlate(self, alerts: list[DetectionResult]) -> list[CorrelatedIncident]:
         """Correlate alerts into incidents.
 
         Returns incidents sorted by first_seen (deterministic). Each alert
@@ -160,23 +145,20 @@ class CorrelationEngine:
         n = len(group)
         i = 0
         while i < n:
-            cluster_start = i
             cluster_start_ts = group[i][1]
-            cluster_end_ts = group[i][1]
             j = i + 1
             # Extend while the cluster span stays within the window.
-            while j < n and (
-                group[j][1] - cluster_start_ts
-            ).total_seconds() <= self.window_seconds:
-                cluster_end_ts = group[j][1]
+            while (
+                j < n
+                and (group[j][1] - cluster_start_ts).total_seconds()
+                <= self.window_seconds
+            ):
                 j += 1
 
             cluster = group[i:j]
             distinct_tactics = {tactic for _, _, tactic in cluster}
             if len(distinct_tactics) >= self.min_tactics:
-                incidents.append(
-                    self._build_incident(cluster, host)
-                )
+                incidents.append(self._build_incident(cluster, host))
 
             i = j  # advance past this cluster (no overlap)
 

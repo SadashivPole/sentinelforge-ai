@@ -16,9 +16,9 @@ def _catalog() -> dict[str, object]:
     return registry.catalog.validation_report()
 
 
-def test_catalog_registers_all_eleven_rules() -> None:
+def test_catalog_registers_all_twelve_rules() -> None:
     report = _catalog()
-    assert report["total_entries"] == 11
+    assert report["total_entries"] == 12
 
 
 def test_catalog_all_entries_valid() -> None:
@@ -68,6 +68,7 @@ def test_known_rule_ids_present() -> None:
         "sentinelforge.detection.event_log_clearing",
         "sentinelforge.detection.disable_defender",
         "sentinelforge.detection.lolbin_proxy_execution",
+        "sentinelforge.detection.automated_discovery_burst",
     }
     assert expected == rule_ids
 
@@ -80,7 +81,7 @@ def test_list_rules_cli(capsys) -> None:  # type: ignore[no-untyped-def]
     assert exit_code == 0
     captured = capsys.readouterr()
     assert "Detection catalog" in captured.out
-    assert "Total entries: 11" in captured.out
+    assert "Total entries: 12" in captured.out
     assert "All valid: True" in captured.out
     for rule_id in (
         "sentinelforge.detection.failed_login_burst",
@@ -94,5 +95,6 @@ def test_list_rules_cli(capsys) -> None:  # type: ignore[no-untyped-def]
         "sentinelforge.detection.event_log_clearing",
         "sentinelforge.detection.disable_defender",
         "sentinelforge.detection.lolbin_proxy_execution",
+        "sentinelforge.detection.automated_discovery_burst",
     ):
         assert rule_id in captured.out

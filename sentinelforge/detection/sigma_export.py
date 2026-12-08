@@ -189,7 +189,7 @@ def export_rule(rule: DetectionRule, entry: Any) -> SigmaExport:
 
     # Rules that require correlation/threshold logic cannot be expressed
     # faithfully in Sigma. Identify them by technique.
-    non_exportable_techniques = {"T1071"}  # C2 beaconing needs periodicity correlation
+    non_exportable_techniques = {"T1071", "T1087"}  # C2 beaconing needs periodicity correlation; discovery burst needs time-windowed burst counting
     if entry.attack_technique in non_exportable_techniques:
         return SigmaExport(
             rule_id=rule_id,

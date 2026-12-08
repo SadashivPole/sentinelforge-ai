@@ -14,7 +14,7 @@
       'What is SentinelForge AI?',
       'How do I install SentinelForge?',
       'How does the detection engine work?',
-      'What are the eleven detection rules?',
+      'What are the twelve detection rules?',
       'How do I run the local SOC dashboard?',
       'How does MITRE ATT&CK mapping work?',
       'What is the difference between the public demo and local dashboard?',

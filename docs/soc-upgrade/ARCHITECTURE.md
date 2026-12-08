@@ -18,7 +18,7 @@ sentinelforge/ingestion/   (readers + normalizer)
 sentinelforge/storage/     (SQLite schema v5, repositories)
         |
         v
-sentinelforge/detection/   (11 rules + registry)
+sentinelforge/detection/   (12 rules + registry)
         |
         v
 sentinelforge/risk/        (scorer + correlator)

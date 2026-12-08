@@ -105,7 +105,7 @@ def test_secondary_layer_only_six_enabled() -> None:
     reporter = _load_reporter()
     layer = generate_secondary_layer(catalogue, reporter, "/tmp/secondary_test.json")
     enabled = [t for t in layer["techniques"] if t["enabled"]]
-    assert len(enabled) == 11
+    assert len(enabled) == 12
 
 
 def test_secondary_layer_warning_present() -> None:

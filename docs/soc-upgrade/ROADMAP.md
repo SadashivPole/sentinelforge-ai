@@ -15,7 +15,7 @@ Classification per item:
 ## Priority 1 — Detection engineering foundation
 
 ### P1-1: Structured detection catalog metadata
-- **Existing status**: 11 rules exist with ad-hoc metadata; no unified catalog schema or catalog-level validation.
+- **Existing status**: 12 rules exist with ad-hoc metadata; no unified catalog schema or catalog-level validation.
 - **Problem**: Cannot answer "which rules exist, are they valid, what do they cover" from code alone.
 - **Solution**: Add a lightweight catalog dataclass (rule ID, name, version, objective, category, severity, ATT&CK tactic/technique, required data source, required fields, threshold, time window, false-positive conditions, test references, execution status, validation status) shared by all rules; registry exposes catalog entries.
 - **Modules**: `sentinelforge/detection/base.py`, `sentinelforge/detection/*.py`, `sentinelforge/cli/main.py` (`detect --list-rules`).

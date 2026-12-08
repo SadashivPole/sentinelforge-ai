@@ -11,8 +11,6 @@ import sqlite3
 import tempfile
 from pathlib import Path
 
-import pytest
-
 _TMPDIR_KWARGS = {"ignore_cleanup_errors": True}
 
 
@@ -133,21 +131,11 @@ def _create_synthetic_db(path: Path) -> None:
                 now,
             ),
         )
-        conn.execute(
-            "INSERT INTO incident_alerts VALUES ('INC-001', 'DET-1')"
-        )
-        conn.execute(
-            "INSERT INTO incident_alerts VALUES ('INC-001', 'DET-2')"
-        )
-        conn.execute(
-            "INSERT INTO incident_alerts VALUES ('INC-001', 'DET-3')"
-        )
-        conn.execute(
-            "INSERT INTO incident_events VALUES ('INC-001', 'EVT-1')"
-        )
-        conn.execute(
-            "INSERT INTO incident_events VALUES ('INC-001', 'EVT-2')"
-        )
+        conn.execute("INSERT INTO incident_alerts VALUES ('INC-001', 'DET-1')")
+        conn.execute("INSERT INTO incident_alerts VALUES ('INC-001', 'DET-2')")
+        conn.execute("INSERT INTO incident_alerts VALUES ('INC-001', 'DET-3')")
+        conn.execute("INSERT INTO incident_events VALUES ('INC-001', 'EVT-1')")
+        conn.execute("INSERT INTO incident_events VALUES ('INC-001', 'EVT-2')")
         # Insert alert metadata with tactic info for tactic coverage.
         for aid, tactic, tactic_name, ts in [
             ("DET-1", "TA0007", "Discovery", "2025-07-01T09:50:00Z"),
@@ -167,11 +155,13 @@ def _create_synthetic_db(path: Path) -> None:
                     json.dumps({}),
                     "desc",
                     "HOST-1",
-                    json.dumps({
-                        "mitre_attack_tactic_id": tactic,
-                        "mitre_attack_tactic": tactic_name,
-                        "mitre_attack_technique_id": "T1000",
-                    }),
+                    json.dumps(
+                        {
+                            "mitre_attack_tactic_id": tactic,
+                            "mitre_attack_tactic": tactic_name,
+                            "mitre_attack_technique_id": "T1000",
+                        }
+                    ),
                 ),
             )
         conn.commit()

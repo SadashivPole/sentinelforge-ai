@@ -16,8 +16,6 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-import pytest
-
 from sentinelforge.correlation.engine import CorrelationEngine
 from sentinelforge.detection.base import DetectionResult, Evidence, Severity
 
@@ -89,17 +87,39 @@ def _engine() -> CorrelationEngine:
 def test_three_tactics_one_host_in_window_one_incident() -> None:
     alerts = [
         _make_alert(
-            "det-1", "rule-discovery", "Discovery Rule", "TA0007", "Discovery",
-            "T1087", "WKSTN-1", "user-a", 0, ["evt-1", "evt-2"],
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1", "evt-2"],
         ),
         _make_alert(
-            "det-2", "rule-cred", "Credential Access Rule", "TA0006",
-            "Credential Access", "T1110.001", "WKSTN-1", "user-a", 60,
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            60,
             ["evt-3"],
         ),
         _make_alert(
-            "det-3", "rule-defimp", "Defense Impairment Rule", "TA0112",
-            "Defense Impairment", "T1685", "WKSTN-1", "user-a", 120,
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            120,
             ["evt-4", "evt-5"],
         ),
     ]
@@ -122,12 +142,27 @@ def test_three_tactics_one_host_in_window_one_incident() -> None:
 def test_two_tactics_one_host_no_incident() -> None:
     alerts = [
         _make_alert(
-            "det-1", "rule-discovery", "Discovery Rule", "TA0007", "Discovery",
-            "T1087", "WKSTN-1", "user-a", 0, ["evt-1"],
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
         ),
         _make_alert(
-            "det-2", "rule-cred", "Credential Access Rule", "TA0006",
-            "Credential Access", "T1110.001", "WKSTN-1", "user-a", 60,
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            60,
             ["evt-2"],
         ),
     ]
@@ -141,17 +176,39 @@ def test_two_tactics_one_host_no_incident() -> None:
 def test_three_tactics_two_hosts_no_incident() -> None:
     alerts = [
         _make_alert(
-            "det-1", "rule-discovery", "Discovery Rule", "TA0007", "Discovery",
-            "T1087", "WKSTN-1", "user-a", 0, ["evt-1"],
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
         ),
         _make_alert(
-            "det-2", "rule-cred", "Credential Access Rule", "TA0006",
-            "Credential Access", "T1110.001", "WKSTN-1", "user-a", 60,
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            60,
             ["evt-2"],
         ),
         _make_alert(
-            "det-3", "rule-defimp", "Defense Impairment Rule", "TA0112",
-            "Defense Impairment", "T1685", "WKSTN-2", "user-b", 120,
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-2",
+            "user-b",
+            120,
             ["evt-3"],
         ),
     ]
@@ -166,17 +223,39 @@ def test_three_tactics_outside_window_no_incident() -> None:
     # 900s window; span 1000s > window
     alerts = [
         _make_alert(
-            "det-1", "rule-discovery", "Discovery Rule", "TA0007", "Discovery",
-            "T1087", "WKSTN-1", "user-a", 0, ["evt-1"],
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
         ),
         _make_alert(
-            "det-2", "rule-cred", "Credential Access Rule", "TA0006",
-            "Credential Access", "T1110.001", "WKSTN-1", "user-a", 300,
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            300,
             ["evt-2"],
         ),
         _make_alert(
-            "det-3", "rule-defimp", "Defense Impairment Rule", "TA0112",
-            "Defense Impairment", "T1685", "WKSTN-1", "user-a", 1000,
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            1000,
             ["evt-3"],
         ),
     ]
@@ -190,17 +269,39 @@ def test_three_tactics_outside_window_no_incident() -> None:
 def test_same_alerts_twice_one_incident() -> None:
     alerts = [
         _make_alert(
-            "det-1", "rule-discovery", "Discovery Rule", "TA0007", "Discovery",
-            "T1087", "WKSTN-1", "user-a", 0, ["evt-1"],
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
         ),
         _make_alert(
-            "det-2", "rule-cred", "Credential Access Rule", "TA0006",
-            "Credential Access", "T1110.001", "WKSTN-1", "user-a", 60,
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            60,
             ["evt-2"],
         ),
         _make_alert(
-            "det-3", "rule-defimp", "Defense Impairment Rule", "TA0112",
-            "Defense Impairment", "T1685", "WKSTN-1", "user-a", 120,
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            120,
             ["evt-3"],
         ),
     ]
@@ -219,8 +320,16 @@ def test_alert_storm_one_tactic_no_incident() -> None:
     # 10 discovery alerts on one host, all TA0007 -> no incident (1 tactic)
     alerts = [
         _make_alert(
-            f"det-{i}", "rule-discovery", "Discovery Rule", "TA0007", "Discovery",
-            "T1087", "WKSTN-1", "user-a", i * 10, [f"evt-{i}"],
+            f"det-{i}",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            i * 10,
+            [f"evt-{i}"],
         )
         for i in range(10)
     ]
@@ -235,16 +344,39 @@ def test_deterministic_ordering() -> None:
     # Out-of-order input should still produce sorted output.
     alerts = [
         _make_alert(
-            "det-3", "rule-defimp", "Defense Impairment Rule", "TA0112",
-            "Defense Impairment", "T1685", "WKSTN-1", "user-a", 300, ["evt-3"],
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            300,
+            ["evt-3"],
         ),
         _make_alert(
-            "det-1", "rule-discovery", "Discovery Rule", "TA0007", "Discovery",
-            "T1087", "WKSTN-1", "user-a", 0, ["evt-1"],
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
         ),
         _make_alert(
-            "det-2", "rule-cred", "Credential Access Rule", "TA0006",
-            "Credential Access", "T1110.001", "WKSTN-1", "user-a", 150,
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            150,
             ["evt-2"],
         ),
     ]
@@ -260,17 +392,39 @@ def test_deterministic_ordering() -> None:
 def test_evidence_ids_superset_of_alerts() -> None:
     alerts = [
         _make_alert(
-            "det-1", "rule-discovery", "Discovery Rule", "TA0007", "Discovery",
-            "T1087", "WKSTN-1", "user-a", 0, ["evt-a", "evt-b"],
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-a", "evt-b"],
         ),
         _make_alert(
-            "det-2", "rule-cred", "Credential Access Rule", "TA0006",
-            "Credential Access", "T1110.001", "WKSTN-1", "user-a", 60,
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            60,
             ["evt-c"],
         ),
         _make_alert(
-            "det-3", "rule-defimp", "Defense Impairment Rule", "TA0112",
-            "Defense Impairment", "T1685", "WKSTN-1", "user-a", 120,
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            120,
             ["evt-d", "evt-e", "evt-f"],
         ),
     ]
@@ -295,9 +449,14 @@ def test_alerts_without_tactic_ignored_for_tactic_count() -> None:
         triggered_at=_iso(0),
         evidence=[
             Evidence(
-                event_id="evt-0", timestamp=_iso(0), source="test",
-                event_type="process.create", user="user-a", host="WKSTN-1",
-                source_address=None, raw={},
+                event_id="evt-0",
+                timestamp=_iso(0),
+                source="test",
+                event_type="process.create",
+                user="user-a",
+                host="WKSTN-1",
+                source_address=None,
+                raw={},
             )
         ],
         metadata={"host": "WKSTN-1"},
@@ -305,12 +464,27 @@ def test_alerts_without_tactic_ignored_for_tactic_count() -> None:
     alerts = [
         no_tactic,
         _make_alert(
-            "det-1", "rule-discovery", "Discovery Rule", "TA0007", "Discovery",
-            "T1087", "WKSTN-1", "user-a", 60, ["evt-1"],
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            60,
+            ["evt-1"],
         ),
         _make_alert(
-            "det-2", "rule-cred", "Credential Access Rule", "TA0006",
-            "Credential Access", "T1110.001", "WKSTN-1", "user-a", 120,
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            120,
             ["evt-2"],
         ),
     ]
@@ -367,56 +541,144 @@ def _end_to_end_alerts(events: list[dict]):
 
 def test_end_to_end_multi_tactic_host_produces_incident() -> None:
     """Three tactics on one host in 15 min -> one correlated incident."""
-    base = _dt(0)
+    _dt(0)
     events = [
         # T1087 discovery burst (Rule A): 4 distinct commands in 60s
-        _make_raw_event("evt-d1", _iso(0), "process.create", "WKSTN-1", "user-a",
-                        "powershell.exe", "powershell.exe -Command whoami",
-                        4000, "{pp-1}"),
-        _make_raw_event("evt-d2", _iso(10), "process.create", "WKSTN-1", "user-a",
-                        "powershell.exe", "powershell.exe -Command net user",
-                        4000, "{pp-1}"),
-        _make_raw_event("evt-d3", _iso(20), "process.create", "WKSTN-1", "user-a",
-                        "powershell.exe", "powershell.exe -Command systeminfo",
-                        4000, "{pp-1}"),
-        _make_raw_event("evt-d4", _iso(30), "process.create", "WKSTN-1", "user-a",
-                        "cmd.exe", "cmd.exe /c netstat -ano", 4000, "{pp-1}"),
+        _make_raw_event(
+            "evt-d1",
+            _iso(0),
+            "process.create",
+            "WKSTN-1",
+            "user-a",
+            "powershell.exe",
+            "powershell.exe -Command whoami",
+            4000,
+            "{pp-1}",
+        ),
+        _make_raw_event(
+            "evt-d2",
+            _iso(10),
+            "process.create",
+            "WKSTN-1",
+            "user-a",
+            "powershell.exe",
+            "powershell.exe -Command net user",
+            4000,
+            "{pp-1}",
+        ),
+        _make_raw_event(
+            "evt-d3",
+            _iso(20),
+            "process.create",
+            "WKSTN-1",
+            "user-a",
+            "powershell.exe",
+            "powershell.exe -Command systeminfo",
+            4000,
+            "{pp-1}",
+        ),
+        _make_raw_event(
+            "evt-d4",
+            _iso(30),
+            "process.create",
+            "WKSTN-1",
+            "user-a",
+            "cmd.exe",
+            "cmd.exe /c netstat -ano",
+            4000,
+            "{pp-1}",
+        ),
         # T1110.001 failed login burst
-        _make_raw_event("evt-f1", _iso(100), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f2", _iso(110), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f3", _iso(120), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f4", _iso(130), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f5", _iso(140), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f6", _iso(150), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
+        _make_raw_event(
+            "evt-f1",
+            _iso(100),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f2",
+            _iso(110),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f3",
+            _iso(120),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f4",
+            _iso(130),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f5",
+            _iso(140),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f6",
+            _iso(150),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
         # T1685 disable defender
-        _make_raw_event("evt-dd1", _iso(200), "process.create", "WKSTN-1",
-                        "user-a", "powershell.exe",
-                        "powershell.exe -Command Set-MpPreference -DisableRealtimeMonitoring $true",
-                        4004, "{pp-1}"),
+        _make_raw_event(
+            "evt-dd1",
+            _iso(200),
+            "process.create",
+            "WKSTN-1",
+            "user-a",
+            "powershell.exe",
+            "powershell.exe -Command Set-MpPreference -DisableRealtimeMonitoring $true",
+            4004,
+            "{pp-1}",
+        ),
     ]
     alerts = _end_to_end_alerts(events)
     engine = CorrelationEngine()
@@ -436,42 +698,106 @@ def test_end_to_end_multi_tactic_host_produces_incident() -> None:
 def test_end_to_end_two_tactics_no_incident() -> None:
     """Two tactics on one host -> no incident."""
     events = [
-        _make_raw_event("evt-d1", _iso(0), "process.create", "WKSTN-1", "user-a",
-                        "powershell.exe", "powershell.exe -Command whoami",
-                        4000, "{pp-1}"),
-        _make_raw_event("evt-d2", _iso(10), "process.create", "WKSTN-1", "user-a",
-                        "powershell.exe", "powershell.exe -Command net user",
-                        4000, "{pp-1}"),
-        _make_raw_event("evt-f1", _iso(100), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f2", _iso(110), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f3", _iso(120), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f4", _iso(130), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f5", _iso(140), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
-        _make_raw_event("evt-f6", _iso(150), "auth.login.failure", "WKSTN-1",
-                        "admin", authentication={
-                            "outcome": "failure", "method": "ssh",
-                            "username": "admin", "source_address": "10.0.0.99"
-                        }),
+        _make_raw_event(
+            "evt-d1",
+            _iso(0),
+            "process.create",
+            "WKSTN-1",
+            "user-a",
+            "powershell.exe",
+            "powershell.exe -Command whoami",
+            4000,
+            "{pp-1}",
+        ),
+        _make_raw_event(
+            "evt-d2",
+            _iso(10),
+            "process.create",
+            "WKSTN-1",
+            "user-a",
+            "powershell.exe",
+            "powershell.exe -Command net user",
+            4000,
+            "{pp-1}",
+        ),
+        _make_raw_event(
+            "evt-f1",
+            _iso(100),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f2",
+            _iso(110),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f3",
+            _iso(120),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f4",
+            _iso(130),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f5",
+            _iso(140),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
+        _make_raw_event(
+            "evt-f6",
+            _iso(150),
+            "auth.login.failure",
+            "WKSTN-1",
+            "admin",
+            authentication={
+                "outcome": "failure",
+                "method": "ssh",
+                "username": "admin",
+                "source_address": "10.0.0.99",
+            },
+        ),
     ]
     alerts = _end_to_end_alerts(events)
     engine = CorrelationEngine()
@@ -486,8 +812,14 @@ def test_end_to_end_single_tactic_storm_no_incident() -> None:
     for i in range(12):
         events.append(
             _make_raw_event(
-                f"evt-d{i}", _iso(i * 5), "process.create", "WKSTN-1", "user-a",
-                "powershell.exe", f"powershell.exe -Command whoami", 4000,
+                f"evt-d{i}",
+                _iso(i * 5),
+                "process.create",
+                "WKSTN-1",
+                "user-a",
+                "powershell.exe",
+                "powershell.exe -Command whoami",
+                4000,
                 "{pp-1}",
             )
         )

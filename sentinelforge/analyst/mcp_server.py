@@ -332,8 +332,6 @@ def _make_tools() -> list[Tool]:
     ]
 
 
-
-
 def _error_result(
     code: str, message: str, remediation: str | None = None
 ) -> CallToolResult:
@@ -1183,8 +1181,6 @@ class AnalystMCPServer:
             }
         )
 
-
-
     def _list_incidents(self, args: dict[str, Any]) -> CallToolResult:
         try:
             limit = int(args.get("limit", 50))
@@ -1272,12 +1268,17 @@ class AnalystMCPServer:
             meta = alert.get("metadata", {})
             if isinstance(meta, str):
                 import json as _json
+
                 try:
                     meta = _json.loads(meta)
                 except Exception:
                     meta = {}
-            tactic_id = meta.get("mitre_attack_tactic_id") if isinstance(meta, dict) else None
-            tactic_name = meta.get("mitre_attack_tactic") if isinstance(meta, dict) else None
+            tactic_id = (
+                meta.get("mitre_attack_tactic_id") if isinstance(meta, dict) else None
+            )
+            tactic_name = (
+                meta.get("mitre_attack_tactic") if isinstance(meta, dict) else None
+            )
             if not tactic_id:
                 continue
             if tactic_id not in coverage:

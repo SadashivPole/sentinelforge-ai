@@ -109,7 +109,7 @@ flowchart TD
 | `Severity` | INFO, LOW, MEDIUM, HIGH, CRITICAL |
 | `RuleRegistry` | Registers rules, evaluates all against event set |
 
-**11 detection rules** (see Section 7). Each rule produces `DetectionResult` objects with `Evidence` citing original log events.
+**12 detection rules** (see Section 7). Each rule produces `DetectionResult` objects with `Evidence` citing original log events.
 
 ### 3.4 Risk Scoring (`sentinelforge/risk/`)
 
