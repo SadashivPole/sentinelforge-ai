@@ -3,14 +3,14 @@
   "total_events": 11298,
   "ground_truth_entries": 11298,
   "alert_level": {
-    "total_alerts": 171,
+    "total_alerts": 172,
     "true_positive_alerts": 17,
-    "false_positive_alerts": 1,
+    "false_positive_alerts": 2,
     "attribution_error_alerts": 1,
     "unassessed_alerts": 152,
-    "assessed_alerts": 19,
-    "precision": 0.8947,
-    "assessment_coverage": 0.1111
+    "assessed_alerts": 20,
+    "precision": 0.85,
+    "assessment_coverage": 0.1163
   },
   "event_level": {
     "total_suspicious_events": 641,
@@ -22,13 +22,13 @@
     {
       "rule_id": "sentinelforge.detection.c2_beacon",
       "rule_name": "Potential C2 Beaconing",
-      "total_alerts": 2,
+      "total_alerts": 3,
       "true_positive_alerts": 2,
-      "false_positive_alerts": 0,
+      "false_positive_alerts": 1,
       "attribution_error_alerts": 0,
       "unassessed_alerts": 0,
-      "assessed_alerts": 2,
-      "precision": 1.0
+      "assessed_alerts": 3,
+      "precision": 0.6667
     },
     {
       "rule_id": "sentinelforge.detection.failed_login_burst",

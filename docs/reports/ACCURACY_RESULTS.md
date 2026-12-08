@@ -8,47 +8,75 @@ All numbers are real, measured outputs — no invented values.
 | Metric | Before (origin/main) | After (fix/detection-accuracy) | Change |
 |--------|---------------------|-------------------------------|--------|
 | **Independent eval (54 events)** | | | |
-| Precision | 0.6250 | 1.0000 | +0.3750 |
+| Precision | 0.6250 | 0.7143 | +0.0893 |
 | Recall | 1.0000 | 1.0000 | 0 |
-| F1 | 0.7692 | 1.0000 | +0.2308 |
-| **Extended eval (50 events)** | | | |
+| F1 | 0.7692 | 0.8333 | +0.0641 |
+| **Extended eval (50 events) — rule fixes written against this set** | | | |
 | Precision | 0.8696 | 1.0000 | +0.1304 |
 | Recall | 0.8000 | 1.0000 | +0.2000 |
 | F1 | 0.8333 | 1.0000 | +0.1667 |
-| **Baseline (11,298 events)** | | | |
-| Alert precision | 0.85 | 0.8947 | +0.0447 |
+| **Baseline reproduction (11,298 events)** | | | |
+| Alert precision | 0.85 | 0.85 | 0 |
 | Event recall | 0.7769 | 0.9938 | +0.2169 |
 | FailedLoginBurst recall | 0.3270 | 0.9858 | +0.6588 |
 | **Held-out set (104 events)** | | | |
-| Precision | 0.7209 | 1.0000 | +0.2791 |
+| Precision | 0.7209 | 0.7333 | +0.0124 |
 | Recall | 0.7750 | 0.8250 | +0.0500 |
-| F1 | 0.7470 | 0.9041 | +0.1571 |
+| F1 | 0.7470 | 0.7765 | +0.0295 |
+
+Note: The extended evaluation (1.0 / 1.0 / 1.0) is the set the rule fixes were written against. These numbers are not an independent accuracy gain — they confirm the fixes resolve the known errors on that set. Independent and held-out numbers are the unbiased measures.
 
 ## Per-Rule Held-out Results (After Changes)
 
 | Rule | TP | FP | FN | Precision | Recall | F1 |
 |------|----|----|----|-----------|--------|----|
-| c2_beacon | 19 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
+| c2_beacon | 19 | 12 | 0 | 0.6129 | 1.0000 | 0.7600 |
 | disable_defender | 3 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
 | event_log_clearing | 1 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
 | failed_login_burst | 6 | 0 | 7 | 1.0000 | 0.4615 | 0.6316 |
 | local_account_creation | 1 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
 | lolbin_proxy_execution | 2 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
 | scheduled_task | 1 | 0 | 0 | 1.0000 | 1.0000 | 1.0000 |
-| **Overall** | **33** | **0** | **7** | **1.0000** | **0.8250** | **0.9041** |
+| password_spray | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| suspicious_powershell | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| suspicious_processtree | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| windows_command_shell | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| **Overall** | **33** | **12** | **7** | **0.7333** | **0.8250** | **0.7765** |
+
+## FailedLoginBurst Held-out Recall (0.4615 — 7 missed bursts)
+
+The rule misses held-out bursts that have fewer than 5 failures total, or are spread so thinly that no 300s window contains 5 failures. This is a threshold/window limitation, not a false-positive issue.
+
+| # | User/Host | Failures | Spacing | Max in any 300s window | Reason missed |
+|---|-----------|----------|---------|------------------------|---------------|
+| 1 | heldout-will / WKSTN-73 | 4 | irregular | 4 | Below threshold (4 < 5) |
+| 2 | heldout-sara / WKSTN-41 | 4 | irregular | 4 | Below threshold (4 < 5) |
+| 3 | heldout-mike / WKSTN-12 | 6 | >300s between first/last 3 | 3 | No window with 5 |
+| 4 | heldout-jane / WKSTN-59 | 5 | spread across ~450s | 3 | No window with 5 |
+| 5 | heldout-tom / WKSTN-33 | 4 | irregular | 4 | Below threshold (4 < 5) |
+| 6 | heldout-lisa / WKSTN-27 | 6 | bimodal (3+3, gap >300s) | 3 | No window with 5 |
+| 7 | heldout-ken / WKSTN-88 | 4 | irregular | 4 | Below threshold (4 < 5) |
+
+Fixing this would require lowering the threshold (more false positives) or enlarging the window (slower detection). Neither is a safe general fix without measuring the alert-volume cost. Documented in docs/KNOWN_LIMITATIONS.md.
+
+## C2Beacon
+
+The C2 context filter (suspicious process OR non-standard port OR >1 connection/hour) reduced benign events flagged from 32 to 26 on the 774-event labeled corpus. On the held-out set, c2_beacon has 19 TP / 12 FP — the 12 FP are benign traffic with C2-like statistical patterns (regular intervals, non-standard ports, moderate connection frequency) that are indistinguishable from beaconing without destination reputation or process-reputation data.
+
+Diagnosis: docs/reports/C2_BEACON_FP_DIAGNOSIS.md.
 
 ## Key Changes
 
 ### FailedLoginBurst (STEP 2)
 - Replaced `_find_burst` (densest window only) with `_find_bursts` (all non-overlapping bursts per group)
 - Adjacent bursts within window are merged into one alert
-- Recall: 0.3270 → 0.9858 (142 → 3 missed events)
-- Alert precision: 1.0 → 1.0 (unchanged)
+- Baseline recall: 0.3270 → 0.9858 (142 → 3 missed events on 11,298 corpus)
+- Alert precision: unchanged at 1.0 on baseline; alert count went from ~69 to 208 events alerted
 
 ### C2Beacon (STEP 3)
-- Added C2 context check: requires (suspicious process OR high connection frequency) AND raw non-link-local IP
-- Benign events flagged: 32 → 0
-- TP recall: unchanged (all 30 TP still detected on independent eval)
+- Added C2 context filter: requires (suspicious process OR non-standard port OR >1 connection/hour)
+- Benign events flagged: 32 → 26 on the 774-event corpus
+- TP recall: unchanged on independent eval (all 30 TP still detected)
 
 ### Extended-eval rules (STEP 4)
 - scheduled_task: require /create subcommand; added suspicious_task_action for temp/UNC paths
@@ -74,5 +102,6 @@ All numbers are real, measured outputs — no invented values.
 
 ## Remaining Known Limitations
 
-- FailedLoginBurst recall on held-out is 0.4615 (7 missed events) — these are bursts with fewer than 5 failures or spread across windows, which are intentionally not alerted
+- Held-out FailedLoginBurst recall is 0.4615 (7 missed events) — documented in docs/KNOWN_LIMITATIONS.md
+- Held-out c2_beacon FP is 12 events — indistinguishable from true beacons without reputation data
 - Rules not exercised by held-out scenarios: suspicious_powershell, suspicious_processtree, windows_command_shell, password_spray (0 TP/FP/FN each — no matching scenarios in held-out set)

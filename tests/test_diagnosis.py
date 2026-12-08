@@ -39,14 +39,18 @@ def test_max_window_count_sliding_window():
 
 def _run_diagnosis(mod, output_dir: Path | None = None):
     assert mod.main(output_dir) == 0
-    out_path = (output_dir or Path("data/p5_1_dev")) / "failed_login_miss_diagnosis.json"
+    out_path = (
+        output_dir or Path("data/p5_1_dev")
+    ) / "failed_login_miss_diagnosis.json"
     return json.loads(out_path.read_text(encoding="utf-8"))
 
 
 def _run_diagnosis_detail(mod, output_dir: Path | None = None):
     assert mod.main(output_dir) == 0
     out_path = (
-        (output_dir or Path("data/p5_1_dev")) / "detail" / "failed_login_miss_diagnosis_detail.json"
+        (output_dir or Path("data/p5_1_dev"))
+        / "detail"
+        / "failed_login_miss_diagnosis_detail.json"
     )
     return json.loads(out_path.read_text(encoding="utf-8"))
 
@@ -148,7 +152,9 @@ def _load_separation_module():
 def _run_separation(mod, output_dir: Path | None = None):
     """Run the script and return the compact committed summary."""
     assert mod.main(output_dir) == 0
-    out_path = (output_dir or Path("data/p5_1_dev")) / "failed_login_miss_separation.json"
+    out_path = (
+        output_dir or Path("data/p5_1_dev")
+    ) / "failed_login_miss_separation.json"
     return json.loads(out_path.read_text(encoding="utf-8"))
 
 
@@ -156,7 +162,9 @@ def _run_separation_detail(mod, output_dir: Path | None = None):
     """Run the script and return the full per-event detail output."""
     assert mod.main(output_dir) == 0
     out_path = (
-        (output_dir or Path("data/p5_1_dev")) / "detail" / "failed_login_miss_separation_detail.json"
+        (output_dir or Path("data/p5_1_dev"))
+        / "detail"
+        / "failed_login_miss_separation_detail.json"
     )
     return json.loads(out_path.read_text(encoding="utf-8"))
 

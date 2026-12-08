@@ -149,7 +149,9 @@ class FailedLoginBurstRule(DetectionRule):
             groups.setdefault(key, []).append((event, ts))
 
         for key, group_events in groups.items():
-            bursts = self._find_bursts(group_events, self.threshold, self.window_seconds)
+            bursts = self._find_bursts(
+                group_events, self.threshold, self.window_seconds
+            )
             if not bursts:
                 continue
 

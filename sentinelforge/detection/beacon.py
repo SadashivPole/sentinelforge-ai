@@ -353,58 +353,12 @@ class C2BeaconRule(DetectionRule):
             if score < (1.0 - self.regularity_tolerance):
                 continue  # too irregular to be a beacon
 
-            # --- Additional C2 context (generalizing features) ---
-            # Benign periodic traffic (software updates, EDR heartbeats,
-            # monitoring agents) can be perfectly regular. C2 beaconing
-            # typically shows additional characteristics:
-            #   1. Non-standard port for the protocol
-            #   2. Suspicious process name (powershell, certutil, etc.)
-            #   3. High connection frequency relative to observation span
-            # Require at least one of these to avoid flagging legitimate
-            # periodic traffic that happens to be regular.
-            # Detection does NOT require raw-IP destination: C2 beacons can
-            # use domain names too (fast-flux, domain fronting, etc.). Raw-IP
-            # is only a stronger signal used for T1071 attribution below.
-            net_sample = group[0][2]
-            proto = (net_sample.protocol or "").strip().lower()
-            dest_port_val = net_sample.remote_port
-            proc_norm = _normalize_process_name(process_name)
-
-            non_standard_port = False
-            if dest_port_val is not None:
-                if proto in _STANDARD_PORTS:
-                    non_standard_port = dest_port_val not in _STANDARD_PORTS[proto]
-                elif dest_port_val >= 1024:
-                    # Unknown/unregistered protocol on a non-well-known port
-                    # (>= 1024) is treated as non-standard — it could be C2
-                    # using an unusual protocol/port combination.
-                    non_standard_port = True
-
-            suspicious_proc = (
-                proc_norm is not None and proc_norm in _SUSPICIOUS_PROCESSES
-            )
-
-            # Connection frequency: C2 beacons call home frequently relative
-            # to the observation span. Benign periodic traffic calls home
-            # infrequently (e.g., hourly updates, daily heartbeats).
-            first_ts = group[0][1]
-            last_ts = group[-1][1]
-            observation_span_hours = (
-                (last_ts - first_ts).total_seconds() / 3600.0
-            )
-            conn_per_hour = (
-                total_connections / observation_span_hours
-                if observation_span_hours > 0
-                else float(total_connections)
-            )
-            high_connection_frequency = conn_per_hour > 1.0
-
-            has_c2_context = (
-                suspicious_proc or non_standard_port or high_connection_frequency
-            )
-
-            if not has_c2_context:
-                continue  # benign periodic traffic, not C2 beaconing
+            # Not a link-local address (169.254.x.x) — those are local
+            # metadata services, never external C2 destinations.
+            dest = dest_ip or ""
+            not_link_local = not dest.startswith("169.254.")
+            if not not_link_local:
+                continue  # link-local metadata service, not C2
 
             evidence = [_evidence_from_event(event) for event, _, _ in group]
 
