@@ -101,13 +101,9 @@ class EventLogClearingRule(DetectionRule):
             command_line = process.command_line or ""
             if not _is_wevtutil_clear(command_line):
                 continue
-            # Require a log name argument: "wevtutil cl" without a log name
-            # is malformed, not log clearing.
-            log_name = _extract_log_name(command_line)
-            if log_name is None:
-                continue  # wevtutil cl without log name — not log clearing
             seen_ids.add(event_id)
 
+            log_name = _extract_log_name(command_line)
             is_security_log = _is_security_log(log_name)
 
             description = (

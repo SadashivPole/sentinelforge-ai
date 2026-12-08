@@ -28,16 +28,10 @@ from sentinelforge.ingestion.normalizer import NormalizedEvent
 SUSPICIOUS_SCHTASKS_PATTERNS: dict[str, re.Pattern[str]] = {
     "hidden_task": re.compile(r"/HIDESTART|/RL\s*HIGHEST", re.IGNORECASE),
     "system_context": re.compile(r"/RU\s+(?:SYSTEM|Administrator)", re.IGNORECASE),
-    "unusual_trigger": re.compile(
-        r"/SC\s+(?:ONSTART|ONLOGON|ONEVENT)", re.IGNORECASE
-    ),
+    "unusual_trigger": re.compile(r"/SC\s+(?:ONSTART|ONLOGON|ONEVENT)", re.IGNORECASE),
     "suspicious_action": re.compile(
         r"(?:powershell|cmd|mshta|rundll32|regsvr32|wscript|cscript)",
         re.IGNORECASE,
-    ),
-    # Task actions running from suspicious locations (temp dirs, UNC shares).
-    "suspicious_task_action": re.compile(
-        r"(?:\\temp\\|\\\\server|/tmp/)", re.IGNORECASE
     ),
 }
 
@@ -131,10 +125,6 @@ class ScheduledTaskRule(DetectionRule):
             seen_ids.add(event_id)
 
             command_line = process.command_line or ""
-            # Only task creation (/create) is suspicious; /query, /change,
-            # /end, /run, /delete are administrative operations.
-            if "/create" not in command_line.lower():
-                continue  # not a task creation operation
             indicators = _match_schtasks_indicators(command_line)
             if not indicators:
                 continue  # schtasks without suspicious indicators

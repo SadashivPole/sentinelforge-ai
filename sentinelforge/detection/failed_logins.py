@@ -149,107 +149,83 @@ class FailedLoginBurstRule(DetectionRule):
             groups.setdefault(key, []).append((event, ts))
 
         for key, group_events in groups.items():
-            bursts = self._find_bursts(
-                group_events, self.threshold, self.window_seconds
-            )
-            if not bursts:
+            burst = self._find_burst(group_events, self.threshold, self.window_seconds)
+            if burst is None:
                 continue
 
-            for burst in bursts:
-                evidence = [_evidence_from_event(event) for event, _ in burst]
+            evidence = [_evidence_from_event(event) for event, _ in burst]
 
-                source_address, username, host = key
-                group_label = ", ".join(
-                    str(value) if value is not None else "<missing>" for value in key
-                )
-                description = (
-                    f"{len(burst)} failed authentication attempts from {group_label} "
-                    f"within {self.window_seconds}s (threshold {self.threshold})"
-                )
+            source_address, username, host = key
+            group_label = ", ".join(
+                str(value) if value is not None else "<missing>" for value in key
+            )
+            description = (
+                f"{len(burst)} failed authentication attempts from {group_label} "
+                f"within {self.window_seconds}s (threshold {self.threshold})"
+            )
 
-                rule_metadata = dict(self.metadata)
-                rule_metadata.update(
-                    {
-                        "threshold": self.threshold,
-                        "window_seconds": self.window_seconds,
-                        "count": len(burst),
-                        "group_key": {
-                            "source_address": source_address,
-                            "username": username,
-                            "host": host,
-                        },
-                        "first_timestamp": burst[0][0].timestamp,
-                        "last_timestamp": burst[-1][0].timestamp,
-                        "burst_count": len(bursts),
-                    }
-                )
+            rule_metadata = dict(self.metadata)
+            rule_metadata.update(
+                {
+                    "threshold": self.threshold,
+                    "window_seconds": self.window_seconds,
+                    "count": len(burst),
+                    "group_key": {
+                        "source_address": source_address,
+                        "username": username,
+                        "host": host,
+                    },
+                    "first_timestamp": burst[0][0].timestamp,
+                    "last_timestamp": burst[-1][0].timestamp,
+                }
+            )
 
-                results.append(
-                    DetectionResult(
-                        rule_id=self.rule_id,
-                        rule_name=self.name,
-                        severity=self.severity,
-                        description=description,
-                        evidence=evidence,
-                        metadata=rule_metadata,
-                    )
+            results.append(
+                DetectionResult(
+                    rule_id=self.rule_id,
+                    rule_name=self.name,
+                    severity=self.severity,
+                    description=description,
+                    evidence=evidence,
+                    metadata=rule_metadata,
                 )
+            )
 
         return results
 
     @staticmethod
-    def _find_bursts(
+    def _find_burst(
         events: list[tuple[NormalizedEvent, datetime]],
         threshold: int,
         window_seconds: int,
-    ) -> list[list[tuple[NormalizedEvent, datetime]]]:
-        """Find all non-overlapping bursts of ``threshold``+ events within ``window_seconds``.
+    ) -> list[tuple[NormalizedEvent, datetime]] | None:
+        """Find the densest window of ``threshold``+ events within ``window_seconds``.
 
-        ``events`` must be sorted by timestamp. Uses a greedy left-to-right scan:
-        when a window of ``threshold``+ events within ``window_seconds`` is found,
-        it is emitted as a burst and the scan skips past all events in that burst
-        (non-overlapping). After collecting all bursts, bursts that start within
-        ``window_seconds`` of the previous burst's end are merged into one alert
-        to keep alert volume sane — adjacent bursts from the same group are part
-        of the same attack campaign, not separate incidents.
-
-        Returns a list of bursts, each being a list of (event, timestamp) pairs.
+        ``events`` must be sorted by timestamp. Returns the event slice for the
+        window with the most events, or None when no window reaches threshold.
+        Uses a sliding two-pointer window so out-of-order input (already sorted
+        by the caller) is handled correctly.
         """
         n = len(events)
         if n < threshold:
-            return []
+            return None
 
-        raw_bursts: list[list[tuple[NormalizedEvent, datetime]]] = []
-        i = 0
-        while i <= n - threshold:
-            j = i
+        best_slice: list[tuple[NormalizedEvent, datetime]] | None = None
+        best_count = 0
+        j = 0
+        for i in range(n):
+            j = max(j, i)
             while (
                 j < n
                 and (events[j][1] - events[i][1]).total_seconds() <= window_seconds
             ):
                 j += 1
             count = j - i
-            if count >= threshold:
-                raw_bursts.append(events[i:j])
-                i = j  # skip past this burst (non-overlapping)
-            else:
-                i += 1
+            if count >= threshold and count > best_count:
+                best_count = count
+                best_slice = events[i:j]
 
-        # Merge bursts that are adjacent within window_seconds to keep volume sane.
-        merged: list[list[tuple[NormalizedEvent, datetime]]] = []
-        for burst in raw_bursts:
-            if merged:
-                last = merged[-1]
-                gap = (burst[0][1] - last[-1][1]).total_seconds()
-                if gap <= window_seconds:
-                    # Adjacent burst — merge into previous alert
-                    merged[-1] = last + burst
-                else:
-                    merged.append(burst)
-            else:
-                merged.append(burst)
-
-        return merged
+        return best_slice
 
 
 CATALOG_ENTRY = RuleCatalogEntry(

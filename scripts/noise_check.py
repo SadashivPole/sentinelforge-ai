@@ -221,20 +221,15 @@ def _sanity_gate_independent_eval() -> tuple[bool, str]:
         for ev in r.evidence:
             flagged_ids.add(ev.event_id)
     count = len(flagged_ids)
-    # Sanity gate: c2_beacon must flag FEWER than 18 benign events on the
-    # 54-event independent set after the FP fix (baseline was 18). If it
-    # reports 18 or more, the standard-port + legitimate-process filter is
-    # not working.
-    if count >= 18:
+    if count != 18:
         return (
             False,
             f"c2_beacon flags {count} benign events on the 54-event independent "
-            f"set, expected < 18 after FP fix",
+            f"set, expected 18",
         )
     return (
         True,
-        f"c2_beacon flags {count} benign events on the 54-event independent set "
-        f"(baseline was 18)",
+        f"c2_beacon flags {count} benign events on the 54-event independent set",
     )
 
 

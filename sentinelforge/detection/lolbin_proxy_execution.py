@@ -42,17 +42,13 @@ SUSPICIOUS_LOLBIN_PATTERNS: dict[str, dict[str, re.Pattern[str]]] = {
         ),
         "remote_dll": re.compile(r"(?:http|https)://.*\.dll", re.IGNORECASE),
         "scriptlet": re.compile(r"\.sct\b", re.IGNORECASE),
-        # DLL loaded from a suspicious location (temp dirs, UNC shares, user dirs).
-        "suspicious_dll_path": re.compile(
-            r"temp.*\.dll\b", re.IGNORECASE
-        ),
     },
     "regsvr32": {
-        # Only remote scriptlet installation is suspicious for regsvr32.
-        # Local DLL registration (e.g. regsvr32 oleaut32.dll) is legitimate.
         "remote_scriptlet": re.compile(
             r"/(?:i|u)\s+.*(?:http|https)://", re.IGNORECASE
         ),
+        "suspicious_dll": re.compile(r"\.dll", re.IGNORECASE),
+        "com_server": re.compile(r"/(?:i|u|n|s)\b", re.IGNORECASE),
     },
 }
 

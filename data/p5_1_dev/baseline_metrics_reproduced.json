@@ -14,9 +14,9 @@
   },
   "event_level": {
     "total_suspicious_events": 641,
-    "detected_suspicious_events": 637,
-    "undetected_suspicious_events": 4,
-    "recall": 0.9938
+    "detected_suspicious_events": 498,
+    "undetected_suspicious_events": 143,
+    "recall": 0.7769
   },
   "rule_alert_metrics": [
     {
@@ -88,9 +88,9 @@
       "rule_id": "sentinelforge.detection.failed_login_burst",
       "rule_name": "Failed Login Burst",
       "expected_events": 211,
-      "detected_events": 208,
-      "missed_events": 3,
-      "recall": 0.9858
+      "detected_events": 69,
+      "missed_events": 142,
+      "recall": 0.327
     },
     {
       "rule_id": "sentinelforge.detection.password_spray",
