@@ -121,8 +121,12 @@ Parent roll-up techniques (T1110, T1059, T1204) are not included as independent 
 
 Detection quality is measured against labeled synthetic ground truth, keeping alert-level precision separate from event-level recall.
 
+### Independent evaluation (54 events, C2-beacon-focused)
+
+The 54-event independent evaluation dataset (30 suspicious, 24 benign) focuses on C2 beaconing detection. All 18 false positives originated from C2BeaconRule flagging benign periodic HTTPS traffic (software updates, EDR heartbeats). All other rules produced zero false positives. C2BeaconRule cannot reliably distinguish benign periodic traffic from low-frequency C2 beaconing; analyst investigation with destination reputation and process context is required.
+
 | Metric | Value |
-|------|-------|
+|--------|-------|
 | Dataset size | 54 events |
 | Suspicious ground truth | 30 events |
 | Benign ground truth | 24 events |
@@ -133,9 +137,24 @@ Detection quality is measured against labeled synthetic ground truth, keeping al
 | Recall | 1.0000 |
 | F1 score | 0.7692 |
 
-**Methodology:** Event-level evaluation. TP = suspicious events with at least one matching detection; FP = benign events flagged by at least one detection; FN = suspicious events with no detection; TN = benign events with no detection. Reproduce with `sentinelforge evaluate` against a labeled ground-truth JSON file.
+Reproduce with: `python evaluate_independent.py` from the repository root.
 
-**Known limitation:** All 18 false positives originated from C2BeaconRule flagging benign periodic HTTPS traffic (software updates, EDR heartbeats). All other rules produced zero false positives. C2BeaconRule cannot reliably distinguish benign periodic traffic from low-frequency C2 beaconing; analyst investigation with destination reputation and process context is required.
+### Full generated corpus (11,298 events)
+
+On the 11,298-event generated corpus, event-level evaluation gives:
+
+| Metric | Value |
+|--------|-------|
+| Dataset size | 11,298 events |
+| Labeled suspicious events | 641 |
+| Labeled benign events | 657 |
+| Unlabeled events | 10,000 |
+| Event-level recall | 0.7769 |
+| FailedLoginBurst recall | 0.3270 |
+
+Reproduce with: `python data/p5_1_dev/reproduce_baseline_metrics.py` from the repository root.
+
+See `docs/reports/P5_1_DETECTION_QUALITY_REPORT.md` for details. These are synthetic development metrics — not production effectiveness.
 
 ## Extended evaluation (new rules)
 
@@ -157,15 +176,6 @@ The five new detection rules (scheduled_task T1053.005, local_account_creation T
 **F1 score: 0.8333** (harmonic mean of 0.8696 precision and 0.8000 recall).
 
 Reproduce with: `python data/p5_2_dev/run_evaluation.py` from the repository root.
-
-## Evaluation scope
-
-The 54-event baseline (recall 1.0000) is a small hand-built set. On the
-11,298-event generated corpus, event-level recall is 0.7769, with
-FailedLoginBurst recall at 0.3270 (see `data/p5_1_dev/reproduce_baseline_metrics.py`
-and `docs/reports/P5_1_DETECTION_QUALITY_REPORT.md`). These are synthetic
-development metrics — not production effectiveness.
-
 
 ## Telemetry and integrations
 
