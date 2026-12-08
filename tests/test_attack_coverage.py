@@ -202,7 +202,15 @@ def test_covered_tactics_match_expected() -> None:
     tactics = reporter.compute_tactic_coverage()
     covered = [t for t in tactics if t.implemented_direct_mappings > 0]
     covered_ids = {t.tactic_id for t in covered}
-    assert covered_ids == {"TA0002", "TA0003", "TA0005", "TA0006", "TA0007", "TA0011", "TA0112"}
+    assert covered_ids == {
+        "TA0002",
+        "TA0003",
+        "TA0005",
+        "TA0006",
+        "TA0007",
+        "TA0011",
+        "TA0112",
+    }
 
 
 def test_tactic_counts_non_exclusive() -> None:

@@ -213,19 +213,22 @@ class AutomatedDiscoveryBurstRule(DetectionRule):
 
         # Group by (host, user, parent_process_guid); fall back to
         # (host, user, pid) when no parent GUID.
-        groups: dict[tuple[str | None, str | None, str | None], list[tuple[NormalizedEvent, datetime]]] = {}
+        groups: dict[
+            tuple[str | None, str | None, str | None],
+            list[tuple[NormalizedEvent, datetime]],
+        ] = {}
         for event, ts in discovery_events:
             process = event.process
             parent_guid = process.parent_process_guid if process is not None else None
             ppid = process.ppid if process is not None else None
             pid = process.pid if process is not None else None
-            key = (
-                event.host,
-                event.user,
-                parent_guid
-                if parent_guid is not None
-                else (f"ppid:{ppid}" if ppid is not None else f"pid:{pid}"),
-            )
+            if parent_guid is not None:
+                guid_key: str | None = parent_guid
+            elif ppid is not None:
+                guid_key = f"ppid:{ppid}"
+            else:
+                guid_key = f"pid:{pid}"
+            key = (event.host, event.user, guid_key)
             groups.setdefault(key, []).append((event, ts))
 
         for key, group in groups.items():
@@ -241,7 +244,11 @@ class AutomatedDiscoveryBurstRule(DetectionRule):
                 window_end = window_start
                 j = i
                 # Expand to cover all events within window_seconds of group[i].
-                while j < n and (group[j][1] - group[i][1]).total_seconds() <= self.window_seconds:
+                while (
+                    j < n
+                    and (group[j][1] - group[i][1]).total_seconds()
+                    <= self.window_seconds
+                ):
                     window_end = group[j][1]
                     j += 1
 
@@ -262,7 +269,11 @@ class AutomatedDiscoveryBurstRule(DetectionRule):
                     burst_events: list[NormalizedEvent] = []
                     burst_ids: set[str] = set()
                     k = i
-                    while k < n and (group[k][1] - burst_start).total_seconds() <= self.window_seconds:
+                    while (
+                        k < n
+                        and (group[k][1] - burst_start).total_seconds()
+                        <= self.window_seconds
+                    ):
                         ev = group[k][0]
                         if ev.event_id not in burst_ids:
                             burst_events.append(ev)
