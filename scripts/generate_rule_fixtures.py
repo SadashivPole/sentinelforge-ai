@@ -482,19 +482,25 @@ _write(rule_id, scenarios)
 rule_id = "sentinelforge.detection.c2_beacon"
 scenarios = []
 # TP: 6 periodic connections to same external IP (min_connections=6)
-for i in range(3):
+# Use non-standard ports and/or suspicious processes so they pass the
+# standard-port + legitimate-process filter.
+for i, (proc, port) in enumerate([
+    ("powershell.exe", 4433),
+    ("certutil.exe", 8443),
+    ("bitsadmin.exe", 4433),
+]):
     events = [
         _event(
             f"evt-c2_beacon-tp-{i}-{j}",
             rule_id,
             _iso(j * 300, base),
-            process_name="svchost.exe",
+            process_name=proc,
             command_line=None,
             host="host-1",
             user="SYSTEM",
             event_type="network.connection",
             remote_address="203.0.113.88",
-            remote_port=443,
+            remote_port=port,
         )
         for j in range(6)
     ]

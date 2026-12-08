@@ -27,13 +27,12 @@ from sentinelforge.ingestion.normalizer import NormalizedEvent
 # Windows Defender disablement command-line indicators.
 DEFENDER_DISABLE_PATTERNS: dict[str, re.Pattern[str]] = {
     "set_mppreference_disable": re.compile(
-        r"Set-MpPreference\s.*-DisableRealtimeMonitoring\s*\$true",
-        re.IGNORECASE,
+        r"Set-MpPreference\s.*-Disable\w+", re.IGNORECASE
     ),
     "sc_stop_defender": re.compile(r"\bsc\s+stop\s+WinDefend\b", re.IGNORECASE),
     "net_stop_defender": re.compile(r"\bnet\s+stop\s+WinDefend\b", re.IGNORECASE),
     "dism_remove_defender": re.compile(
-        r"dism\s.*(?:Remove-ProvisionedAppxPackage|/Remove-Package).*Defender",
+        r"dism(?:\.exe)?\s.*(?:Remove-ProvisionedAppxPackage|/Remove-Package|/disable-feature).*Defender",
         re.IGNORECASE,
     ),
 }

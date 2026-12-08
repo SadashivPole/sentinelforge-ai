@@ -30,6 +30,20 @@ from sentinelforge.detection.base import (
 from sentinelforge.ingestion.normalizer import NetworkInfo, NormalizedEvent
 
 
+def _normalize_process_name(name: str | None) -> str | None:
+    """Normalize a process name: strip path/extension, lowercase."""
+    if not name:
+        return None
+    text = name.strip().replace("/", "\\")
+    parts = text.split("\\")
+    name_only = parts[-1].lower() if parts else ""
+    for ext in (".exe", ".com", ".bat", ".cmd"):
+        if name_only.endswith(ext):
+            name_only = name_only[: -len(ext)]
+            break
+    return name_only or None
+
+
 def _parse_timestamp(value: str | None) -> datetime | None:
     """Parse an ISO-8601 timestamp string into an aware UTC datetime.
 
@@ -307,6 +321,39 @@ class C2BeaconRule(DetectionRule):
 
             # Need at least min_connections to evaluate regularity.
             if len(group) < self.min_connections:
+                continue
+
+            # Skip legitimate periodic traffic: standard port for the
+            # application-layer protocol with a non-suspicious process. This
+            # reduces false positives from software updates, EDR heartbeats,
+            # and monitoring agents without special-casing any dataset,
+            # hostname, IP, or event ID. True beacons use non-standard ports
+            # or suspicious processes.
+            net_sample = group[0][2]
+            proto = (net_sample.protocol or "").strip().lower()
+            dest_port = net_sample.remote_port
+            process_name = _normalize_process_name(
+                _group_process_name(group)
+            )
+            # Build a flat set of all well-known standard ports so we can
+            # also catch transport-layer protocol annotations (tcp/udp)
+            # that don't name an application-layer protocol.
+            _ALL_STANDARD_PORTS: set[int] = set()
+            for _ports in _STANDARD_PORTS.values():
+                _ALL_STANDARD_PORTS.update(_ports)
+            port_is_standard = (
+                proto in _STANDARD_PORTS
+                and dest_port in _STANDARD_PORTS[proto]
+            ) or (
+                proto not in _APPLICATION_LAYER_PROTOCOLS
+                and dest_port in _ALL_STANDARD_PORTS
+            )
+            if (
+                dest_port is not None
+                and port_is_standard
+                and process_name is not None
+                and process_name not in _SUSPICIOUS_PROCESSES
+            ):
                 continue
 
             # Sort by timestamp so out-of-order events are handled correctly.

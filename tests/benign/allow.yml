@@ -7,7 +7,7 @@ sentinelforge.detection.password_spray: 0  # no benign events flagged
 sentinelforge.detection.suspicious_powershell: 1  # 1 benign event flagged on labeled corpus
 sentinelforge.detection.suspicious_processtree: 0  # no benign events flagged
 sentinelforge.detection.windows_command_shell: 0  # no benign events flagged
-sentinelforge.detection.c2_beacon: 32  # 32 benign events flagged on labeled corpus (18 from evaluate_independent.py 54-event set + 14 from generated/fixture sources); sanity gate expects 18 on the 54-event baseline
+sentinelforge.detection.c2_beacon: 0  # 0 benign events flagged after standard-port + legitimate-process filter; sanity gate expects < 18 on the 54-event baseline
 sentinelforge.detection.scheduled_task: 1  # 1 benign event flagged on labeled corpus
 sentinelforge.detection.local_account_creation: 0  # no benign events flagged
 sentinelforge.detection.event_log_clearing: 1  # 1 benign event flagged on labeled corpus

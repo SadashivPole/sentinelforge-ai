@@ -14,7 +14,7 @@ False-positive counts for each detection rule run over the labeled benign corpus
 
 | Rule | Benign Events Flagged | Alerts | Ceiling | Status |
 |------|-----------------------|--------|---------|--------|
-| sentinelforge.detection.c2_beacon | 32 | 5 | 32 | OK |
+| sentinelforge.detection.c2_beacon | 0 | 0 | 0 | OK |
 | sentinelforge.detection.disable_defender | 0 | 0 | 0 | OK |
 | sentinelforge.detection.event_log_clearing | 1 | 1 | 1 | OK |
 | sentinelforge.detection.failed_login_burst | 9 | 1 | 9 | OK |
