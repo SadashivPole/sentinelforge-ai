@@ -421,7 +421,7 @@ def test_evaluate_builtin() -> None:
     output_file = workdir / "eval_report.json"
     result = _run_cli("evaluate", "--output", str(output_file))
     assert result.returncode == 0
-    assert "Precision: 0.7143" in result.stdout
+    assert "Precision: 0.6250" in result.stdout
     assert "Recall: 1.0000" in result.stdout
     assert output_file.exists()
 
@@ -429,9 +429,9 @@ def test_evaluate_builtin() -> None:
     with open(output_file, "r", encoding="utf-8") as fh:
         content = fh.read()
     assert "Overall True Positives: 30" in content
-    assert "Overall False Positives: 12" in content
+    assert "Overall False Positives: 18" in content
     assert "Overall False Negatives: 0" in content
-    assert "Overall Precision: 0.7143" in content
+    assert "Overall Precision: 0.6250" in content
 
 
 # ---------------------------------------------------------------------------
@@ -1089,9 +1089,9 @@ def test_evaluation_cli_output_reports_separate_metrics():
     with open(output_file, "r", encoding="utf-8") as fh:
         content = fh.read()
     assert "Overall True Positives: 30" in content
-    assert "Overall False Positives: 12" in content
+    assert "Overall False Positives: 18" in content
     assert "Overall False Negatives: 0" in content
-    assert "Overall Precision: 0.7143" in content
+    assert "Overall Precision: 0.6250" in content
 
 
 # ---------------------------------------------------------------------------
@@ -1109,7 +1109,7 @@ def test_evaluate_builtin_from_source_checkout() -> None:
     result = _run_cli("evaluate", "--output", str(output_file))
     assert result.returncode == 0
     assert "INDEPENDENT EVALUATION — OVERALL METRICS" in result.stdout
-    assert "Overall Precision: 0.7143" in result.stdout
+    assert "Overall Precision: 0.6250" in result.stdout
     assert "Overall Recall: 1.0000" in result.stdout
     assert output_file.exists()
     content = output_file.read_text(encoding="utf-8")
