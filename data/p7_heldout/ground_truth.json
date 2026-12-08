@@ -1,0 +1,677 @@
+{
+  "dataset_id": "p7_heldout",
+  "seed": 7742,
+  "description": "Prompt 3 held-out evaluation dataset for agentic detection and correlation scoring.",
+  "total_events": 62,
+  "classification_counts": {
+    "suspicious": 20,
+    "benign": 9,
+    "unlabeled": 33
+  },
+  "entries": [
+    {
+      "event_id": "p7-000001",
+      "classification": "suspicious",
+      "scenario_id": "p7-s1-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from powershell parent; 5 distinct commands in 48s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000002",
+      "classification": "suspicious",
+      "scenario_id": "p7-s1-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from powershell parent; 5 distinct commands in 48s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000003",
+      "classification": "suspicious",
+      "scenario_id": "p7-s1-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from powershell parent; 5 distinct commands in 48s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000004",
+      "classification": "suspicious",
+      "scenario_id": "p7-s1-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from powershell parent; 5 distinct commands in 48s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000005",
+      "classification": "suspicious",
+      "scenario_id": "p7-s1-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from powershell parent; 5 distinct commands in 48s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000006",
+      "classification": "suspicious",
+      "scenario_id": "p7-s2-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from cmd parent; 5 distinct commands in 80s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000007",
+      "classification": "suspicious",
+      "scenario_id": "p7-s2-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from cmd parent; 5 distinct commands in 80s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000008",
+      "classification": "suspicious",
+      "scenario_id": "p7-s2-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from cmd parent; 5 distinct commands in 80s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000009",
+      "classification": "suspicious",
+      "scenario_id": "p7-s2-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from cmd parent; 5 distinct commands in 80s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000010",
+      "classification": "suspicious",
+      "scenario_id": "p7-s2-auto-discovery-burst",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Scripted discovery burst from cmd parent; 5 distinct commands in 80s.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000011",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Discovery portion of multi-tactic host scenario.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000012",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Discovery portion of multi-tactic host scenario.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000013",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Discovery portion of multi-tactic host scenario.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000014",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Failed login burst portion of multi-tactic host scenario.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000015",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Failed login burst portion of multi-tactic host scenario.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000016",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Failed login burst portion of multi-tactic host scenario.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000017",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Failed login burst portion of multi-tactic host scenario.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000018",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Failed login burst portion of multi-tactic host scenario.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000019",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Failed login burst portion of multi-tactic host scenario.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000020",
+      "classification": "suspicious",
+      "scenario_id": "p7-s3-multi-tactic-host",
+      "expected_detection_categories": [
+        "disable_defender"
+      ],
+      "expected_severity": null,
+      "explanation": "Defender disable portion of multi-tactic host scenario.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000021",
+      "classification": "benign",
+      "scenario_id": "p7-s4-human-paced-discovery",
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Human-paced discovery; commands spaced 90s apart, below burst threshold.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000022",
+      "classification": "benign",
+      "scenario_id": "p7-s4-human-paced-discovery",
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Human-paced discovery; commands spaced 90s apart, below burst threshold.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000023",
+      "classification": "benign",
+      "scenario_id": "p7-s4-human-paced-discovery",
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Human-paced discovery; commands spaced 90s apart, below burst threshold.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000024",
+      "classification": "benign",
+      "scenario_id": "p7-s4-human-paced-discovery",
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Human-paced discovery; commands spaced 90s apart, below burst threshold.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000025",
+      "classification": "benign",
+      "scenario_id": "p7-s5-admin-maintenance-script",
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Admin maintenance script running discovery commands; labeled benign, honest FP if rule fires.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000026",
+      "classification": "benign",
+      "scenario_id": "p7-s5-admin-maintenance-script",
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Admin maintenance script running discovery commands; labeled benign, honest FP if rule fires.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000027",
+      "classification": "benign",
+      "scenario_id": "p7-s5-admin-maintenance-script",
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Admin maintenance script running discovery commands; labeled benign, honest FP if rule fires.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000028",
+      "classification": "benign",
+      "scenario_id": "p7-s5-admin-maintenance-script",
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Admin maintenance script running discovery commands; labeled benign, honest FP if rule fires.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000029",
+      "classification": "benign",
+      "scenario_id": "p7-s5-admin-maintenance-script",
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Admin maintenance script running discovery commands; labeled benign, honest FP if rule fires.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000030",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Discovery portion of two-tactic scenario (should not correlate).",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000031",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Discovery portion of two-tactic scenario (should not correlate).",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000032",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Discovery portion of two-tactic scenario (should not correlate).",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000033",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Discovery portion of two-tactic scenario (should not correlate).",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000034",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Credential access portion of two-tactic scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000035",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Credential access portion of two-tactic scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000036",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Credential access portion of two-tactic scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000037",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Credential access portion of two-tactic scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000038",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Credential access portion of two-tactic scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000039",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s6-two-tactic",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Credential access portion of two-tactic scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000040",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A of split-host multi-tactic scenario (should not correlate).",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000041",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A of split-host multi-tactic scenario (should not correlate).",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000042",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A of split-host multi-tactic scenario (should not correlate).",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000043",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A of split-host multi-tactic scenario (should not correlate).",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000044",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A credential access of split-host scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000045",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A credential access of split-host scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000046",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A credential access of split-host scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000047",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A credential access of split-host scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000048",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A credential access of split-host scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000049",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Host A credential access of split-host scenario (should not correlate).",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "p7-000050",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s7-multi-tactic-split-hosts",
+      "expected_detection_categories": [
+        "disable_defender"
+      ],
+      "expected_severity": null,
+      "explanation": "Host B defense impairment of split-host scenario (should not correlate).",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000051",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000052",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000053",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000054",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000055",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000056",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000057",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000058",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000059",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000060",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000061",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "p7-000062",
+      "classification": "unlabeled",
+      "scenario_id": "p7-s8-alert-storm-one-tactic",
+      "expected_detection_categories": [
+        "automated_discovery_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Alert storm portion; all one tactic (discovery), should not correlate.",
+      "event_type": "process.create"
+    }
+  ]
+}
