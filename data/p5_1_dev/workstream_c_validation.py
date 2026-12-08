@@ -104,8 +104,15 @@ def find_burst_slice(group_events: list[tuple], threshold: int, window_seconds: 
     return best_slice
 
 
-def main() -> int:
-    DEV_DIR.mkdir(parents=True, exist_ok=True)
+def main(output_dir: Path | None = None) -> int:
+    out_dir = output_dir or DEV_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    # Output paths: use output_dir when provided (e.g. pytest tmp_path),
+    # otherwise fall back to the committed DEV_DIR location.
+    summary_path = out_dir / "failed_login_miss_separation.json"
+    detail_dir = out_dir / "detail"
+    detail_path = detail_dir / "failed_login_miss_separation_detail.json"
 
     events = load_events()
     print(f"Loaded {len(events)} normalized events from {DATA_DIR}")
@@ -288,13 +295,13 @@ def main() -> int:
         "window_slice_missed_ids": sorted(window_slice_id_list),
         "threshold_miss_ids": sorted(threshold_miss_id_list),
         "source_script": "data/p5_1_dev/workstream_c_validation.py",
-        "detail_output": str(DETAIL_PATH),
+        "detail_output": str(detail_path),
         "dataset_provenance": "data/generated/event_ground_truth.json (read-only holdout)",
     }
-    SUMMARY_PATH.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     # ---- Full per-event separation detail (regenerable; committed separately from summary) ----
-    DETAIL_DIR.mkdir(parents=True, exist_ok=True)
+    detail_dir.mkdir(parents=True, exist_ok=True)
     detail: dict[str, object] = {
         "rule_id": summary["rule_id"],
         "threshold": THRESHOLD,
@@ -309,7 +316,7 @@ def main() -> int:
         "group_detected_event_missed": group_detected_event_missed,
         "threshold_misses": threshold_misses,
     }
-    DETAIL_PATH.write_text(json.dumps(detail, indent=2), encoding="utf-8")
+    detail_path.write_text(json.dumps(detail, indent=2), encoding="utf-8")
 
     print("\n=== Workstream C miss separation ===")
     print(f"Expected events:            {total_expected}")
@@ -324,8 +331,8 @@ def main() -> int:
         f"at event level because the evaluator's evidence cites only the "
         f"densest-window events."
     )
-    print(f"Summary artifact written to {SUMMARY_PATH}")
-    print(f"Full-detail artifact written to {DETAIL_PATH}")
+    print(f"Summary artifact written to {summary_path}")
+    print(f"Full-detail artifact written to {detail_path}")
     return 0
 
 

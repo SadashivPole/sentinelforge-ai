@@ -33,6 +33,10 @@ SUSPICIOUS_SCHTASKS_PATTERNS: dict[str, re.Pattern[str]] = {
         r"(?:powershell|cmd|mshta|rundll32|regsvr32|wscript|cscript)",
         re.IGNORECASE,
     ),
+    # Task actions running from suspicious locations (temp dirs, UNC shares).
+    "suspicious_task_action": re.compile(
+        r"(?:\\temp\\|\\\\server|/tmp/)", re.IGNORECASE
+    ),
 }
 
 # Process names that launch schtasks (suspicious when not a management tool).
@@ -125,6 +129,10 @@ class ScheduledTaskRule(DetectionRule):
             seen_ids.add(event_id)
 
             command_line = process.command_line or ""
+            # Only task creation (/create) is suspicious; /query, /change,
+            # /end, /run, /delete are administrative operations.
+            if "/create" not in command_line.lower():
+                continue  # not a task creation operation
             indicators = _match_schtasks_indicators(command_line)
             if not indicators:
                 continue  # schtasks without suspicious indicators

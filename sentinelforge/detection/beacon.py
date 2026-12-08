@@ -174,6 +174,20 @@ def _is_ip_address(value: str | None) -> bool:
     return ":" in text
 
 
+def _normalize_process_name(name: str | None) -> str | None:
+    """Normalize a process name: strip path/extension, lowercase."""
+    if not name:
+        return None
+    text = name.strip().replace("/", "\\")
+    parts = text.split("\\")
+    name_only = parts[-1].lower() if parts else ""
+    for ext in (".exe", ".com", ".bat", ".cmd"):
+        if name_only.endswith(ext):
+            name_only = name_only[: -len(ext)]
+            break
+    return name_only or None
+
+
 def _has_suspicious_app_context(net: NetworkInfo, process_name: str | None) -> bool:
     """Return True when there is additional suspicious application-layer
     context beyond protocol name and port deviation.
@@ -338,6 +352,13 @@ class C2BeaconRule(DetectionRule):
             # With tolerance 0.25, threshold = 0.75.
             if score < (1.0 - self.regularity_tolerance):
                 continue  # too irregular to be a beacon
+
+            # Not a link-local address (169.254.x.x) — those are local
+            # metadata services, never external C2 destinations.
+            dest = dest_ip or ""
+            not_link_local = not dest.startswith("169.254.")
+            if not not_link_local:
+                continue  # link-local metadata service, not C2
 
             evidence = [_evidence_from_event(event) for event, _, _ in group]
 

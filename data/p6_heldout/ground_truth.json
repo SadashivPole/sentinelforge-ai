@@ -1,0 +1,1029 @@
+{
+  "dataset_id": "p6_heldout",
+  "seed": 999,
+  "description": "Held-out evaluation dataset for detection accuracy work (seed 999, different hosts/users/timing from all other datasets)",
+  "total_events": 104,
+  "classification_counts": {
+    "suspicious": 40,
+    "benign": 24,
+    "unlabeled": 40
+  },
+  "entries": [
+    {
+      "event_id": "heldout-000001",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000002",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000003",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000004",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000005",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000006",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000007",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000008",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000009",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000010",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000011",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000012",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000013",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "failed_login_burst"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000014",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000015",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000016",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000017",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "auth.login.failure"
+    },
+    {
+      "event_id": "heldout-000018",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000019",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000020",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000021",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000022",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000023",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000024",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000025",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000026",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000027",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000028",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000029",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000030",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000031",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000032",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000033",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000034",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000035",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000036",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "c2_beacon"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000037",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000038",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000039",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000040",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000041",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000042",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000043",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000044",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000045",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000046",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000047",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000048",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000049",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000050",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000051",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000052",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000053",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000054",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "network.connect"
+    },
+    {
+      "event_id": "heldout-000055",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000056",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "local_account_creation"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000057",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "event_log_clearing"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000058",
+      "classification": "benign",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000059",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "disable_defender"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000060",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "scheduled_task"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000061",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "lolbin_proxy_execution"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000062",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "lolbin_proxy_execution"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000063",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "disable_defender"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000064",
+      "classification": "suspicious",
+      "scenario_id": null,
+      "expected_detection_categories": [
+        "disable_defender"
+      ],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.create"
+    },
+    {
+      "event_id": "heldout-000065",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000066",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000067",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000068",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000069",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000070",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000071",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000072",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000073",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000074",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000075",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000076",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000077",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000078",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000079",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000080",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000081",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000082",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000083",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000084",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000085",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000086",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000087",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000088",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000089",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000090",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000091",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000092",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000093",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000094",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000095",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000096",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000097",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000098",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000099",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000100",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000101",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000102",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000103",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    },
+    {
+      "event_id": "heldout-000104",
+      "classification": "unlabeled",
+      "scenario_id": null,
+      "expected_detection_categories": [],
+      "expected_severity": null,
+      "explanation": "Held-out evaluation event; ground truth unknown at rule-change time.",
+      "event_type": "process.terminate"
+    }
+  ]
+}

@@ -107,12 +107,13 @@ base = datetime(2024, 1, 15, 10, 0, 0, tzinfo=UTC)
 # ── FailedLoginBurstRule ──────────────────────────────────────────────────
 rule_id = "sentinelforge.detection.failed_login_burst"
 scenarios = []
+# TP: several bursts for one user (two separate bursts in one scenario group)
 for i in range(3):
     events = [
         _event(
             f"evt-failed-login-tp-{i}-{j}",
             rule_id,
-            _iso(j * 30, base),
+            _iso(j * 20, base),
             process_name="sshd",
             host="host-1",
             user="admin",
@@ -122,7 +123,42 @@ for i in range(3):
         )
         for j in range(6)
     ]
+    # Add a second burst from the same user 200s later
+    events.extend(
+        [
+            _event(
+                f"evt-failed-login-tp-{i}-{j + 10}",
+                rule_id,
+                _iso(200 + j * 20, base),
+                process_name="sshd",
+                host="host-1",
+                user="admin",
+                event_type="auth.login.failure",
+                source_address="203.0.113.45",
+                outcome="failure",
+            )
+            for j in range(6)
+        ]
+    )
     scenarios.append(_scenario(f"failed_login_burst-tp-{i}", "tp", True, events))
+# TP: near-threshold burst (exactly 5 failures)
+for i in range(3):
+    events = [
+        _event(
+            f"evt-failed-login-tp-thresh-{i}-{j}",
+            rule_id,
+            _iso((i + 10) * 100 + j * 30, base),
+            process_name="sshd",
+            host="host-1",
+            user="admin",
+            event_type="auth.login.failure",
+            source_address="203.0.113.50",
+            outcome="failure",
+        )
+        for j in range(5)
+    ]
+    scenarios.append(_scenario(f"failed_login_burst-tp-thresh-{i}", "tp", True, events))
+# Benign near-miss: only 4 failures (below threshold)
 for i in range(3):
     events = [
         _event(
@@ -133,14 +169,39 @@ for i in range(3):
             host="host-1",
             user="admin",
             event_type="auth.login.failure",
-            source_address="10.0.1.50",
+            source_address=f"10.0.1.{50 + i}",  # different source per scenario
             outcome="failure",
         )
-        for j in range(3)
+        for j in range(4)
     ]
     scenarios.append(
         _scenario(f"failed_login_burst-benign-{i}", "benign_near_miss", False, events)
     )
+# Benign near-miss: 6 failures but spread over 10 minutes (exceeds window)
+events = []
+for j in range(6):
+    events.append(
+        _event(
+            f"evt-failed-login-benign-spread-{j}",
+            rule_id,
+            _iso(j * 120, base),
+            process_name="sshd",
+            host="host-1",
+            user="admin",
+            event_type="auth.login.failure",
+            source_address="203.0.113.60",
+            outcome="failure",
+        )
+    )
+scenarios.append(
+    _scenario(
+        "failed_login_burst-benign-spread",
+        "benign_near_miss",
+        False,
+        events,
+    )
+)
+# Edge: missing authentication info
 scenarios.append(
     _scenario(
         "failed_login_burst-edge-1",
@@ -158,6 +219,22 @@ scenarios.append(
         ],
     )
 )
+# Edge: exactly at threshold (5 failures = threshold, should alert)
+events = [
+    _event(
+        f"evt-failed-login-edge-thresh-{j}",
+        rule_id,
+        _iso(j * 30, base),
+        process_name="sshd",
+        host="host-1",
+        user="admin",
+        event_type="auth.login.failure",
+        source_address="203.0.113.45",
+        outcome="failure",
+    )
+    for j in range(5)
+]
+scenarios.append(_scenario("failed_login_burst-edge-threshold", "edge", True, events))
 _write(rule_id, scenarios)
 
 # ── PasswordSprayRule ─────────────────────────────────────────────────────
@@ -722,6 +799,7 @@ wevt_benign = [
     "wevtutil el",
     "wevtutil qe Security /c:10 /f:text",
     "wevtutil gl Security",
+    "wevtutil cl",  # clear without log name — malformed, not log clearing
 ]
 for i, cmd in enumerate(wevt_benign):
     scenarios.append(

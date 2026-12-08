@@ -37,21 +37,29 @@ def test_max_window_count_sliding_window():
     assert mod.max_window_count([], 300) == 0
 
 
-def _run_diagnosis(mod):
-    assert mod.main() == 0
-    return json.loads(DIAGNOSTIC_OUT.read_text(encoding="utf-8"))
+def _run_diagnosis(mod, output_dir: Path | None = None):
+    assert mod.main(output_dir) == 0
+    out_path = (
+        output_dir or Path("data/p5_1_dev")
+    ) / "failed_login_miss_diagnosis.json"
+    return json.loads(out_path.read_text(encoding="utf-8"))
 
 
-def _run_diagnosis_detail(mod):
-    assert mod.main() == 0
-    return json.loads(DIAG_DETAIL.read_text(encoding="utf-8"))
+def _run_diagnosis_detail(mod, output_dir: Path | None = None):
+    assert mod.main(output_dir) == 0
+    out_path = (
+        (output_dir or Path("data/p5_1_dev"))
+        / "detail"
+        / "failed_login_miss_diagnosis_detail.json"
+    )
+    return json.loads(out_path.read_text(encoding="utf-8"))
 
 
-def test_miss_diagnosis_accounts_for_all_misses():
+def test_miss_diagnosis_accounts_for_all_misses(tmp_path):
     """Every expected failed_login_burst event is either detected or diagnosed;
     reason counts sum to the missed total."""
     mod = _load_module()
-    out = _run_diagnosis(mod)
+    out = _run_diagnosis(mod, tmp_path)
     assert out["missed_events"] == len(out["missed_event_ids"])
     assert sum(out["miss_reason_counts"].values()) == out["missed_events"]
     assert (
@@ -60,13 +68,13 @@ def test_miss_diagnosis_accounts_for_all_misses():
     )
     # Baseline expectations (frozen defaults, holdout unchanged).
     assert out["expected_failed_login_burst_events"] == 211
-    assert out["detected_events"] == 69
-    assert out["missed_events"] == 142
+    assert out["detected_events"] == 208
+    assert out["missed_events"] == 3
 
 
-def test_diagnostic_records_have_required_fields():
+def test_diagnostic_records_have_required_fields(tmp_path):
     mod = _load_module()
-    out = _run_diagnosis_detail(mod)
+    out = _run_diagnosis_detail(mod, tmp_path)
     required = {
         "event_id",
         "reason",
@@ -101,9 +109,9 @@ def test_diagnostic_records_have_required_fields():
         }
 
 
-def test_threshold_misses_have_groups_below_threshold():
+def test_threshold_misses_have_groups_below_threshold(tmp_path):
     mod = _load_module()
-    out = _run_diagnosis_detail(mod)
+    out = _run_diagnosis_detail(mod, tmp_path)
     for d in out["diagnostics"]:
         if d["reason"] == "threshold":
             assert d["group_size"] < d["threshold"], (
@@ -111,9 +119,9 @@ def test_threshold_misses_have_groups_below_threshold():
             )
 
 
-def test_window_slice_misses_belong_to_alerted_groups():
+def test_window_slice_misses_belong_to_alerted_groups(tmp_path):
     mod = _load_module()
-    out = _run_diagnosis_detail(mod)
+    out = _run_diagnosis_detail(mod, tmp_path)
     for d in out["diagnostics"]:
         if d["reason"] == "window-slice":
             # The group produced a burst (max window reaches threshold) but this
@@ -141,22 +149,30 @@ def _load_separation_module():
     return module
 
 
-def _run_separation(mod):
+def _run_separation(mod, output_dir: Path | None = None):
     """Run the script and return the compact committed summary."""
-    assert mod.main() == 0
-    return json.loads(SEP_OUT.read_text(encoding="utf-8"))
+    assert mod.main(output_dir) == 0
+    out_path = (
+        output_dir or Path("data/p5_1_dev")
+    ) / "failed_login_miss_separation.json"
+    return json.loads(out_path.read_text(encoding="utf-8"))
 
 
-def _run_separation_detail(mod):
+def _run_separation_detail(mod, output_dir: Path | None = None):
     """Run the script and return the full per-event detail output."""
-    assert mod.main() == 0
-    return json.loads(SEP_DETAIL.read_text(encoding="utf-8"))
+    assert mod.main(output_dir) == 0
+    out_path = (
+        (output_dir or Path("data/p5_1_dev"))
+        / "detail"
+        / "failed_login_miss_separation_detail.json"
+    )
+    return json.loads(out_path.read_text(encoding="utf-8"))
 
 
-def test_separation_accounts_for_all_expected_events():
+def test_separation_accounts_for_all_expected_events(tmp_path):
     """211 expected = 69 event-level detected + 139 window-slice + 3 threshold."""
     mod = _load_separation_module()
-    out = _run_separation(mod)
+    out = _run_separation(mod, tmp_path)
     assert out["expected_events"] == 211
     assert (
         out["detected_at_event_level"]
@@ -172,14 +188,14 @@ def test_separation_accounts_for_all_expected_events():
     assert out["unclassified"] == 0
 
 
-def test_window_slice_events_are_not_event_level_detected():
+def test_window_slice_events_are_not_event_level_detected(tmp_path):
     """Window-slice events are GROUP-detected but EVENT-level MISSED.
 
     They must NOT be counted as detected at event level: the evaluator's
     evidence cites only the densest-window events.
     """
     mod = _load_separation_module()
-    out = _run_separation_detail(mod)
+    out = _run_separation_detail(mod, tmp_path)
     detected_ids = {d["event_id"] for d in out["detected_event_level"]}
     for d in out["group_detected_event_missed"]:
         assert d["reason"] == "window-slice"
@@ -193,10 +209,10 @@ def test_window_slice_events_are_not_event_level_detected():
         )
 
 
-def test_detected_events_are_in_selected_slice():
+def test_detected_events_are_in_selected_slice(tmp_path):
     """Every event-level detection lies inside the group's selected burst window."""
     mod = _load_separation_module()
-    out = _run_separation_detail(mod)
+    out = _run_separation_detail(mod, tmp_path)
     for d in out["detected_event_level"]:
         assert d["reason"] == "detected"
         assert d["slice_size"] >= d["threshold"], (
@@ -204,9 +220,9 @@ def test_detected_events_are_in_selected_slice():
         )
 
 
-def test_threshold_misses_have_subthreshold_groups():
+def test_threshold_misses_have_subthreshold_groups(tmp_path):
     mod = _load_separation_module()
-    out = _run_separation_detail(mod)
+    out = _run_separation_detail(mod, tmp_path)
     for d in out["threshold_misses"]:
         assert d["reason"] == "threshold"
         assert d["group_size"] < d["threshold"], (
@@ -232,12 +248,12 @@ def _load_json(path: Path) -> dict:
 
 
 def test_compact_diagnosis_summary_counts() -> None:
-    """Compact diagnosis summary: 211 expected = 69 detected + 142 missed."""
+    """Compact diagnosis summary: 211 expected = 208 detected + 3 missed."""
     out = _load_json(DIAG_SUMMARY)
     assert out["expected_failed_login_burst_events"] == 211
-    assert out["detected_events"] == 69
-    assert out["missed_events"] == 142
-    assert out["miss_reason_counts"] == {"window-slice": 139, "threshold": 3}
+    assert out["detected_events"] == 208
+    assert out["missed_events"] == 3
+    assert out["miss_reason_counts"] == {"threshold": 3}
     assert out["threshold"] == 5  # frozen default
     assert out["window_seconds"] == 300  # frozen default
     # Reconciliation: detected + missed = expected

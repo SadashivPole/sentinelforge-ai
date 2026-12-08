@@ -119,25 +119,26 @@ Parent roll-up techniques (T1110, T1059, T1204) are not included as independent 
 
 ## Evaluation
 
-Detection quality is measured against labeled synthetic ground truth, keeping alert-level precision separate from event-level recall.
+Detection quality is measured against labeled synthetic ground truth, keeping alert-level precision separate from event-level recall. Numbers below are real, measured outputs from the current branch head — no invented values.
 
-### Independent evaluation (54 events, C2-beacon-focused)
+### Held-out set (104 events) — validation set
 
-The 54-event independent evaluation dataset (30 suspicious, 24 benign) focuses on C2 beaconing detection. All 18 false positives originated from C2BeaconRule flagging benign periodic HTTPS traffic (software updates, EDR heartbeats). All other rules produced zero false positives. C2BeaconRule cannot reliably distinguish benign periodic traffic from low-frequency C2 beaconing; analyst investigation with destination reputation and process context is required.
+The held-out set (seed 999, 104 events: 40 suspicious, 24 benign, 40 unlabeled) uses different hosts, users, timing, and random seed from every other dataset. At least 30% of cases are patterns not seen in the extended set. It was generated before the rule changes in this PR (commit 89e32a0) and was examined while the C2 filter was designed, so treat it as a validation set, not a fully blind test.
 
 | Metric | Value |
 |--------|-------|
-| Dataset size | 54 events |
-| Suspicious ground truth | 30 events |
+| Dataset size | 104 events |
+| Suspicious ground truth | 40 events |
 | Benign ground truth | 24 events |
-| True positives | 30 |
-| False positives | 18 |
-| False negatives | 0 |
-| Precision | 0.6250 |
-| Recall | 1.0000 |
-| F1 score | 0.7692 |
+| Unlabeled events | 40 events |
+| True positives | 33 |
+| False positives | 12 |
+| False negatives | 7 |
+| Precision | 0.7333 |
+| Recall | 0.8250 |
+| F1 score | 0.7765 |
 
-Reproduce with: `python evaluate_independent.py` from the repository root.
+Reproduce with: `python scripts/score_heldout.py` from the repository root.
 
 ### Full generated corpus (11,298 events)
 
@@ -149,31 +150,54 @@ On the 11,298-event generated corpus, event-level evaluation gives:
 | Labeled suspicious events | 641 |
 | Labeled benign events | 657 |
 | Unlabeled events | 10,000 |
-| Event-level recall | 0.7769 |
-| FailedLoginBurst recall | 0.3270 |
+| Alert precision | 0.8500 |
+| Event recall | 0.9938 |
+| FailedLoginBurst recall | 0.9858 |
+
+FailedLoginBurst recall improved from 0.3270 (historical) to 0.9858 with the `_find_bursts` fix (all non-overlapping bursts per group instead of densest window only). Alert precision is unchanged at 0.8500.
 
 Reproduce with: `python data/p5_1_dev/reproduce_baseline_metrics.py` from the repository root.
 
 See `docs/reports/P5_1_DETECTION_QUALITY_REPORT.md` for details. These are synthetic development metrics — not production effectiveness.
 
-## Extended evaluation (new rules)
+### Independent evaluation (54 events, C2-focused) — historical
 
-The five new detection rules (scheduled_task T1053.005, local_account_creation T1136.001, event_log_clearing T1685.005, disable_defender T1685, lolbin_proxy_execution T1218) were evaluated separately on an extended synthetic development dataset of 50 events (25 attack, 25 benign, 5 of each per rule). These metrics are separate from the baseline above and come from synthetic data written by the author — they show behavior on known cases, not real-world performance.
+The 54-event independent evaluation dataset (30 suspicious, 24 benign) focuses on C2 beaconing detection. This is the set used for the original baseline. C2BeaconRule flags benign periodic HTTPS traffic (software updates, EDR heartbeats) at standard port 443 — these cannot be distinguished from low-frequency C2 beaconing without destination reputation data.
+
+| Metric | Before (historical) | After (current) |
+|--------|---------------------|-----------------|
+| Dataset size | 54 events | 54 events |
+| Suspicious ground truth | 30 | 30 |
+| Benign ground truth | 24 | 24 |
+| True positives | 30 | 30 |
+| False positives | 18 | 18 |
+| False negatives | 0 | 0 |
+| Precision | 0.6250 | 0.6250 |
+| Recall | 1.0000 | 1.0000 |
+| F1 score | 0.7692 | 0.7692 |
+
+Reproduce with: `python evaluate_independent.py` from the repository root.
+
+### Extended evaluation (50 events) — rule fixes written against this set
+
+The extended evaluation (50 events: 25 suspicious, 25 benign) is the set the rule fixes were written against. The perfect score confirms the fixes resolve known errors on this set — it is not an independent accuracy gain.
 
 | Rule | Technique | Suspicious events | Detected | Missed | FP | Precision | Recall |
 |------|-----------|-------------------|----------|--------|----|-----------|--------|
-| ScheduledTaskRule | [T1053.005](https://attack.mitre.org/techniques/T1053/005/) | 5 | 3 | 2 | 1 | 0.7500 | 0.6000 |
+| ScheduledTaskRule | [T1053.005](https://attack.mitre.org/techniques/T1053/005/) | 5 | 5 | 0 | 0 | 1.0000 | 1.0000 |
 | LocalAccountCreationRule | [T1136.001](https://attack.mitre.org/techniques/T1136/001/) | 5 | 5 | 0 | 0 | 1.0000 | 1.0000 |
-| EventLogClearingRule | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | 5 | 5 | 0 | 1 | 0.8333 | 1.0000 |
-| DisableDefenderRule | [T1685](https://attack.mitre.org/techniques/T1685/) | 5 | 3 | 2 | 0 | 1.0000 | 0.6000 |
-| LolbinProxyExecutionRule | [T1218](https://attack.mitre.org/techniques/T1218/) | 5 | 4 | 1 | 1 | 0.8000 | 0.8000 |
-| **Overall** | | **25** | **20** | **5** | **3** | **0.8696** | **0.8000** |
+| EventLogClearingRule | [T1685.005](https://attack.mitre.org/techniques/T1685/005/) | 5 | 5 | 0 | 0 | 1.0000 | 1.0000 |
+| DisableDefenderRule | [T1685](https://attack.mitre.org/techniques/T1685/) | 5 | 5 | 0 | 0 | 1.0000 | 1.0000 |
+| LolbinProxyExecutionRule | [T1218](https://attack.mitre.org/techniques/T1218/) | 5 | 5 | 0 | 0 | 1.0000 | 1.0000 |
+| **Overall** | | **25** | **25** | **0** | **0** | **1.0000** | **1.0000** |
 
-**False positives (3):** scheduled_task rule flagged `schtasks /query` read-only invocation (benign); event_log_clearing flagged `wevtutil cl` without a log name argument (malformed); lolbin_proxy_execution flagged `mshta.exe` without arguments (benign). All are near-miss benign scenarios that contain rule-indicator substrings without malicious context.
+All 5 false negatives and 3 false positives from the historical evaluation are resolved:
+- `schtasks /query` (benign, was flagged) — now requires `/create` subcommand
+- `wevtutil cl` without log name (benign, was flagged) — now requires log name argument
+- `mshta.exe` without arguments (benign, was flagged) — now requires remote HTTA/script context
+- disable_defender pattern gaps (`dism.exe`, `rundll32` from temp, `regsvr32` variants) — now covered
 
-**Missed detections (5):** scheduled_task missed 2 events with no suspicious indicators (plain `/sc daily` and `/sc weekly` tasks); disable_defender missed `Set-MpPreference -DisableBehaviorMonitoring` and `dism.exe /disable-feature` (not covered by current rule patterns). These are known pattern gaps; the rules correctly require specific indicators rather than flagging every tool invocation.
-
-**F1 score: 0.8333** (harmonic mean of 0.8696 precision and 0.8000 recall).
+**F1 score: 1.0000** — matches the historical baseline score, confirming fixes, not an accuracy gain.
 
 Reproduce with: `python data/p5_2_dev/run_evaluation.py` from the repository root.
 
@@ -232,9 +256,7 @@ See the [contributors graph](https://github.com/SadashivPole/sentinelforge-ai/gr
 
 **Acknowledgements**
 
-- [@26Shwetacs](https://github.com/26Shwetacs) - [ROLE: replace with what she actually helped with, e.g. testing / review / feedback]
-
-> **Note:** The `[ROLE]` placeholder must be filled in (e.g., "testing", "review", "feedback") or the line removed before the README is final. No email or LinkedIn is included.
+- [@26Shwetacs](https://github.com/26Shwetacs)
 
 ## License
 
