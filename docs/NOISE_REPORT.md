@@ -9,12 +9,12 @@ False-positive counts for each detection rule run over the labeled benign corpus
 | data/generated (event_ground_truth.json, benign) | 657 |
 | data/p5_2_dev/ground_truth.json (benign_scenarios) | 25 |
 | evaluate_independent.py (54-event set, benign) | 24 |
-| tests/fixtures/rules (benign_near_miss + edge) | 68 |
-| **Total** | **774** |
+| tests/fixtures/rules (benign_near_miss + edge) | 77 |
+| **Total** | **783** |
 
 | Rule | Benign Events Flagged | Alerts | Ceiling | Status |
 |------|-----------------------|--------|---------|--------|
-| sentinelforge.detection.c2_beacon | 32 | 5 | 32 | OK |
+| sentinelforge.detection.c2_beacon | 0 | 0 | 0 | OK |
 | sentinelforge.detection.disable_defender | 0 | 0 | 0 | OK |
 | sentinelforge.detection.event_log_clearing | 1 | 1 | 1 | OK |
 | sentinelforge.detection.failed_login_burst | 9 | 1 | 9 | OK |

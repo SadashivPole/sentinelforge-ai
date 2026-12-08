@@ -169,7 +169,7 @@ for i in range(3):
             host="host-1",
             user="admin",
             event_type="auth.login.failure",
-            source_address="10.0.1.50",
+            source_address=f"10.0.1.{50 + i}",  # different source per scenario
             outcome="failure",
         )
         for j in range(4)

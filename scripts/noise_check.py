@@ -152,6 +152,9 @@ def _load_fixture_benign() -> list[NormalizedEvent]:
                 sc = json.loads(line)
                 if sc.get("kind") not in ("benign_near_miss", "edge"):
                     continue  # skip tp scenarios
+                # Only include scenarios that are expected NOT to alert
+                if sc.get("expected_alert", False):
+                    continue  # skip edge scenarios that expect an alert
                 for ev_raw in sc.get("events", []):
                     events.append(normalize(ev_raw, source="jsonl"))
     return events
@@ -221,15 +224,18 @@ def _sanity_gate_independent_eval() -> tuple[bool, str]:
         for ev in r.evidence:
             flagged_ids.add(ev.event_id)
     count = len(flagged_ids)
-    if count != 18:
+    # Sanity gate: c2_beacon must flag FEWER than 18 benign events on the
+    # 54-event independent set after the FP fix (baseline was 18).
+    if count >= 18:
         return (
             False,
             f"c2_beacon flags {count} benign events on the 54-event independent "
-            f"set, expected 18",
+            f"set, expected < 18 after FP fix",
         )
     return (
         True,
-        f"c2_beacon flags {count} benign events on the 54-event independent set",
+        f"c2_beacon flags {count} benign events on the 54-event independent set "
+        f"(baseline was 18)",
     )
 
 
