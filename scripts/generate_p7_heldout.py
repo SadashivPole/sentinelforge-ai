@@ -195,7 +195,7 @@ S3_HOST = "SRV-90"
 S3_USER = "heldout-cal"
 t0 = 5000
 # Discovery burst (Rule A)
-S3_CMDS = ["whoami", "net user", "systeminfo"]
+S3_CMDS = ["whoami", "net user", "systeminfo", "netstat"]
 for i, cmd in enumerate(S3_CMDS):
     add_event(
         "process.create",

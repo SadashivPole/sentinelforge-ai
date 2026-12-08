@@ -20,6 +20,12 @@ from sentinelforge.datasets.evaluation import evaluate_detections
 from sentinelforge.detection.base import (
     RuleRegistry,
 )
+from sentinelforge.detection.automated_discovery_burst import (
+    CATALOG_ENTRY as AUTOMATED_DISCOVERY_BURST_CATALOG_ENTRY,
+)
+from sentinelforge.detection.automated_discovery_burst import (
+    AutomatedDiscoveryBurstRule,
+)
 from sentinelforge.detection.beacon import (
     CATALOG_ENTRY as BEACON_CATALOG_ENTRY,
 )
@@ -93,6 +99,7 @@ EXIT_ERROR = 1
 def _build_registry() -> RuleRegistry:
     """Build and register all detection rules and their catalog entries."""
     registry = RuleRegistry()
+    registry.register(AutomatedDiscoveryBurstRule())
     registry.register(FailedLoginBurstRule())
     registry.register(PasswordSprayRule())
     registry.register(SuspiciousPowerShellRule())
@@ -104,6 +111,7 @@ def _build_registry() -> RuleRegistry:
     registry.register(EventLogClearingRule())
     registry.register(DisableDefenderRule())
     registry.register(LolbinProxyExecutionRule())
+    registry.register_catalog_entry(AUTOMATED_DISCOVERY_BURST_CATALOG_ENTRY)
     registry.register_catalog_entry(FAILED_LOGIN_BURST_CATALOG_ENTRY)
     registry.register_catalog_entry(PASSWORD_SPRAY_CATALOG_ENTRY)
     registry.register_catalog_entry(SUSPICIOUS_POWERSHELL_CATALOG_ENTRY)

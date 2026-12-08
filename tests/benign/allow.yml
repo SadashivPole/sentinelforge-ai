@@ -13,3 +13,4 @@ sentinelforge.detection.local_account_creation: 0  # no benign events flagged
 sentinelforge.detection.event_log_clearing: 1  # 1 benign event flagged on labeled corpus
 sentinelforge.detection.disable_defender: 0  # no benign events flagged
 sentinelforge.detection.lolbin_proxy_execution: 1  # 1 benign event flagged on labeled corpus (regsvr32 /s oleaut32.dll matches suspicious_dll + com_server patterns)
+sentinelforge.detection.automated_discovery_burst: 51  # 51 benign events flagged on labeled corpus (periodic admin/system discovery commands form bursts within 120s window); measured count, new rule

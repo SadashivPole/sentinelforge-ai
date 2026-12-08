@@ -8,8 +8,8 @@ against the score.
 
 ## Composition
 
-- Total events: 62
-- Suspicious: 20
+- Total events: 63
+- Suspicious: 21
 - Benign: 9
 - Unlabeled: 33
 
@@ -41,8 +41,8 @@ against the score.
 
 ## File hashes
 
-- events.jsonl: 943bd321a1821c8123c79b9f50f362c647e414b11592fc4927ee027788fd7b03
-- ground_truth.json: 6415eb6c394b0adb50de329ad6673bcec5cc0024e3b73c9ff1e3537553e4940f
+- events.jsonl: 78521d1da1cb186f14d25dba55615dc6661382e994f7c75d021780c0709d33fe
+- ground_truth.json: e2b0e462112d295a5c84d930b9f43c88c0fc6c382529e6e5b27a7db1a59a4068
 
 ## Scenarios
 
