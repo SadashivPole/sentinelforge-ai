@@ -121,9 +121,9 @@ Parent roll-up techniques (T1110, T1059, T1204) are not included as independent 
 
 Detection quality is measured against labeled synthetic ground truth, keeping alert-level precision separate from event-level recall. Numbers below are real, measured outputs from the current branch head — no invented values.
 
-### Held-out set (104 events) — unseen by rule development
+### Held-out set (104 events) — validation set
 
-The held-out set (seed 999, 104 events: 40 suspicious, 24 benign, 40 unlabeled) uses different hosts, users, timing, and random seed from every other dataset. At least 30% of cases are patterns not seen in the extended set. Held-out numbers are the unbiased accuracy measure because the rule fixes were not written against this data.
+The held-out set (seed 999, 104 events: 40 suspicious, 24 benign, 40 unlabeled) uses different hosts, users, timing, and random seed from every other dataset. At least 30% of cases are patterns not seen in the extended set. It was generated before the rule changes in this PR (commit 89e32a0) and was examined while the C2 filter was designed, so treat it as a validation set, not a fully blind test.
 
 | Metric | Value |
 |--------|-------|
@@ -170,11 +170,11 @@ The 54-event independent evaluation dataset (30 suspicious, 24 benign) focuses o
 | Suspicious ground truth | 30 | 30 |
 | Benign ground truth | 24 | 24 |
 | True positives | 30 | 30 |
-| False positives | 18 | 12 |
+| False positives | 18 | 18 |
 | False negatives | 0 | 0 |
-| Precision | 0.6250 | 0.7143 |
+| Precision | 0.6250 | 0.6250 |
 | Recall | 1.0000 | 1.0000 |
-| F1 score | 0.7692 | 0.8333 |
+| F1 score | 0.7692 | 0.7692 |
 
 Reproduce with: `python evaluate_independent.py` from the repository root.
 

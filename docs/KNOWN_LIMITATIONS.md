@@ -57,7 +57,7 @@ because no matching scenarios exist in the held-out data.
 The extended evaluation (50 events) now scores P=1.0, R=1.0, F1=1.0. However,
 this is the set the rule fixes were written against, so these numbers confirm
 the fixes resolve known errors rather than representing an independent accuracy
-gain. Independent evaluation (P=0.7143, R=1.0000, F1=0.8333) and held-out
+gain. Independent evaluation (P=0.6250, R=1.0000, F1=0.7692) and held-out
 evaluation (P=0.7333, R=0.8250, F1=0.7765) are the unbiased measures.
 
 ## Fixture policy xfail

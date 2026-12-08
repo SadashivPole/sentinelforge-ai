@@ -9,8 +9,8 @@ False-positive counts for each detection rule run over the labeled benign corpus
 | data/generated (event_ground_truth.json, benign) | 657 |
 | data/p5_2_dev/ground_truth.json (benign_scenarios) | 25 |
 | evaluate_independent.py (54-event set, benign) | 24 |
-| tests/fixtures/rules (benign_near_miss + edge) | 77 |
-| **Total** | **783** |
+| tests/fixtures/rules (benign_near_miss + edge) | 78 |
+| **Total** | **784** |
 
 | Rule | Benign Events Flagged | Alerts | Ceiling | Status |
 |------|-----------------------|--------|---------|--------|

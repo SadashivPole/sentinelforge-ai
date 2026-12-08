@@ -799,6 +799,7 @@ wevt_benign = [
     "wevtutil el",
     "wevtutil qe Security /c:10 /f:text",
     "wevtutil gl Security",
+    "wevtutil cl",  # clear without log name — malformed, not log clearing
 ]
 for i, cmd in enumerate(wevt_benign):
     scenarios.append(
