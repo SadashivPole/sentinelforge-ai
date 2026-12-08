@@ -2,10 +2,9 @@
 
 Baseline: ``suspicious_powershell`` detected 8/11 suspicious PowerShell events,
 but ``failed_login_burst`` detected only 69/211 suspicious failed-login-burst
-events (recall 0.3270, 142 missed). This script diagnoses WHY each expected
-failed_login_burst event was missed, mirroring ``FailedLoginBurstRule``'
-s grouping/window logic exactly so the reason is deterministic and evidence
-backed.
+events (recall 0.3270, 142 missed) on the original ``_find_burst`` implementation.
+After the fix to find ALL non-overlapping bursts per group, recall improves to
+208/211 (0.9858, 3 missed).
 
 Nothing under ``data/generated/`` is modified. All artifacts are written under
 ``data/p5_1_dev/``.
@@ -47,6 +46,7 @@ WINDOW_SECONDS = 300  # failed_login_window_seconds default (frozen, never chang
 # Committed artifact path (compact summary, no raw payloads).
 SUMMARY_PATH = DEV_DIR / "failed_login_miss_diagnosis.json"
 # Full per-event diagnostic output — regenerable, not committed as audit evidence.
+DETAIL_DIR = DEV_DIR / "detail"
 DETAIL_PATH = DETAIL_DIR / "failed_login_miss_diagnosis_detail.json"
 
 
@@ -91,8 +91,9 @@ def max_window_count(sorted_ts: list[datetime], window_seconds: int) -> int:
     return best
 
 
-def main() -> int:
-    DEV_DIR.mkdir(parents=True, exist_ok=True)
+def main(output_dir: Path | None = None) -> int:
+    out_dir = output_dir or DEV_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     events = load_events()
     print(f"Loaded {len(events)} normalized events from {DATA_DIR}")
@@ -250,6 +251,12 @@ def main() -> int:
             }
         )
 
+    # Output paths: use output_dir when provided (e.g. pytest tmp_path),
+    # otherwise fall back to the committed DEV_DIR location.
+    summary_path = out_dir / "failed_login_miss_diagnosis.json"
+    detail_dir = out_dir / "detail"
+    detail_path = detail_dir / "failed_login_miss_diagnosis_detail.json"
+
     # Summary counts.
     reason_counts: dict[str, int] = defaultdict(int)
     for d in diagnostics:
@@ -270,13 +277,13 @@ def main() -> int:
         "miss_reason_counts": dict(reason_counts),
         "missed_event_ids": sorted(missed_ids),
         "source_script": "data/p5_1_dev/failed_login_miss_diagnosis.py",
-        "detail_output": str(DETAIL_PATH),
+        "detail_output": str(detail_path),
         "dataset_provenance": "data/generated/event_ground_truth.json (read-only holdout)",
     }
-    SUMMARY_PATH.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
     # ---- Full per-event detail (regenerable; committed separately from summary) ----
-    DETAIL_DIR.mkdir(parents=True, exist_ok=True)
+    detail_dir.mkdir(parents=True, exist_ok=True)
     detail: dict[str, object] = {
         "rule_id": summary["rule_id"],
         "threshold": THRESHOLD,
@@ -288,7 +295,7 @@ def main() -> int:
         "miss_reason_counts": dict(reason_counts),
         "diagnostics": diagnostics,
     }
-    DETAIL_PATH.write_text(json.dumps(detail, indent=2), encoding="utf-8")
+    detail_path.write_text(json.dumps(detail, indent=2), encoding="utf-8")
 
     print("\n=== Miss reason breakdown ===")
     for reason, count in sorted(reason_counts.items(), key=lambda x: -x[1]):

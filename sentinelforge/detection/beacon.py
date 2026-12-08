@@ -360,17 +360,25 @@ class C2BeaconRule(DetectionRule):
             #   1. Non-standard port for the protocol
             #   2. Suspicious process name (powershell, certutil, etc.)
             #   3. High connection frequency relative to observation span
-            #   4. Raw IP destination (not link-local, not DNS-resolved name)
             # Require at least one of these to avoid flagging legitimate
             # periodic traffic that happens to be regular.
+            # Detection does NOT require raw-IP destination: C2 beacons can
+            # use domain names too (fast-flux, domain fronting, etc.). Raw-IP
+            # is only a stronger signal used for T1071 attribution below.
             net_sample = group[0][2]
             proto = (net_sample.protocol or "").strip().lower()
             dest_port_val = net_sample.remote_port
             proc_norm = _normalize_process_name(process_name)
 
             non_standard_port = False
-            if dest_port_val is not None and proto in _STANDARD_PORTS:
-                non_standard_port = dest_port_val not in _STANDARD_PORTS[proto]
+            if dest_port_val is not None:
+                if proto in _STANDARD_PORTS:
+                    non_standard_port = dest_port_val not in _STANDARD_PORTS[proto]
+                elif dest_port_val >= 1024:
+                    # Unknown/unregistered protocol on a non-well-known port
+                    # (>= 1024) is treated as non-standard — it could be C2
+                    # using an unusual protocol/port combination.
+                    non_standard_port = True
 
             suspicious_proc = (
                 proc_norm is not None and proc_norm in _SUSPICIOUS_PROCESSES
@@ -389,27 +397,10 @@ class C2BeaconRule(DetectionRule):
                 if observation_span_hours > 0
                 else float(total_connections)
             )
-            high_connection_frequency = conn_per_hour > 3.0
-
-            # Not a link-local address (169.254.x.x) — those are local
-            # metadata services, not external C2 destinations.
-            dest = dest_ip or ""
-            not_link_local = not dest.startswith("169.254.")
-
-            # Raw IP destination (not a DNS-resolved hostname). C2 beacons
-            # typically connect to raw IPs to avoid DNS-based detection.
-            raw_ip_dest = _is_ip_address(dest)
+            high_connection_frequency = conn_per_hour > 1.0
 
             has_c2_context = (
-                # Suspicious process or high connection frequency indicates
-                # active C2 beaconing rather than benign periodic traffic.
-                (suspicious_proc or high_connection_frequency)
-                # And the destination must be a raw, non-link-local IP —
-                # C2 beacons typically connect to raw IPs, while benign
-                # periodic traffic often uses DNS-resolved hostnames or
-                # link-local metadata services.
-                and raw_ip_dest
-                and not_link_local
+                suspicious_proc or non_standard_port or high_connection_frequency
             )
 
             if not has_c2_context:

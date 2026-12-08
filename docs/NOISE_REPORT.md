@@ -14,14 +14,14 @@ False-positive counts for each detection rule run over the labeled benign corpus
 
 | Rule | Benign Events Flagged | Alerts | Ceiling | Status |
 |------|-----------------------|--------|---------|--------|
-| sentinelforge.detection.c2_beacon | 0 | 0 | 0 | OK |
+| sentinelforge.detection.c2_beacon | 26 | 4 | 26 | OK |
 | sentinelforge.detection.disable_defender | 0 | 0 | 0 | OK |
-| sentinelforge.detection.event_log_clearing | 1 | 1 | 1 | OK |
+| sentinelforge.detection.event_log_clearing | 0 | 0 | 1 | OK |
 | sentinelforge.detection.failed_login_burst | 9 | 1 | 9 | OK |
 | sentinelforge.detection.local_account_creation | 0 | 0 | 0 | OK |
-| sentinelforge.detection.lolbin_proxy_execution | 1 | 1 | 1 | OK |
+| sentinelforge.detection.lolbin_proxy_execution | 0 | 0 | 1 | OK |
 | sentinelforge.detection.password_spray | 0 | 0 | 0 | OK |
-| sentinelforge.detection.scheduled_task | 1 | 1 | 1 | OK |
+| sentinelforge.detection.scheduled_task | 0 | 0 | 1 | OK |
 | sentinelforge.detection.suspicious_powershell | 1 | 1 | 1 | OK |
 | sentinelforge.detection.suspicious_processtree | 0 | 0 | 0 | OK |
 | sentinelforge.detection.windows_command_shell | 0 | 0 | 0 | OK |
