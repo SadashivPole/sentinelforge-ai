@@ -828,3 +828,293 @@ def test_end_to_end_single_tactic_storm_no_incident() -> None:
     incidents = engine.correlate(alerts)
     # All one tactic (TA0007) -> no incident regardless of volume
     assert incidents == []
+
+
+# ---------------------------------------------------------------------------
+# Additional correlation validation scenarios
+# ---------------------------------------------------------------------------
+
+
+def test_three_tactics_at_window_edge_in_window() -> None:
+    """First and last alert exactly at window edge (900s) -> correlates."""
+    alerts = [
+        _make_alert(
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
+        ),
+        _make_alert(
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            450,
+            ["evt-2"],
+        ),
+        _make_alert(
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            900,
+            ["evt-3"],
+        ),
+    ]
+    engine = _engine()
+    incidents = engine.correlate(alerts)
+    assert len(incidents) == 1, (
+        f"Expected 1 incident at window edge, got {len(incidents)}"
+    )
+
+
+def test_three_tactics_just_outside_window() -> None:
+    """First and last alert 901s apart (just outside 900s window) -> no incident."""
+    alerts = [
+        _make_alert(
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
+        ),
+        _make_alert(
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            450,
+            ["evt-2"],
+        ),
+        _make_alert(
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            901,
+            ["evt-3"],
+        ),
+    ]
+    engine = _engine()
+    incidents = engine.correlate(alerts)
+    assert incidents == [], f"Expected 0 incidents outside window, got {len(incidents)}"
+
+
+def test_tactic_repeated_many_times_plus_two_others() -> None:
+    """One tactic repeated many times + 2 other tactics -> one incident (3 distinct)."""
+    alerts = []
+    for i in range(10):
+        alerts.append(
+            _make_alert(
+                f"det-d{i}",
+                "rule-discovery",
+                "Discovery Rule",
+                "TA0007",
+                "Discovery",
+                "T1087",
+                "WKSTN-1",
+                "user-a",
+                i * 30,
+                [f"evt-d{i}"],
+            )
+        )
+    alerts.append(
+        _make_alert(
+            "det-cred",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            100,
+            ["evt-cred"],
+        )
+    )
+    alerts.append(
+        _make_alert(
+            "det-defimp",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            200,
+            ["evt-defimp"],
+        )
+    )
+    engine = _engine()
+    incidents = engine.correlate(alerts)
+    assert len(incidents) == 1, f"Expected 1 incident, got {len(incidents)}"
+    assert len(incidents[0].related_alert_ids) == 12
+
+
+def test_same_tactics_different_hosts() -> None:
+    """3 tactics on 2 different hosts -> no incident (split across hosts)."""
+    alerts = [
+        _make_alert(
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
+        ),
+        _make_alert(
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-2",
+            "user-b",
+            60,
+            ["evt-2"],
+        ),
+        _make_alert(
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-2",
+            "user-b",
+            120,
+            ["evt-3"],
+        ),
+    ]
+    engine = _engine()
+    incidents = engine.correlate(alerts)
+    assert incidents == [], f"Expected 0 incidents (split hosts), got {len(incidents)}"
+
+
+def test_alerts_out_of_order_still_correlate() -> None:
+    """Alerts arriving out of timestamp order -> still one incident."""
+    alerts = [
+        _make_alert(
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            600,
+            ["evt-3"],
+        ),
+        _make_alert(
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
+        ),
+        _make_alert(
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            300,
+            ["evt-2"],
+        ),
+    ]
+    engine = _engine()
+    incidents = engine.correlate(alerts)
+    assert len(incidents) == 1, (
+        f"Expected 1 incident (out of order), got {len(incidents)}"
+    )
+
+
+def test_idempotent_re_run() -> None:
+    """Same alerts evaluated twice -> same incidents (deterministic/idempotent)."""
+    alerts = [
+        _make_alert(
+            "det-1",
+            "rule-discovery",
+            "Discovery Rule",
+            "TA0007",
+            "Discovery",
+            "T1087",
+            "WKSTN-1",
+            "user-a",
+            0,
+            ["evt-1"],
+        ),
+        _make_alert(
+            "det-2",
+            "rule-cred",
+            "Credential Access Rule",
+            "TA0006",
+            "Credential Access",
+            "T1110.001",
+            "WKSTN-1",
+            "user-a",
+            60,
+            ["evt-2"],
+        ),
+        _make_alert(
+            "det-3",
+            "rule-defimp",
+            "Defense Impairment Rule",
+            "TA0112",
+            "Defense Impairment",
+            "T1685",
+            "WKSTN-1",
+            "user-a",
+            120,
+            ["evt-3"],
+        ),
+    ]
+    engine = _engine()
+    incidents1 = engine.correlate(alerts)
+    incidents2 = engine.correlate(alerts)
+    assert incidents1 == incidents2, (
+        "Re-running correlation should produce identical results"
+    )
+    assert len(incidents1) == 1

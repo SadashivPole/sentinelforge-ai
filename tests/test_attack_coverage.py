@@ -85,14 +85,14 @@ def test_parent_technique_entries() -> None:
 def test_direct_mapping_count_is_six() -> None:
     reporter = _load_reporter()
     metrics = reporter.compute_metrics()
-    assert metrics.direct_mapping_count == 11
+    assert metrics.direct_mapping_count == 12
 
 
 def test_parent_rollups_not_counted_as_implemented() -> None:
     reporter = _load_reporter()
     mapping_table = reporter.get_direct_mapping_table()
     rule_ids = {m["detection_rule"] for m in mapping_table}
-    assert len(rule_ids) == 11
+    assert len(rule_ids) == 12
     # No parent technique (T1110, T1059, T1204) appears as a direct mapping
     for m in mapping_table:
         assert m["attack_id"] not in ("T1110", "T1059", "T1204")
@@ -120,6 +120,7 @@ def test_implemented_entries_have_valid_rules() -> None:
         "sentinelforge.detection.event_log_clearing",
         "sentinelforge.detection.disable_defender",
         "sentinelforge.detection.lolbin_proxy_execution",
+        "sentinelforge.detection.automated_discovery_burst",
     }
     for m in mapping_table:
         assert m["detection_rule"] in valid_rules

@@ -28,8 +28,8 @@ Catalogue membership is not detection coverage. Of 75 curated entries, only 11 h
 | Telemetry available, no detection | 18 |
 | Planned, requires telemetry | 0 |
 | Unsupported by current telemetry | 46 |
-| Direct detection mappings | 11 |
-| Unique detection rules | 11 |
+| Direct detection mappings | 12 |
+| Unique detection rules | 12 |
 | Coverage percentage (of catalogue) | 15.789473684210526% |
 
 The coverage percentage (15.789473684210526%) is the proportion of the curated catalogue (69 entries) with direct implemented mappings (11). It is not overall ATT&CK Enterprise coverage.
@@ -83,6 +83,7 @@ All eleven direct rule-to-technique associations are validated against the catal
 
 | Detection Rule | ATT&CK ID | Technique | Tactic | Confidence | Status |
 |---|---|---|---|---|---|
+| sentinelforge.detection.automated_discovery_burst | T1087 | Account Discovery | Discovery (TA0007) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.c2_beacon | T1071 | Application Layer Protocol | Command and Control (TA0011) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.disable_defender | T1685 | Disable or Modify Tools | Defense Impairment (TA0112) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.event_log_clearing | T1685.005 | Clear Windows Event Logs | Defense Impairment (TA0112) | medium | IMPLEMENTED_AND_TESTED |

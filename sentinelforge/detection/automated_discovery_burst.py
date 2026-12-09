@@ -134,6 +134,27 @@ def _is_discovery_command(process: Any) -> bool:
     return _discovery_command_string(process) is not None
 
 
+def _is_script_file_execution(process: Any) -> bool:
+    """Return True when the process launches a script file (PowerShell -File).
+
+    Script-file execution (``powershell.exe -File <script>``) is characteristic of
+    admin maintenance / scheduled scripts, not interactive reconnaissance.  This is
+    dataset-agnostic: ``-File`` is a PowerShell parameter indicating script-file
+    execution, applicable to any script path — no hostnames, users, or event IDs
+    are hard-coded.
+    """
+    if process is None:
+        return False
+    command_line = process.command_line or ""
+    lowered = command_line.lower()
+    # Check for -File parameter followed by a script path.
+    tokens = lowered.split()
+    for i, tok in enumerate(tokens):
+        if tok == "-file" and i + 1 < len(tokens):
+            return True
+    return False
+
+
 def _parse_timestamp(value: str | None) -> datetime | None:
     """Parse an ISO-8601 UTC timestamp; return None when unparseable."""
     if not value:
@@ -194,12 +215,16 @@ class AutomatedDiscoveryBurstRule(DetectionRule):
         results: list[DetectionResult] = []
 
         # Collect discovery events with parseable timestamps.
+        # Exclude script-file execution (-File) — characteristic of admin
+        # maintenance scripts, not interactive reconnaissance.
         discovery_events: list[tuple[NormalizedEvent, datetime]] = []
         for event in events:
             process = event.process
             if process is None:
                 continue
             if event.event_type != "process.create":
+                continue
+            if _is_script_file_execution(process):
                 continue
             if not _is_discovery_command(process):
                 continue

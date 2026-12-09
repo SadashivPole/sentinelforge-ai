@@ -40,7 +40,7 @@ def test_primary_layer_has_exactly_five_techniques() -> None:
     catalogue = _load_catalogue()
     reporter = _load_reporter()
     layer = generate_primary_layer(catalogue, reporter, "/tmp/primary_test.json")
-    assert len(layer["techniques"]) == 11
+    assert len(layer["techniques"]) == 12
 
 
 def test_primary_layer_no_parent_rollups() -> None:
@@ -77,6 +77,7 @@ def test_primary_layer_correct_technique_ids() -> None:
         "T1685.005",
         "T1685",
         "T1218",
+        "T1087",
     }
     actual = {t["techniqueID"] for t in layer["techniques"]}
     assert actual == expected
@@ -373,4 +374,21 @@ def test_implemented_ids_not_revoked_or_deprecated() -> None:
             )
             assert not entry.x_mitre_deprecated, (
                 f"{tid} is deprecated in catalogue but implemented in {layer_path}"
+            )
+
+
+def test_every_rule_technique_in_primary_layer() -> None:
+    """Every detection rule's mapped ATT&CK technique appears in the primary Navigator layer."""
+    catalogue = _load_catalogue()
+    reporter = _load_reporter()
+    layer = generate_primary_layer(catalogue, reporter, "/tmp/primary_test.json")
+    layer_technique_ids = {t["techniqueID"] for t in layer["techniques"]}
+
+    # Every implemented_and_tested catalogue entry's techniques must be in the layer.
+    for entry in catalogue.implemented_and_tested():
+        for rule_id in entry.associated_detection_rule_ids:
+            # The technique must be in the primary layer.
+            assert entry.technique_id in layer_technique_ids, (
+                f"Rule {rule_id} maps to {entry.technique_id} but it is missing "
+                f"from the primary Navigator layer"
             )
