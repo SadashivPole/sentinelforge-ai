@@ -100,3 +100,9 @@ separate them, but is not available in normalized event fields.
 severity) for analyst review, not auto-escalated. Analysts should check whether
 the parent process is a scheduled maintenance script before escalating.
 
+**p7 validation caveat:** The `-File` exclusion was designed after examining the
+five p7 false positives, so p7 is a validation set for this rule, not a blind
+test. The exclusion also means discovery commands run from a script file are not
+detected, so an attacker who runs reconnaissance through a script file evades
+this rule. Treat the p7 1.0 score accordingly.
+
