@@ -1,18 +1,18 @@
 {
   "attack_version": "v20.1",
   "catalogue_summary": {
-    "coverage_percentage": 14.4737,
-    "direct_mapping_count": 11,
-    "implemented_and_tested": 11,
+    "coverage_percentage": 15.7895,
+    "direct_mapping_count": 12,
+    "implemented_and_tested": 12,
     "parent_rollups": 6,
     "parent_technique_entries": 54,
     "planned_requires_telemetry": 0,
     "subtechnique_entries": 22,
-    "telemetry_available_no_detection": 19,
+    "telemetry_available_no_detection": 18,
     "total_entries": 76,
     "unique_attack_ids": 76,
-    "unique_detection_rule_count": 11,
-    "unique_mapped_techniques": 11,
+    "unique_detection_rule_count": 12,
+    "unique_mapped_techniques": 12,
     "unsupported_by_current_telemetry": 46
   },
   "coverage_terminology": {
@@ -23,6 +23,30 @@
     "unsupported_techniques": "Techniques for which current telemetry is insufficient (47)."
   },
   "detection_mappings": [
+    {
+      "attack_id": "T1087",
+      "catalogue_status": "IMPLEMENTED_AND_TESTED",
+      "catalogue_version": "v20.1",
+      "detection_rule": "sentinelforge.detection.automated_discovery_burst",
+      "evidence_fields": [
+        "event_id",
+        "timestamp",
+        "host",
+        "user",
+        "authentication.username"
+      ],
+      "investigation_recommendations": [
+        "Review authentication patterns for unusual username enumeration",
+        "Check for account listing commands",
+        "Correlate with process execution events"
+      ],
+      "mapping_confidence": "medium",
+      "mapping_rationale": "Automated discovery burst rule detects account enumeration via process command lines (whoami, net user, systeminfo, netstat) within a short window, consistent with Account Discovery (T1087) under Discovery (TA0007) in ATT&CK Enterprise v20.1.",
+      "subtechnique_id": "T1087",
+      "tactic": "Discovery",
+      "tactic_id": "TA0007",
+      "technique_name": "Account Discovery"
+    },
     {
       "attack_id": "T1071",
       "catalogue_status": "IMPLEMENTED_AND_TESTED",
@@ -303,14 +327,14 @@
       "TA0003",
       "TA0005",
       "TA0006",
+      "TA0007",
       "TA0011",
       "TA0112"
     ],
-    "direct_mapping_count": 11,
+    "direct_mapping_count": 12,
     "uncovered_tactics": [
       "TA0001",
       "TA0004",
-      "TA0007",
       "TA0008",
       "TA0009",
       "TA0010",
@@ -318,7 +342,7 @@
       "TA0042",
       "TA0043"
     ],
-    "unique_detection_rule_count": 11
+    "unique_detection_rule_count": 12
   },
   "domain": "enterprise",
   "generated_at": "2026-11-20T00:00:00Z",
@@ -500,12 +524,14 @@
     },
     {
       "catalogue_entries": 4,
-      "detection_rules": [],
-      "implemented_direct_mappings": 0,
+      "detection_rules": [
+        "sentinelforge.detection.automated_discovery_burst"
+      ],
+      "implemented_direct_mappings": 1,
       "planned_requires_telemetry": 0,
       "tactic_id": "TA0007",
       "tactic_name": "Discovery",
-      "telemetry_available_no_detection": 3,
+      "telemetry_available_no_detection": 2,
       "telemetry_gaps": [
         "file.enumerate",
         "process.command_line"

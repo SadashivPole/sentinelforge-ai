@@ -210,3 +210,13 @@ Before submitting a PR:
 - [ ] Full pytest suite passes
 - [ ] `ruff check`, `ruff format --check`, `mypy`, `bandit` all clean
 - [ ] Both evaluations unchanged (baseline and extended)
+
+## Rules and correlation
+
+When adding a new detection rule, consider whether its alerts should participate in correlation:
+
+- The correlation layer (`sentinelforge/correlation/engine.py`) groups alerts into incidents when at least 3 distinct ATT&CK **tactics** fire on the same host within the configured window (default 15 minutes).
+- For a rule's alerts to correlate, the rule's metadata must include the ATT&CK tactic ID (`mitre_attack_tactic_id`) in its `metadata` dict. The correlation engine reads this from each alert's metadata.
+- The tactic must exist in the ATT&CK Enterprise v20.1 catalogue and not be revoked. Check `sentinelforge/attack/catalogue.json` before choosing a tactic ID.
+- Evidence IDs from the rule's alerts become part of the incident's `related_event_ids` and `related_alert_ids`, and remain resolvable in the database.
+- If a rule detects a single tactic only (most rules), it does not correlate by itself — it needs alerts from 2+ other tactics on the same host to form an incident.

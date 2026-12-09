@@ -795,6 +795,9 @@ class TestToolListAnnotations:
             "sentinelforge_search_events",
             "sentinelforge_build_investigation_brief",
             "sentinelforge_list_risk_assessments",
+            "sentinelforge_list_incidents",
+            "sentinelforge_get_incident",
+            "sentinelforge_tactic_coverage",
         }
         actual_names = {t.name for t in tools}
         assert actual_names == expected_names

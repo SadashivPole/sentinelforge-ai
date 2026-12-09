@@ -24,15 +24,15 @@ Catalogue membership is not detection coverage. Of 75 curated entries, only 11 h
 | Parent technique entries | 54 |
 | Sub-technique entries | 22 |
 | Unique ATT&CK IDs | 76 |
-| Implemented and tested | 11 |
-| Telemetry available, no detection | 19 |
+| Implemented and tested | 12 |
+| Telemetry available, no detection | 18 |
 | Planned, requires telemetry | 0 |
 | Unsupported by current telemetry | 46 |
-| Direct detection mappings | 11 |
-| Unique detection rules | 11 |
-| Coverage percentage (of catalogue) | 14.473684210526317% |
+| Direct detection mappings | 12 |
+| Unique detection rules | 12 |
+| Coverage percentage (of catalogue) | 15.789473684210526% |
 
-The coverage percentage (14.473684210526317%) is the proportion of the curated catalogue (69 entries) with direct implemented mappings (11). It is not overall ATT&CK Enterprise coverage.
+The coverage percentage (15.789473684210526%) is the proportion of the curated catalogue (69 entries) with direct implemented mappings (11). It is not overall ATT&CK Enterprise coverage.
 
 ## 5.3 Tactic Coverage (All 15 Enterprise Tactics)
 
@@ -49,7 +49,7 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 | TA0005 | Stealth | 4 | 1 | 1 | 2 | sentinelforge.detection.lolbin_proxy_execution |
 | TA0112 | Defense Impairment | 6 | 2 | 2 | 2 | sentinelforge.detection.disable_defender, sentinelforge.detection.event_log_clearing |
 | TA0006 | Credential Access | 10 | 2 | 2 | 6 | sentinelforge.detection.failed_login_burst, sentinelforge.detection.password_spray |
-| TA0007 | Discovery | 4 | 0 | 3 | 1 | — |
+| TA0007 | Discovery | 4 | 1 | 2 | 1 | sentinelforge.detection.automated_discovery_burst |
 | TA0008 | Lateral Movement | 7 | 0 | 4 | 3 | — |
 | TA0009 | Collection | 4 | 0 | 1 | 3 | — |
 | TA0011 | Command and Control | 5 | 1 | 1 | 3 | sentinelforge.detection.c2_beacon |
@@ -63,6 +63,7 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 - **Stealth** (TA0005): 1 mapping(s) via sentinelforge.detection.lolbin_proxy_execution
 - **Defense Impairment** (TA0112): 2 mapping(s) via sentinelforge.detection.disable_defender, sentinelforge.detection.event_log_clearing
 - **Credential Access** (TA0006): 2 mapping(s) via sentinelforge.detection.failed_login_burst, sentinelforge.detection.password_spray
+- **Discovery** (TA0007): 1 mapping(s) via sentinelforge.detection.automated_discovery_burst
 - **Command and Control** (TA0011): 1 mapping(s) via sentinelforge.detection.c2_beacon
 
 ### Tactics Without Implemented Detection Coverage
@@ -71,7 +72,6 @@ Tactic counts are non-exclusive: a technique may belong to multiple tactics. The
 - **Resource Development** (TA0042): 2 catalogue entries, 0 implemented mappings
 - **Initial Access** (TA0001): 4 catalogue entries, 0 implemented mappings
 - **Privilege Escalation** (TA0004): 1 catalogue entries, 0 implemented mappings
-- **Discovery** (TA0007): 4 catalogue entries, 0 implemented mappings
 - **Lateral Movement** (TA0008): 7 catalogue entries, 0 implemented mappings
 - **Collection** (TA0009): 4 catalogue entries, 0 implemented mappings
 - **Exfiltration** (TA0010): 3 catalogue entries, 0 implemented mappings
@@ -83,6 +83,7 @@ All eleven direct rule-to-technique associations are validated against the catal
 
 | Detection Rule | ATT&CK ID | Technique | Tactic | Confidence | Status |
 |---|---|---|---|---|---|
+| sentinelforge.detection.automated_discovery_burst | T1087 | Account Discovery | Discovery (TA0007) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.c2_beacon | T1071 | Application Layer Protocol | Command and Control (TA0011) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.disable_defender | T1685 | Disable or Modify Tools | Defense Impairment (TA0112) | medium | IMPLEMENTED_AND_TESTED |
 | sentinelforge.detection.event_log_clearing | T1685.005 | Clear Windows Event Logs | Defense Impairment (TA0112) | medium | IMPLEMENTED_AND_TESTED |
@@ -144,7 +145,6 @@ The following techniques have available telemetry but no detection rule implemen
 - **T1071.001** — Web Protocols (TA0011)
 - **T1078** — Valid Accounts (TA0004)
 - **T1082** — System Information Discovery (TA0007)
-- **T1087** — Account Discovery (TA0007)
 - **T1110** — Brute Force (TA0006)
 - **T1110.004** — Credential Stuffing (TA0006)
 - **T1136** — Create Account (TA0003)

@@ -125,7 +125,7 @@ These rules are non-negotiable and must be followed in every investigation:
    change security controls. No autonomous remediation.**
 
 7. **All MCP tools are read-only.** The `tools.include` allowlist contains
-   only the seven implemented read-only tools. No shell, filesystem write,
+   only the ten implemented read-only tools. No shell, filesystem write,
    or arbitrary SQL tools are available.
 
 8. **The MCP server is local stdio only.** No public HTTP endpoint, no
@@ -142,6 +142,9 @@ These rules are non-negotiable and must be followed in every investigation:
 | `sentinelforge_search_events` | Search events with bounded results and disclosed filters |
 | `sentinelforge_build_investigation_brief` | Build deterministic timeline for host/alert scope |
 | `sentinelforge_list_risk_assessments` | List risk assessments with pagination and filters |
+| `sentinelforge_list_incidents` | List correlated incidents with pagination and filters |
+| `sentinelforge_get_incident` | Fetch one correlated incident by exact incident ID |
+| `sentinelforge_tactic_coverage` | Show ATT&CK tactic coverage for a host |
 
 All tools have `readOnlyHint: true`, `destructiveHint: false`,
 `idempotentHint: true`, `openWorldHint: false`.

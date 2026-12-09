@@ -274,6 +274,61 @@ def _make_tools() -> list[Tool]:
                 "additionalProperties": False,
             },
         ),
+        _tool(
+            "sentinelforge_list_incidents",
+            "List correlated incidents",
+            "List correlated incidents with bounded pagination. Filter by host and/or severity. Returns incident IDs, titles, severity, hosts, alert/event counts, timestamps, and correlation rationale.",
+            {
+                "type": "object",
+                "properties": {
+                    "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 500,
+                        "default": 50,
+                    },
+                    "offset": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000,
+                        "default": 0,
+                    },
+                    "host": {"type": "string", "maxLength": 256},
+                    "severity": {"type": "string", "maxLength": 32},
+                },
+                "additionalProperties": False,
+            },
+        ),
+        _tool(
+            "sentinelforge_get_incident",
+            "Get correlated incident by ID",
+            "Fetch one correlated incident using its exact incident ID. Includes linked alert IDs, linked event IDs, hosts, users, source addresses, timestamps, and correlation rationale. Returns a clear not-found result when absent.",
+            {
+                "type": "object",
+                "properties": {
+                    "incident_id": {"type": "string", "maxLength": 128},
+                },
+                "required": ["incident_id"],
+                "additionalProperties": False,
+            },
+        ),
+        _tool(
+            "sentinelforge_tactic_coverage",
+            "Tactic coverage for a host",
+            "Show which ATT&CK tactics have fired on a host, with alert counts per tactic and earliest/latest timestamps. Returns empty coverage (not an error) when a host has no detections.",
+            {
+                "type": "object",
+                "properties": {
+                    "host": {
+                        "type": "string",
+                        "maxLength": 256,
+                        "description": "Host to show tactic coverage for",
+                    },
+                },
+                "required": ["host"],
+                "additionalProperties": False,
+            },
+        ),
     ]
 
 
@@ -412,6 +467,12 @@ class AnalystMCPServer:
                 return self._build_investigation_brief(args)
             elif name == "sentinelforge_list_risk_assessments":
                 return self._list_risk_assessments(args)
+            elif name == "sentinelforge_list_incidents":
+                return self._list_incidents(args)
+            elif name == "sentinelforge_get_incident":
+                return self._get_incident(args)
+            elif name == "sentinelforge_tactic_coverage":
+                return self._tactic_coverage(args)
             else:
                 return _error_result("not_found", f"Unknown tool: {name}")
         except ReadOnlyDatabaseError as exc:
@@ -1117,6 +1178,138 @@ class AnalystMCPServer:
                 "pagination": {"limit": pagination.limit, "offset": pagination.offset},
                 "returned": len(assessments),
                 "risk_assessments": assessments,
+            }
+        )
+
+    def _list_incidents(self, args: dict[str, Any]) -> CallToolResult:
+        try:
+            limit = int(args.get("limit", 50))
+            offset = int(args.get("offset", 0))
+            pagination = Pagination(limit=limit, offset=offset)
+        except (ValueError, TypeError) as exc:
+            return _error_result("bad_input", f"Invalid limit/offset: {exc}")
+
+        try:
+            with ReadOnlyDatabase(self.db_path) as db:
+                incidents = db.list_incidents(
+                    pagination=pagination,
+                    host=args.get("host"),
+                    severity=args.get("severity"),
+                )
+                # Attach linked alert/event IDs for each incident (read-only).
+                for inc in incidents:
+                    alert_cur = db.conn.execute(
+                        "SELECT detection_id FROM incident_alerts WHERE incident_id = ? "
+                        "ORDER BY detection_id",
+                        (inc["incident_id"],),
+                    )
+                    inc["related_alert_ids"] = [r[0] for r in alert_cur.fetchall()]
+                    event_cur = db.conn.execute(
+                        "SELECT event_id FROM incident_events WHERE incident_id = ? "
+                        "ORDER BY event_id",
+                        (inc["incident_id"],),
+                    )
+                    inc["related_event_ids"] = [r[0] for r in event_cur.fetchall()]
+        except ReadOnlyDatabaseError as exc:
+            return _error_result(exc.code, exc.message, exc.remediation)
+
+        return _ok_result(
+            {
+                "tool": "sentinelforge_list_incidents",
+                "filters_applied": {
+                    "host": args.get("host"),
+                    "severity": args.get("severity"),
+                },
+                "pagination": {"limit": pagination.limit, "offset": pagination.offset},
+                "returned": len(incidents),
+                "incidents": incidents,
+            }
+        )
+
+    def _get_incident(self, args: dict[str, Any]) -> CallToolResult:
+        incident_id = args.get("incident_id")
+        if not incident_id or not isinstance(incident_id, str):
+            return _error_result("bad_input", "incident_id is required")
+
+        try:
+            with ReadOnlyDatabase(self.db_path) as db:
+                incident = db.get_incident(incident_id)
+        except ReadOnlyDatabaseError as exc:
+            return _error_result(exc.code, exc.message, exc.remediation)
+
+        if incident is None:
+            return _error_result("not_found", f"Incident {incident_id} not found")
+
+        return _ok_result(
+            {
+                "tool": "sentinelforge_get_incident",
+                "incident": incident,
+            }
+        )
+
+    def _tactic_coverage(self, args: dict[str, Any]) -> CallToolResult:
+        host = args.get("host")
+        if not host or not isinstance(host, str):
+            return _error_result("bad_input", "host is required")
+
+        try:
+            with ReadOnlyDatabase(self.db_path) as db:
+                alerts = db.list_alerts(
+                    pagination=Pagination(limit=500, offset=0),
+                    host=host,
+                )
+        except ReadOnlyDatabaseError as exc:
+            return _error_result(exc.code, exc.message, exc.remediation)
+
+        # Aggregate tactic coverage from alert metadata.
+        coverage: dict[str, dict[str, Any]] = {}
+        timestamps: list[str] = []
+        for alert in alerts:
+            meta = alert.get("metadata", {})
+            if isinstance(meta, str):
+                import json as _json
+
+                try:
+                    meta = _json.loads(meta)
+                except Exception:
+                    meta = {}
+            tactic_id = (
+                meta.get("mitre_attack_tactic_id") if isinstance(meta, dict) else None
+            )
+            tactic_name = (
+                meta.get("mitre_attack_tactic") if isinstance(meta, dict) else None
+            )
+            if not tactic_id:
+                continue
+            if tactic_id not in coverage:
+                coverage[tactic_id] = {
+                    "tactic_id": tactic_id,
+                    "tactic_name": tactic_name,
+                    "alert_count": 0,
+                    "first_seen": None,
+                    "last_seen": None,
+                }
+            coverage[tactic_id]["alert_count"] += 1
+            ts = alert.get("triggered_at")
+            if ts:
+                timestamps.append(ts)
+                c = coverage[tactic_id]
+                if c["first_seen"] is None or ts < c["first_seen"]:
+                    c["first_seen"] = ts
+                if c["last_seen"] is None or ts > c["last_seen"]:
+                    c["last_seen"] = ts
+
+        coverage_list = sorted(coverage.values(), key=lambda c: c["tactic_id"])
+        return _ok_result(
+            {
+                "tool": "sentinelforge_tactic_coverage",
+                "host": host,
+                "tactic_count": len(coverage_list),
+                "tactics": coverage_list,
+                "time_range": {
+                    "first_seen": min(timestamps) if timestamps else None,
+                    "last_seen": max(timestamps) if timestamps else None,
+                },
             }
         )
 

@@ -2,7 +2,7 @@
 """Verify MCP stdio handshake and tool discovery for CI using a proper v2 client session.
 
 Starts the sentinelforge-mcp server once over stdio, performs an MCP v2
-initialize handshake, lists tools on the same session, verifies the seven
+initialize handshake, lists tools on the same session, verifies the ten
 approved SentinelForge tools and their annotations, then closes cleanly.
 """
 
@@ -48,6 +48,9 @@ async def main() -> int:
             "sentinelforge_search_events",
             "sentinelforge_build_investigation_brief",
             "sentinelforge_list_risk_assessments",
+            "sentinelforge_list_incidents",
+            "sentinelforge_get_incident",
+            "sentinelforge_tactic_coverage",
         ]
     )
     names = sorted(t.name for t in tools)
@@ -72,7 +75,7 @@ async def main() -> int:
             return 1
 
     print("OK: MCP handshake succeeded, server=sentinelforge-analyst v0.1.0")
-    print("OK: all 7 approved tools exposed with correct annotations")
+    print("OK: all 10 approved tools exposed with correct annotations")
 
     for t in tools:
         required = [n for n in (t.input_schema or {}).get("required", [])]

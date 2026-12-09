@@ -12,6 +12,7 @@ Enforces read-only access independently of the rest of the codebase:
 from __future__ import annotations
 
 import sqlite3
+import json
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any, Self
@@ -455,3 +456,88 @@ class ReadOnlyDatabase:
         cur = self.conn.execute(sql, params)
         rows = cur.fetchall()
         return [dict(r) for r in rows]
+
+    # --- incidents ---
+
+    def list_incidents(
+        self,
+        pagination: Pagination,
+        host: str | None = None,
+        severity: str | None = None,
+    ) -> list[dict[str, Any]]:
+        """List correlated incidents with optional host/severity filters."""
+        if host is not None:
+            _validate_string(host, "host", MAX_HOST_LEN)
+        if severity is not None:
+            _validate_string(severity, "severity", MAX_SEVERITY_LEN)
+
+        sql = (
+            "SELECT incident_id, title, correlation_rationale, severity, status, "
+            "hosts_json, users_json, source_addresses_json, destination_addresses_json, "
+            "first_seen, last_seen, evidence_complete, related_alert_count, "
+            "related_event_count, created_at, updated_at FROM incidents WHERE 1=1"
+        )
+        params: list[Any] = []
+        if severity is not None:
+            sql += " AND severity = ?"
+            params.append(severity)
+        sql += " ORDER BY julianday(first_seen) DESC, incident_id DESC LIMIT ? OFFSET ?"
+        params.extend([pagination.limit, pagination.offset])
+
+        cur = self.conn.execute(sql, params)
+        rows = cur.fetchall()
+        result: list[dict[str, Any]] = []
+        for row in rows:
+            d = dict(row)
+            for json_col in (
+                "hosts_json",
+                "users_json",
+                "source_addresses_json",
+                "destination_addresses_json",
+            ):
+                val = d.get(json_col)
+                d[json_col.replace("_json", "")] = json.loads(val) if val else []
+                del d[json_col]
+            # Simple host filter applied in Python (avoids JSON SQL functions).
+            if host is not None and host not in d.get("hosts", []):
+                continue
+            result.append(d)
+        return result
+
+    def get_incident(self, incident_id: str) -> dict[str, Any] | None:
+        """Get one incident by ID with linked alert and event IDs."""
+        _validate_string(incident_id, "incident_id", 128)
+        cur = self.conn.execute(
+            "SELECT * FROM incidents WHERE incident_id = ?", (incident_id,)
+        )
+        row = cur.fetchone()
+        if not row:
+            return None
+        d = dict(row)
+        for json_col in (
+            "hosts_json",
+            "users_json",
+            "source_addresses_json",
+            "destination_addresses_json",
+        ):
+            val = d.get(json_col)
+            d[json_col.replace("_json", "")] = json.loads(val) if val else []
+            del d[json_col]
+
+        # Linked alert IDs.
+        alert_cur = self.conn.execute(
+            "SELECT detection_id FROM incident_alerts WHERE incident_id = ? "
+            "ORDER BY detection_id",
+            (incident_id,),
+        )
+        d["related_alert_ids"] = [r[0] for r in alert_cur.fetchall()]
+
+        # Linked event IDs.
+        event_cur = self.conn.execute(
+            "SELECT event_id FROM incident_events WHERE incident_id = ? "
+            "ORDER BY event_id",
+            (incident_id,),
+        )
+        d["related_event_ids"] = [r[0] for r in event_cur.fetchall()]
+
+        return d

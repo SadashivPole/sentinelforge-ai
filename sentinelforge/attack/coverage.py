@@ -97,6 +97,13 @@ DIRECT_MAPPINGS: dict[str, dict[str, Any]] = {
         "tactic_id": "TA0005",
         "confidence": "medium",
     },
+    "sentinelforge.detection.automated_discovery_burst": {
+        "attack_id": "T1087",
+        "technique_name": "Account Discovery",
+        "tactic": "Discovery",
+        "tactic_id": "TA0007",
+        "confidence": "medium",
+    },
 }
 
 # Normalized telemetry inventory derived from sentinelforge/ingestion/normalizer.py

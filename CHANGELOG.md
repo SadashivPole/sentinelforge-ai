@@ -1,5 +1,22 @@
 # SentinelForge Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Automated discovery burst rule (T1087)** — detects rapid sequences of distinct discovery commands from one host/user/parent process, with configurable threshold and window. Includes fixtures, noise ceiling, and Sigma export documentation.
+- **Correlation layer** — post-detection engine groups alerts from ≥3 distinct ATT&CK tactics on the same host within a configurable window (default 15 minutes) into correlated incidents stored in SQLite. Surfaced through CLI, dashboard, and MCP.
+- **Read-only MCP tools** — `sentinelforge_list_incidents`, `sentinelforge_get_incident`, `sentinelforge_tactic_coverage` added to the SOC Analyst MCP server (10 read-only tools total).
+- **Prompt 3 held-out dataset (data/p7_heldout/)** — generated before rule code, with recorded seed and file hashes. Scored by `scripts/score_p7.py`.
+- **docs/reports/PROMPT3_RESULTS.md** — p7 held-out results with per-rule and correlation precision/recall/F1.
+
+### Changed
+
+- **Detection rule count**: 11 → 12 (added AutomatedDiscoveryBurstRule / T1087). Updated across README, docs, public site, and tests.
+- **ATT&CK catalogue**: T1087 (Account Discovery) status changed from TELEMETRY_AVAILABLE_NO_DETECTION to IMPLEMENTED_AND_TESTED, associated with sentinelforge.detection.automated_discovery_burst.
+- **MCP tool count**: 7 → 10 read-only tools. Updated SKILL.md and README.
+- **CHANGELOG rule list**: Eleven → Twelve detection rules; seven → ten MCP tools.
+
 ## [v0.1.0] — SOC Detection Engineering Prototype
 
 ### Release notes
@@ -11,10 +28,10 @@
 
 ### What's new
 
-- **Eleven detection rules implemented** covering MITRE ATT&CK Enterprise v20.1 techniques: T1110.001, T1110.003, T1059.001, T1204.002, T1071, T1059.003, T1053.005, T1136.001, T1685.005, T1685, T1218
+- **Twelve detection rules implemented** covering MITRE ATT&CK Enterprise v20.1 techniques: T1110.001, T1110.003, T1059.001, T1204.002, T1071, T1059.003, T1053.005, T1136.001, T1685.005, T1685, T1218, T1087
 - **Windows Command Shell detection (T1059.003)** — new rule detecting suspicious cmd.exe execution from Office/script-host parents with download/execution indicators (certutil, bitsadmin, PowerShell encoded commands, mshta, rundll32). Process GUID correlation safeguards: fail-closed on unmatched GUID, PID fallback only when unambiguous and timestamp-validated, cross-host correlation prohibited.
 - **Sysmon normalization** — Event ID 1 → process.create, Event ID 3 → network.connection, Event ID 11 → file.create, Event ID 22 → dns.query. Raw payload preserved.
-- **SOC Analyst MCP server** — seven read-only tools over stdio (JSON-RPC 2.0), SQLite read-only enforcement (`mode=ro` + `PRAGMA query_only=ON`), bounded pagination, 1 MiB response budget. MCP SDK v2.3.0 (optional `analyst-mcp` extra).
+- **SOC Analyst MCP server** — ten read-only tools over stdio (JSON-RPC 2.0), SQLite read-only enforcement (`mode=ro` + `PRAGMA query_only=ON`), bounded pagination, 1 MiB response budget. MCP SDK v2.3.0 (optional `analyst-mcp` extra).
 - **SQLite evidence storage** — schema v5, migrations, integrity check, foreign-key constraints, IOC repository, retrospective hunting.
 - **Local SOC dashboard** — read-only HTTP on 127.0.0.1:8080, views for overview, alerts, events, rules, ATT&CK coverage, diagnostics.
 - **CLI** — ingest, detect, evaluate, incidents, ioc, dashboard commands.

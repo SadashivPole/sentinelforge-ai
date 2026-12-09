@@ -744,10 +744,12 @@
         "user",
         "authentication.username"
       ],
-      "associated_detection_rule_ids": [],
-      "detection_status": "TELEMETRY_AVAILABLE_NO_DETECTION",
-      "mapping_confidence": "low",
-      "mapping_rationale": "Authentication events reveal usernames but not account enumeration activity. No process command line monitoring on Linux is available.",
+      "associated_detection_rule_ids": [
+        "sentinelforge.detection.automated_discovery_burst"
+      ],
+      "detection_status": "IMPLEMENTED_AND_TESTED",
+      "mapping_confidence": "medium",
+      "mapping_rationale": "Automated discovery burst rule detects account enumeration via process command lines (whoami, net user, systeminfo, netstat) within a short window, consistent with Account Discovery (T1087) under Discovery (TA0007) in ATT&CK Enterprise v20.1.",
       "investigation_recommendations": [
         "Review authentication patterns for unusual username enumeration",
         "Check for account listing commands",

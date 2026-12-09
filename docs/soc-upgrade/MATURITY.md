@@ -22,7 +22,7 @@ This register classifies each SentinelForge capability using evidence-based matu
 
 | Capability | Maturity | Evidence | Location | Limitations |
 |------------|----------|----------|----------|-------------|
-| Detection engine (11 rules) | WORKING | Tests pass; each rule has positive/negative/boundary/missing-field tests; deterministic output | `sentinelforge/detection/` | 11 techniques covered (T1110.001, T1110.003, T1059.001, T1204.002, T1071, T1059.003, T1053.005, T1136.001, T1685.005, T1685, T1218); no per-rule recall breakdown reported |
+| Detection engine (12 rules) | WORKING | Tests pass; each rule has positive/negative/boundary/missing-field tests; deterministic output | `sentinelforge/detection/` | 12 techniques covered (T1110.001, T1110.003, T1059.001, T1204.002, T1071, T1059.003, T1053.005, T1136.001, T1685.005, T1685, T1218); no per-rule recall breakdown reported |
 | Detection catalog metadata | PARTIAL | Rule metadata exists in code; no unified catalog schema or catalog-level validation | `sentinelforge/detection/*.py` | Metadata not machine-validated as a catalog |
 | Rule validation lifecycle | PARTIAL | Tests exist per rule; no explicit positive/negative/boundary/missing-field/malformed classification enforced | `tests/` | No validation-coverage assertion per rule |
 | ATT&CK coverage map | DOCS-ONLY | ATT&CK IDs in rule metadata; no coverage register or gap report | `sentinelforge/detection/*.py` metadata | No machine-readable coverage map |

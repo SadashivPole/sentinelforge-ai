@@ -17,7 +17,7 @@ sentinelforge rules export-sigma --rule sentinelforge.detection.suspicious_power
 
 ## What is exported
 
-Ten of eleven detection rules can be faithfully expressed in Sigma:
+Ten of twelve detection rules can be faithfully expressed in Sigma:
 
 | Rule | ATT&CK technique | Sigma logsource |
 |------|-----------------|-----------------|
